@@ -1,0 +1,48 @@
+---
+// Customer story pages (sample data until real stories are approved). Copy: src/content/data/stories.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import stories from '@/content/data/stories.json';
+import products from '@/content/data/products.json';
+
+export function getStaticPaths() {
+  return stories.map(s => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const mods = products.filter(p => s.mods.includes(p.id));
+---
+
+<InnerPage
+  title={`${s.co} customer story`}
+  description={`${s.quote}`.slice(0, 158)}
+  eyebrow={`${s.ind} · ${s.reg} · ${s.people} people`}
+  heading={s.co}
+  lead={`“${s.quote}” ${s.who}, ${s.role}`}
+  crumbs={[{ label: 'Customers', href: '/customers/' }, { label: s.co }]}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <div class="stats rv" style={`--n:${s.metrics.length};margin-top:0`}>
+        {s.metrics.map(([n, l]) => <div><strong class="num">{n}</strong><span>{l}</span></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm split">
+      <div class="split__side">
+        <span class="mono eyebrow">Modules used</span>
+        <div class="grid" style="margin-top:20px">
+          {mods.map(p => <a class="row-link" href={`/product/${p.id}/`}><b>{p.name}</b><span>→</span></a>)}
+        </div>
+        <p class="card-note" style="margin-top:20px">Company, people and figures are sample data.</p>
+      </div>
+      <div class="prose">
+        <h2>The challenge</h2>
+        <p>{s.challenge}</p>
+        <h2>The rollout</h2>
+        <p>{s.solution}</p>
+        <h2>The results</h2>
+        <p>{s.results}</p>
+      </div>
+    </div>
+  </section>
+</InnerPage>

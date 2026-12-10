@@ -1,0 +1,262 @@
+{
+ "implementation": {
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-rocket-launch\"/></svg>",
+  "c": "c1",
+  "name": "Implementation",
+  "title": "Live in weeks, with a specialist beside you.",
+  "lede": "A named implementation specialist configures ActyvateHR with your policies, workflows and roles, then goes live with you.",
+  "inc": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-clipboard-text\"/></svg>",
+    "Discovery workshop",
+    "We map your policies, approval chains and reports in a 90 minute session."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-gear-six\"/></svg>",
+    "Configuration",
+    "Leave types, shifts, review cycles and roles set up for you."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-square-offset\"/></svg>",
+    "Go-live checklist",
+    "A signed checklist so nothing is missed on day one."
+   ]
+  ],
+  "steps": [
+   [
+    "Week 1",
+    "Discovery and data request"
+   ],
+   [
+    "Week 2",
+    "Configuration and data import"
+   ],
+   [
+    "Week 3",
+    "Pilot with one team"
+   ],
+   [
+    "Week 4",
+    "Company-wide go-live"
+   ]
+  ],
+  "faq": [
+   [
+    "Is implementation included?",
+    "It is included with annual plans for teams up to 500 people. Larger rollouts are scoped in a written plan."
+   ],
+   [
+    "Who do we work with?",
+    "One named specialist from kickoff to go-live, plus a support team after."
+   ]
+  ]
+ },
+ "data-migration": {
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-database\"/></svg>",
+  "c": "c4",
+  "name": "Data migration",
+  "title": "Bring your history with you.",
+  "lede": "We move employee records, leave balances, documents and history from spreadsheets and older tools, and prove it with a reconciliation report.",
+  "inc": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-file-arrow-up\"/></svg>",
+    "Supported sources",
+    "Spreadsheets, CSV exports and common HR and payroll tools."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle\"/></svg>",
+    "Validation",
+    "Every record is checked for missing and conflicting fields."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-scales\"/></svg>",
+    "Reconciliation",
+    "A side-by-side report of balances before and after."
+   ]
+  ],
+  "steps": [
+   [
+    "Map",
+    "Agree which fields move and where"
+   ],
+   [
+    "Clean",
+    "Fix duplicates and gaps with your team"
+   ],
+   [
+    "Load",
+    "Import into a test workspace"
+   ],
+   [
+    "Verify",
+    "Sign off the reconciliation, then cut over"
+   ]
+  ],
+  "faq": [
+   [
+    "How long does migration take?",
+    "Most teams under 500 people migrate within two weeks."
+   ],
+   [
+    "Do you keep a copy of our old data?",
+    "Only for the migration window, then it is deleted and confirmed in writing."
+   ]
+  ]
+ },
+ "payroll-setup": {
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-money\"/></svg>",
+  "c": "c5",
+  "name": "Payroll setup",
+  "title": "Payroll-ready data from the first month.",
+  "lede": "We configure statutory fields, pay components and exports for India, the United States and Canada so your payroll provider receives clean data.",
+  "inc": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-pin\"/></svg>",
+    "Regional fields",
+    "Statutory identifiers and deductions per country, state and province."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-export\"/></svg>",
+    "Export formats",
+    "Files shaped for your payroll provider or accountant."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-blank\"/></svg>",
+    "Cut-off calendar",
+    "Attendance and leave cut-offs aligned with your pay cycle."
+   ]
+  ],
+  "steps": [
+   [
+    "Review",
+    "Current payroll process and provider"
+   ],
+   [
+    "Configure",
+    "Pay components and statutory fields"
+   ],
+   [
+    "Parallel run",
+    "One month side by side"
+   ],
+   [
+    "Switch",
+    "ActyvateHR becomes the source of truth"
+   ]
+  ],
+  "faq": [
+   [
+    "Do you run payroll?",
+    "ActyvateHR prepares payroll-ready data and exports. Payroll processing stays with your provider."
+   ],
+   [
+    "Which regions are supported?",
+    "India, the United States and Canada."
+   ]
+  ]
+ },
+ "training": {
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chalkboard-teacher\"/></svg>",
+  "c": "c3",
+  "name": "Training",
+  "title": "Everyone confident on day one.",
+  "lede": "Live sessions and short videos for HR admins, managers and employees, matched to the modules you use.",
+  "inc": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-gear\"/></svg>",
+    "Admin bootcamp",
+    "Two sessions for the HR team covering setup, reports and policies."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-users\"/></svg>",
+    "Manager training",
+    "Approvals, check-ins and reviews in 45 minutes."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-play-circle\"/></svg>",
+    "Employee videos",
+    "Two-minute videos for self-service tasks."
+   ]
+  ],
+  "steps": [
+   [
+    "Plan",
+    "Pick audiences and dates"
+   ],
+   [
+    "Train admins",
+    "Hands-on bootcamp"
+   ],
+   [
+    "Train managers",
+    "Live session with Q&A"
+   ],
+   [
+    "Launch",
+    "Videos and help center links for everyone"
+   ]
+  ],
+  "faq": [
+   [
+    "Are sessions recorded?",
+    "Yes, recordings are shared in your workspace."
+   ],
+   [
+    "Do you train in Hindi?",
+    "Sessions can be run in English or Hindi."
+   ]
+  ]
+ },
+ "premium-support": {
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-headset\"/></svg>",
+  "c": "c2",
+  "name": "Premium support",
+  "title": "Help that answers in minutes, not days.",
+  "lede": "Priority support with a response time promise, a dedicated success manager and quarterly health reviews.",
+  "inc": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-timer\"/></svg>",
+    "Response time promise",
+    "First response within one business hour for urgent issues."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-circle\"/></svg>",
+    "Success manager",
+    "One person who knows your setup."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
+    "Health reviews",
+    "Quarterly review of adoption, data quality and roadmap."
+   ]
+  ],
+  "steps": [
+   [
+    "Onboard",
+    "Meet your success manager"
+   ],
+   [
+    "Set goals",
+    "Agree adoption targets"
+   ],
+   [
+    "Review",
+    "Quarterly health review"
+   ],
+   [
+    "Grow",
+    "Roll out new modules with support"
+   ]
+  ],
+  "faq": [
+   [
+    "What hours are covered?",
+    "Business hours in India and North America, with urgent cover outside them."
+   ],
+   [
+    "Is there a phone line?",
+    "Yes, Premium support includes a direct phone line."
+   ]
+  ]
+ }
+}

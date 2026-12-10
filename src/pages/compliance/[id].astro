@@ -1,0 +1,50 @@
+---
+// HR and payroll compliance guide per region. Copy: src/content/data/compliance.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import compliance from '@/content/data/compliance.json';
+
+type Region = (typeof compliance)[keyof typeof compliance];
+export function getStaticPaths() {
+  return Object.entries(compliance as Record<string, Region>).map(([id, c]) => ({ params: { id }, props: { c } }));
+}
+const { c } = Astro.props as { c: Region };
+---
+
+<InnerPage
+  title={c.title}
+  description={c.lede.slice(0, 158)}
+  eyebrow={`Region · ${c.code}`}
+  heading={c.title}
+  lead={c.lede}
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: c.title }]}
+>
+  {
+    c.sec.map(([title, items], i) => (
+      <section class={i % 2 ? 'sheet' : 'sheet sheet--tone'}>
+        <div class="wrap sec-sm split">
+          <div class="split__side">
+            <h2 class="sec-title rv">{title}</h2>
+          </div>
+          <div class="grid" style="margin-top:0">
+            {(items as string[][]).map(([n, d]) => (
+              <article class="pcard rv">
+                <h3>{n}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <section class={c.sec.length % 2 ? 'sheet' : 'sheet sheet--tone'}>
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Compliance calendar</h2>
+      <table class="cmp rv">
+        <thead><tr><th>How often</th><th>What is due</th></tr></thead>
+        <tbody>{c.cal.map(([f, w]) => <tr><td><b>{f}</b></td><td>{w}</td></tr>)}</tbody>
+      </table>
+      <p class="card-note" style="margin-top:16px">General information, not legal advice. Check current rules with your advisor.</p>
+    </div>
+  </section>
+</InnerPage>

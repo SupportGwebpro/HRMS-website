@@ -1,0 +1,30 @@
+[
+ [
+  "holidays",
+  "Holiday calendar",
+  "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-blank\"/></svg>",
+  "c3",
+  "Public holidays for India, the US and Canada for any year, ready to download."
+ ],
+ [
+  "leave-policy",
+  "Leave policy builder",
+  "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-file-text\"/></svg>",
+  "c1",
+  "Answer a few questions and get a first-draft leave policy."
+ ],
+ [
+  "salary",
+  "Salary breakdown calculator",
+  "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calculator\"/></svg>",
+  "c5",
+  "See CTC components in India or payroll taxes in the US."
+ ],
+ [
+  "offer-letter",
+  "Offer letter generator",
+  "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-envelope-simple\"/></svg>",
+  "c2",
+  "Fill in the details and download a clean offer letter."
+ ]
+]

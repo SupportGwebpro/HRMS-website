@@ -1,0 +1,69 @@
+[
+ {
+  "k": "core",
+  "name": "Core HR, attendance and leave",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+  "c": "c3",
+  "d": "Employee records, documents, shifts, leave, holidays, mobile check-in",
+  "req": true,
+  "USD": 3,
+  "INR": 99,
+  "CAD": 4,
+  "AED": 11
+ },
+ {
+  "k": "hiring",
+  "name": "Hiring",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
+  "c": "c1",
+  "d": "Job posts, hiring board, scorecards, offers",
+  "USD": 2,
+  "INR": 69,
+  "CAD": 2.75,
+  "AED": 7.5
+ },
+ {
+  "k": "assessments",
+  "name": "Assessments",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
+  "c": "c2",
+  "d": "Skill checks and structured interviews",
+  "USD": 1.5,
+  "INR": 49,
+  "CAD": 2,
+  "AED": 5.5
+ },
+ {
+  "k": "reviews",
+  "name": "Performance reviews",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
+  "c": "c4",
+  "d": "Goals, check-ins, peer notes, calibration",
+  "USD": 2,
+  "INR": 69,
+  "CAD": 2.75,
+  "AED": 7.5
+ },
+ {
+  "k": "growth",
+  "name": "Growth paths",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plant\"/></svg>",
+  "c": "c5",
+  "d": "Career paths, skill gaps, succession",
+  "USD": 1.5,
+  "INR": 49,
+  "CAD": 2,
+  "AED": 5.5
+ },
+ {
+  "k": "assistant",
+  "name": "AI assistant",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",
+  "c": "c2",
+  "d": "Plain-language answers and drafted actions",
+  "USD": 1,
+  "INR": 39,
+  "CAD": 1.4,
+  "AED": 3.75
+ }
+]

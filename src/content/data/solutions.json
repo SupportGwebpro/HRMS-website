@@ -1,0 +1,495 @@
+{
+ "owners": {
+  "group": "By role",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-buildings\"/></svg>",
+  "c": "c1",
+  "title": "Run the company on facts, not follow-ups.",
+  "name": "Business owners",
+  "lede": "See headcount, people cost and risk on one screen, without asking HR to build another report.",
+  "pains": [
+   [
+    "Numbers arrive late",
+    "Headcount and cost reports take days to assemble from separate tools."
+   ],
+   [
+    "Risk hides in inboxes",
+    "Expiring documents and compliance dates surface only when something goes wrong."
+   ],
+   [
+    "Decisions lack context",
+    "Hiring and promotion calls are made without the full history of the person."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-pie-slice\"/></svg>",
+    "Live people dashboard",
+    "Headcount, attrition, overtime and open roles, updated as work happens."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-warning-circle\"/></svg>",
+    "Risk alerts",
+    "Expiring visas, contracts and statutory filings flagged a month ahead."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",
+    "Ask in plain words",
+    "Ask the assistant \"what did overtime cost us last quarter?\" and get the answer with the source."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "reviews",
+   "assistant"
+  ],
+  "stat": [
+   "-11 hrs",
+   "per month spent on people reports (sample)"
+  ],
+  "story": "nashik-precision"
+ },
+ "hr-managers": {
+  "group": "By role",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-users-three\"/></svg>",
+  "c": "c3",
+  "title": "Spend your week on people, not paperwork.",
+  "name": "HR managers",
+  "lede": "Hiring, onboarding, leave, reviews and compliance in one place, with the busywork automated.",
+  "pains": [
+   [
+    "Five logins a day",
+    "Every task lives in a different tool, so every report is a copy and paste job."
+   ],
+   [
+    "Chasing approvals",
+    "Leave, offers and reviews wait in inboxes until someone follows up."
+   ],
+   [
+    "Compliance by memory",
+    "Statutory dates and policy changes are tracked in personal spreadsheets."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-flow-arrow\"/></svg>",
+    "Approval flows",
+    "Every request routes to the right manager and escalates on its own."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-identification-card\"/></svg>",
+    "One ActyvateHR profile per person",
+    "Offer, documents, attendance and reviews stay on one employee record."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+    "Compliance calendar",
+    "Filings and renewals by region, with reminders and owners."
+   ]
+  ],
+  "mods": [
+   "hiring",
+   "attendance",
+   "reviews"
+  ],
+  "stat": [
+   "9 days",
+   "to finish a review cycle (sample)"
+  ],
+  "story": "northbay-systems"
+ },
+ "department-heads": {
+  "group": "By role",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-focus\"/></svg>",
+  "c": "c4",
+  "title": "Know your team. Plan your week.",
+  "name": "Department heads",
+  "lede": "Coverage, check-ins and growth for your own team, without waiting for HR to send a spreadsheet.",
+  "pains": [
+   [
+    "Surprise absences",
+    "Leave clashes show up on the day, not when the request is made."
+   ],
+   [
+    "Reviews from memory",
+    "Notes from the quarter are scattered across chats and documents."
+   ],
+   [
+    "Growth conversations stall",
+    "There is no shared view of where each person is heading."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-dots\"/></svg>",
+    "Coverage view",
+    "See who is in, who is out and where the gaps are before you approve leave."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chats-circle\"/></svg>",
+    "Check-ins that add up",
+    "Short weekly notes roll up into the quarterly review automatically."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-path\"/></svg>",
+    "Growth paths",
+    "Each person sees their next role and the skills that get them there."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "reviews",
+   "growth"
+  ],
+  "stat": [
+   "92%",
+   "average team coverage (sample)"
+  ],
+  "story": "sharma-living"
+ },
+ "small-teams": {
+  "group": "By company size",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plant\"/></svg>",
+  "c": "c5",
+  "title": "HR that grows with you from 20 people.",
+  "name": "Growing teams (20 to 100)",
+  "lede": "Replace spreadsheets before they break. Start with attendance and leave, add hiring when you scale.",
+  "pains": [
+   [
+    "Spreadsheets everywhere",
+    "Leave balances and employee details live in files only one person understands."
+   ],
+   [
+    "No HR team yet",
+    "Founders and office managers handle HR on top of their real jobs."
+   ],
+   [
+    "Hiring in bursts",
+    "Each new role means rebuilding the same process from scratch."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-lightning\"/></svg>",
+    "Live in a week",
+    "Import a spreadsheet and your team is on the system in days."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-device-mobile\"/></svg>",
+    "Self-service for staff",
+    "Employees apply for leave and update details on their phone."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
+    "Hiring when you need it",
+    "Switch on the hiring module for a hiring push, pause it after."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "hiring"
+  ],
+  "stat": [
+   "5 days",
+   "typical setup for under 50 people (sample)"
+  ],
+  "story": "kestrel-health"
+ },
+ "mid-size": {
+  "group": "By company size",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-buildings\"/></svg>",
+  "c": "c3",
+  "title": "One system for 100 to 1,000 people.",
+  "name": "Mid-size (100 to 1,000)",
+  "lede": "Multiple teams, locations and policies, managed from one ActyvateHR platform with role-based access.",
+  "pains": [
+   [
+    "Policies by location",
+    "Different leave rules and holidays per office are hard to keep straight."
+   ],
+   [
+    "Managers need access",
+    "Team leads need data without seeing everything."
+   ],
+   [
+    "Tools stop talking",
+    "Payroll, hiring and reviews drift apart as the company grows."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-trifold\"/></svg>",
+    "Policies per location",
+    "Holiday calendars and leave rules by state or province."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-shield-check\"/></svg>",
+    "Field-level access",
+    "Managers see their team; salary stays with HR."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plugs-connected\"/></svg>",
+    "Integrations",
+    "Sync with payroll, accounting and chat tools."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "hiring",
+   "reviews",
+   "growth"
+  ],
+  "stat": [
+   "3 to 4 weeks",
+   "typical go-live (sample)"
+  ],
+  "story": "northbay-systems"
+ },
+ "enterprise": {
+  "group": "By company size",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-globe-hemisphere-west\"/></svg>",
+  "c": "c4",
+  "title": "Enterprise controls without enterprise drag.",
+  "name": "Enterprise (1,000+)",
+  "lede": "SSO, audit trails, regional data hosting and a dedicated team, with a product your managers will actually use.",
+  "pains": [
+   [
+    "Security reviews",
+    "Every new tool needs months of security and procurement review."
+   ],
+   [
+    "Global policy, local rules",
+    "Group standards must coexist with local labour law."
+   ],
+   [
+    "Adoption",
+    "Powerful systems fail when managers avoid them."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-lock-key\"/></svg>",
+    "SSO and SCIM",
+    "Sign in with your identity provider and provision users automatically."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-clock-counter-clockwise\"/></svg>",
+    "Audit trail",
+    "Every change, export and approval is logged on the record."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-headset\"/></svg>",
+    "Dedicated team",
+    "A named success manager and priority support."
+   ]
+  ],
+  "mods": [
+   "hiring",
+   "assessments",
+   "attendance",
+   "reviews",
+   "growth",
+   "assistant"
+  ],
+  "stat": [
+   "31",
+   "stores live in one rollout (sample)"
+  ],
+  "story": "sharma-living"
+ },
+ "manufacturing": {
+  "group": "By industry",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-factory\"/></svg>",
+  "c": "c1",
+  "title": "Shifts, overtime and safety records on one floor plan.",
+  "name": "Manufacturing",
+  "lede": "Plant attendance, shift swaps and certifications tracked per person, ready for payroll.",
+  "pains": [
+   [
+    "Shift swaps on chat apps",
+    "Swaps agreed in messages never reach payroll."
+   ],
+   [
+    "Overtime surprises",
+    "Overtime is only visible after the month closes."
+   ],
+   [
+    "Certifications expire",
+    "Safety training renewals are missed."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-clock\"/></svg>",
+    "Shift rules",
+    "Rotations, overtime rules and late marks handled automatically."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrows-left-right\"/></svg>",
+    "Approved swaps",
+    "Supervisors approve swaps and payroll matches."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-certificate\"/></svg>",
+    "Certification tracking",
+    "Renewal reminders for every safety course."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "assessments",
+   "growth"
+  ],
+  "stat": [
+   "-62%",
+   "payroll corrections (sample)"
+  ],
+  "story": "nashik-precision"
+ },
+ "it-services": {
+  "group": "By industry",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-code\"/></svg>",
+  "c": "c3",
+  "title": "Hire faster and keep your best engineers.",
+  "name": "IT services",
+  "lede": "Structured hiring, fair skill checks and growth paths for teams that compete for talent.",
+  "pains": [
+   [
+    "Slow hiring loops",
+    "Candidates drop out while interview feedback waits."
+   ],
+   [
+    "Bench and allocation",
+    "It is hard to see who is free and what they know."
+   ],
+   [
+    "Attrition",
+    "Engineers leave when they cannot see their next step."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-kanban\"/></svg>",
+    "Shared hiring board",
+    "Interviewers score on one board; offers go out in days."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
+    "Skill matrix",
+    "Assessment scores show who knows what."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-path\"/></svg>",
+    "Career ladders",
+    "Clear levels and skills for every engineering track."
+   ]
+  ],
+  "mods": [
+   "hiring",
+   "assessments",
+   "growth"
+  ],
+  "stat": [
+   "-38%",
+   "time to hire (sample)"
+  ],
+  "story": "northbay-systems"
+ },
+ "retail": {
+  "group": "By industry",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-storefront\"/></svg>",
+  "c": "c2",
+  "title": "Many stores. One view of your people.",
+  "name": "Retail",
+  "lede": "Store rosters, seasonal hiring and attendance across locations, visible from head office.",
+  "pains": [
+   [
+    "Seasonal hiring rush",
+    "Hundreds of hires in weeks overwhelm the HR team."
+   ],
+   [
+    "Store-level rosters",
+    "Each store manages staff its own way."
+   ],
+   [
+    "Head office blind spots",
+    "Headcount per store is never current."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-users-four\"/></svg>",
+    "Bulk hiring",
+    "Post once, screen in bulk and onboard in batches."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+    "Store rosters",
+    "Rosters and attendance per store with mobile check-in."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-bar\"/></svg>",
+    "Store dashboards",
+    "Headcount and cost per location in real time."
+   ]
+  ],
+  "mods": [
+   "hiring",
+   "attendance",
+   "assistant"
+  ],
+  "stat": [
+   "12 to 1",
+   "monthly reports consolidated (sample)"
+  ],
+  "story": "sharma-living"
+ },
+ "healthcare": {
+  "group": "By industry",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-first-aid\"/></svg>",
+  "c": "c4",
+  "title": "Credentials and rosters you can trust.",
+  "name": "Healthcare",
+  "lede": "Licence tracking, round-the-clock rosters and fair reviews for clinical and support staff.",
+  "pains": [
+   [
+    "Licence renewals",
+    "Expired credentials create real risk."
+   ],
+   [
+    "24/7 rosters",
+    "Night shifts and on-call duty are hard to balance."
+   ],
+   [
+    "Burnout",
+    "Overtime builds up quietly."
+   ]
+  ],
+  "helps": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-certificate\"/></svg>",
+    "Credential vault",
+    "Licences stored on the record with renewal alerts."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-moon\"/></svg>",
+    "Shift balancing",
+    "Fair rotation of nights and weekends."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-heartbeat\"/></svg>",
+    "Workload alerts",
+    "Overtime and leave balance warnings for managers."
+   ]
+  ],
+  "mods": [
+   "attendance",
+   "assessments",
+   "reviews"
+  ],
+  "stat": [
+   "100%",
+   "licences tracked with reminders (sample)"
+  ],
+  "story": "kestrel-health"
+ }
+}

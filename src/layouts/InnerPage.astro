@@ -1,0 +1,72 @@
+---
+// Layout for every page except home: breadcrumb, page hero, your sections (default slot), closing CTA.
+// Optional slot "aside" fills the right side of the hero.
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { breadcrumbSchema } from '@/helpers/structured-data';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead?: string;
+  eyebrow?: string;
+  crumbs?: Crumb[]; // trail after Home; the last one is the current page
+  jsonLd?: Record<string, unknown>[];
+  cta?: false | { heading: string; text: string };
+  noindex?: boolean;
+}
+const { title, description, heading, lead, eyebrow, crumbs = [], jsonLd = [], cta, noindex } = Astro.props;
+const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
+const hasAside = Astro.slots.has('aside');
+const ctaBox = cta === false ? null : (cta ?? { heading: 'See ActyvateHR with your own team inside.', text: 'A 30-minute demo, shaped around the modules you care about.' });
+const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jsonLd];
+---
+
+<SiteLayout title={title} description={description} jsonLd={schema} noindex={noindex}>
+  <main id="top" class="page">
+    <section class="page-hero wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        {
+          trail.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </>
+          ))
+        }
+      </nav>
+      <div class={hasAside ? 'page-hero__grid' : ''}>
+        <div>
+          {eyebrow && <span class="mono eyebrow">{eyebrow}</span>}
+          <h1>{heading}</h1>
+          {lead && <p class="lead">{lead}</p>}
+          <slot name="hero-actions" />
+        </div>
+        {hasAside && <div><slot name="aside" /></div>}
+      </div>
+    </section>
+    <slot />
+    {
+      ctaBox && (
+        <section class="wrap sec-sm">
+          <div class="cta-band">
+            <div>
+              <h2>{ctaBox.heading}</h2>
+              <p>{ctaBox.text}</p>
+            </div>
+            <a class="btn btn--rose btn--lg" href="/#book">
+              Book a 30-min demo
+              <span class="arr">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </a>
+          </div>
+        </section>
+      )
+    }
+  </main>
+</SiteLayout>

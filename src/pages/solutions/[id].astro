@@ -1,0 +1,89 @@
+---
+// One page per solution (by role, size, industry). Copy: src/content/data/solutions.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import solutions from '@/content/data/solutions.json';
+import products from '@/content/data/products.json';
+import stories from '@/content/data/stories.json';
+
+type Solution = (typeof solutions)[keyof typeof solutions];
+export function getStaticPaths() {
+  return Object.entries(solutions as Record<string, Solution>).map(([id, s]) => ({ params: { id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Solution };
+const mods = products.filter(p => s.mods.includes(p.id));
+const story = stories.find(x => x.id === s.story);
+---
+
+<InnerPage
+  title={`ActyvateHR for ${s.name.toLowerCase()}`}
+  description={s.lede.slice(0, 158)}
+  eyebrow={`${s.group} · ${s.name}`}
+  heading={s.title}
+  lead={s.lede}
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}
+>
+  <div slot="hero-actions" class="hero__ctas">
+    <a class="btn btn--ink btn--lg" href="/#book">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+  </div>
+  <div slot="aside" class="stats" style="--n:1;margin-top:0">
+    <div><strong class="num">{s.stat[0]}</strong><span>{s.stat[1]}</span></div>
+  </div>
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What gets in the way today</h2>
+      <div class="grid grid--3">
+        {s.pains.map(([t, d]) => <article class="pcard rv"><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">How ActyvateHR helps</h2>
+      <div class="grid grid--3">
+        {
+          s.helps.map(([ic, t, d]) => (
+            <article class="pcard rv">
+              <span class="tile-ic" set:html={ic} />
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Modules to start with</h2>
+      <div class="grid grid--3">
+        {
+          mods.map(p => (
+            <a class="pcard rv" href={`/product/${p.id}/`}>
+              <span class="tile-ic" set:html={p.ic} />
+              <h3>{p.name}</h3>
+              <p>{p.h}</p>
+              <span class="more">Explore →</span>
+            </a>
+          ))
+        }
+      </div>
+      {
+        story && (
+          <a class="row-link rv" style="margin-top:28px" href={`/customers/${story.id}/`}>
+            <span>
+              <b>“{story.quote}”</b>
+              <br />
+              <small>
+                {story.who}, {story.co} (sample story)
+              </small>
+            </span>
+            <span class="more">Read →</span>
+          </a>
+        )
+      }
+    </div>
+  </section>
+</InnerPage>

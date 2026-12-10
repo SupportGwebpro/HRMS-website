@@ -1,0 +1,36 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import changelog from '@/content/data/changelog.json';
+
+const list = changelog as [string, string, string, string][];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<InnerPage
+  title="Product updates"
+  description="What is new in ActyvateHR: every improvement to hiring, attendance, reviews, payroll exports and the AI assistant, as it ships."
+  eyebrow="Product updates"
+  heading="What is new in ActyvateHR."
+  lead="Every improvement, as it ships. Sample release history for the concept."
+  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Product updates' }]}
+  cta={false}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <ol class="steps-v" style="margin-top:0">
+        {
+          list.map(([date, mod, title, text]) => (
+            <li class="rv">
+              <b class="mono">{fmt(date)}</b>
+              <div>
+                <span class="pill">{mod}</span>
+                <h3 style="font-size:20px;margin-top:10px">{title}</h3>
+                <span>{text}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</InnerPage>

@@ -1,0 +1,67 @@
+[
+ [
+  "Getting started",
+  "How do I import employees from a spreadsheet?",
+  "Go to People, choose Import, download the template and upload your file. ActyvateHR checks every row and shows errors before anything is saved."
+ ],
+ [
+  "Getting started",
+  "How do I invite managers?",
+  "Open People, select the managers and choose Invite. They receive an email to set a password or sign in with SSO."
+ ],
+ [
+  "Attendance and leave",
+  "How do I add a holiday calendar for a location?",
+  "Open Settings, Locations, choose the location and pick a holiday calendar for its country, state or province. You can add company holidays on top."
+ ],
+ [
+  "Attendance and leave",
+  "Can employees check in from their phone?",
+  "Yes. Enable mobile check-in under Attendance settings. You can add geo-fencing per location."
+ ],
+ [
+  "Attendance and leave",
+  "How are leave balances calculated?",
+  "Balances follow the accrual rule on each leave type: up front, monthly or per day worked, with any carry-forward cap applied at year end."
+ ],
+ [
+  "Hiring",
+  "How do I publish a job to job boards?",
+  "Create the role, choose Publish and select the boards you have connected. Applicants flow into the hiring board."
+ ],
+ [
+  "Hiring",
+  "Can interviewers score candidates privately?",
+  "Yes. Scores stay hidden from other interviewers until each person submits, which keeps scoring independent."
+ ],
+ [
+  "Reviews",
+  "How do I start a review cycle?",
+  "Open Reviews, choose New cycle, pick participants, dates and the form. Goals, check-ins and peer notes are attached automatically."
+ ],
+ [
+  "Reviews",
+  "Can employees write a self review?",
+  "Yes. Turn on self review when you create the cycle."
+ ],
+ [
+  "Security and access",
+  "How do I set up single sign-on?",
+  "Under Settings, Security, choose your identity provider (Okta, Microsoft Entra ID or SAML) and follow the steps."
+ ],
+ [
+  "Security and access",
+  "Who can see salary information?",
+  "Only roles with the Compensation permission. You can hide salary fields from managers entirely."
+ ],
+ [
+  "Billing",
+  "How is billing calculated?",
+  "Per active employee per month, for the modules you switch on. Inactive employees are not billed."
+ ],
+ [
+  "Billing",
+  "Can I change modules mid-contract?",
+  "You can add modules any time. Removals take effect at the next renewal."
+ ]
+]

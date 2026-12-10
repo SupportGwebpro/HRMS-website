@@ -1,0 +1,38 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+
+const ways: [string, string][] = [
+  ['Implementation partners', 'HR consultants who set up ActyvateHR for their clients and stay on as their HR advisor.'],
+  ['Payroll partners', 'Payroll firms who take approved, payroll-ready data from ActyvateHR every cycle.'],
+  ['Referral partners', 'Advisors and accountants who introduce clients and earn a share of the first year.'],
+];
+const gets: [string, string][] = [
+  ['Partner pricing', 'Discounted rates you can pass on or keep as margin.'],
+  ['Training and certification', 'Live sessions and a partner sandbox with sample data.'],
+  ['A named partner manager', 'One person to plan rollouts and joint pitches with.'],
+  ['Co-marketing', 'Listing on our site, joint webinars and case studies.'],
+];
+---
+
+<InnerPage
+  title="Partner program"
+  description="Partner with ActyvateHR: for HR consultants, payroll firms and advisors in India, the US and Canada."
+  eyebrow="Partner program"
+  heading="Grow your practice with ActyvateHR."
+  lead="For HR consultants, payroll firms and advisors who want one platform to run their clients' people operations."
+  crumbs={[{ label: 'Services', href: '/services/' }, { label: 'Partner program' }]}
+  cta={{ heading: 'Apply to partner.', text: 'Tell us about your practice and the clients you serve.' }}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Three ways to partner</h2>
+      <div class="grid grid--3">{ways.map(([t, d]) => <article class="pcard rv"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What partners get</h2>
+      <div class="grid grid--4">{gets.map(([t, d]) => <article class="pcard rv"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+</InnerPage>

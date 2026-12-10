@@ -1,0 +1,98 @@
+{
+ "privacy": [
+  "Privacy notice",
+  [
+   [
+    "Who we are",
+    "ActyvateHR provides an HR platform for employers. This notice covers this website. Employee data inside customer workspaces is governed by each customer's agreement with us."
+   ],
+   [
+    "What we collect",
+    "Details you submit in forms (name, work email, company, role, region and your message), the demo time you choose, and basic technical data needed to run the site. Analytics and marketing cookies are used only if you accept them."
+   ],
+   [
+    "Why we use it",
+    "To reply to you, schedule demos, send content you asked for and improve the site. We do not sell personal data."
+   ],
+   [
+    "Where it is stored",
+    "In the region that serves you where possible (India, United States or Canada), with service providers listed in the trust center."
+   ],
+   [
+    "Your rights",
+    "You can ask to access, correct or delete your data, or withdraw consent, by writing to privacy@actyvatehr.example. Rights under the DPDP Act (India), GDPR, PIPEDA and CCPA are honoured where they apply."
+   ],
+   [
+    "Retention",
+    "Enquiries are kept for up to 24 months unless you become a customer or ask us to delete them sooner."
+   ]
+  ]
+ ],
+ "terms": [
+  "Website terms",
+  [
+   [
+    "Using this site",
+    "This website presents a product in development. Content is provided for information and may change."
+   ],
+   [
+    "No advice",
+    "Tools, calculators and compliance pages give general information, not legal, tax or financial advice."
+   ],
+   [
+    "Downloads and templates",
+    "Templates are provided as starting points. Review them with an advisor before use."
+   ],
+   [
+    "Intellectual property",
+    "The ActyvateHR name, logo and content belong to their owners. You may share links and quote short excerpts with attribution."
+   ],
+   [
+    "Liability",
+    "To the extent the law allows, we are not liable for decisions made based on content from this site."
+   ]
+  ]
+ ],
+ "cookies": [
+  "Cookie policy",
+  [
+   [
+    "Necessary",
+    "Remember your region and cookie choices. Always on."
+   ],
+   [
+    "Analytics",
+    "Help us understand which pages are useful. Off unless you accept."
+   ],
+   [
+    "Marketing",
+    "Measure campaigns. Off unless you accept."
+   ],
+   [
+    "Changing your mind",
+    "Use Cookie settings in the footer at any time."
+   ]
+  ]
+ ],
+ "accessibility": [
+  "Accessibility statement",
+  [
+   [
+    "Our goal",
+    "We aim to meet WCAG 2.1 level AA across this website."
+   ],
+   [
+    "What we do",
+    "Keyboard navigation, visible focus, sufficient contrast, text alternatives, captions for ActyvateHR's speech and reduced motion when your device asks for it."
+   ],
+   [
+    "Known limits",
+    "The spoken tour uses your browser's built-in voices, which vary by device. Captions show everything ActyvateHR says."
+   ],
+   [
+    "Feedback",
+    "Tell us about any barrier at accessibility@actyvatehr.example and we will respond within five business days."
+   ]
+  ]
+ ]
+}

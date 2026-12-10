@@ -1,13 +1,6 @@
 ---
 // The home page. The hero 3D object is the ActyvateHR person-bubble mark.
-import PageLayout from '@/layouts/PageLayout.astro';
-import '@fontsource/albert-sans/400.css';
-import '@fontsource/albert-sans/500.css';
-import '@fontsource/albert-sans/600.css';
-import '@fontsource/geist-mono/500.css';
-import '@/styles/design.css';
-import Header from '@/components/header-footer/Header.astro';
-import Footer from '@/components/header-footer/Footer.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
 import HeroChips from '@/components/common/HeroChips.astro';
 import VoiceGuide from '@/components/common/VoiceGuide.astro';
 import Hero from '@/components/sections/Hero.astro';
@@ -27,12 +20,11 @@ import { organizationSchema, softwareApplicationSchema } from '@/helpers/structu
 const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
 ---
 
-<PageLayout
+<SiteLayout
   description="ActyvateHR is the AI HRMS that screens candidates, scores assessments, tracks attendance, drafts reviews and prepares payroll. Your team approves every step."
   jsonLd={jsonLd}
 >
-  <HeroChips />
-  <Header />
+  <HeroChips slot="before" />
   <main id="top">
     <Hero />
     <ProofBand />
@@ -47,9 +39,8 @@ const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro
     <Faq />
     <Closing />
   </main>
-  <Footer />
-  <VoiceGuide />
-</PageLayout>
+  <VoiceGuide slot="after" />
+</SiteLayout>
 
 <script>
   import { initSite } from '@/animations/site.js';

@@ -1,0 +1,13 @@
+---
+// Icon from the sprite in public/icons.svg (Phosphor icons). Usage: <Icon name="pi-user-plus" />
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+---
+
+<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"
+  ><use href={`/icons.svg#${name}`}></use></svg
+>

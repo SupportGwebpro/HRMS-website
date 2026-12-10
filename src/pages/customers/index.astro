@@ -1,0 +1,36 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import stories from '@/content/data/stories.json';
+---
+
+<InnerPage
+  title="Customers"
+  description="How teams in manufacturing, IT services, retail and healthcare folded hiring, attendance, reviews and payroll prep into ActyvateHR."
+  eyebrow="Customers"
+  heading="Teams that folded five tools into one."
+  lead="Stories from rollouts across manufacturing, IT services, retail, healthcare, logistics and hospitality. Companies, people and figures on this page are sample data."
+  crumbs={[{ label: 'Customers' }]}
+  cta={{ heading: 'Want results like these?', text: 'We will show you how a team your size rolled out.' }}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <div class="grid grid--3" style="margin-top:0">
+        {
+          stories.map(s => (
+            <a class="pcard rv" href={`/customers/${s.id}/`}>
+              <span class="tag">{s.ind} · {s.reg}</span>
+              <h3>“{s.quote}”</h3>
+              <p>
+                {s.who}, {s.role}, {s.co}
+              </p>
+              <div class="stats" style="--n:2;margin-top:4px">
+                {s.metrics.slice(0, 2).map(([n, l]) => <div><strong class="num" style="font-size:28px">{n}</strong><span>{l}</span></div>)}
+              </div>
+              <span class="more">Read the story →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

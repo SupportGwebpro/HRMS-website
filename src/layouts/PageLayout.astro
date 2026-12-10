@@ -2,7 +2,8 @@
 import '@/styles/global.css';
 import Seo from '@/components/seo/Seo.astro';
 
-type Props = import('astro').ComponentProps<typeof Seo>;
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof Seo>;
 const props = Astro.props;
 ---
 
@@ -15,6 +16,7 @@ const props = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <Seo {...props} />
+    <link rel="alternate" type="application/rss+xml" title="ActyvateHR blog" href="/rss.xml" />
   </head>
   <body>
     <slot />

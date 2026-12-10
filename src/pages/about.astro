@@ -1,0 +1,36 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+
+const beliefs: [string, string][] = [
+  ['One record, not five tools', 'Hiring, attendance, reviews and payroll prep should share the same employee data, so nobody copies and pastes.'],
+  ['AI drafts, people decide', 'The assistant prepares the work. Nothing reaches an employee until someone on your team approves it.'],
+  ['Built for local rules', 'Statutory fields, holidays and leave rules for India, the US and Canada are set up from day one.'],
+  ['Plain words everywhere', 'Every screen, report and AI answer should make sense to a busy manager on the first read.'],
+];
+---
+
+<InnerPage
+  title="About us"
+  description="ActyvateHR puts the whole working life of an employee on one AI-powered record, for companies of 20 to 2,000 people in India and North America."
+  eyebrow="About us"
+  heading="One platform for every working life."
+  lead="HR teams spend more time moving data between tools than helping people. We think that should be the other way round."
+  crumbs={[{ label: 'Company' }, { label: 'About us' }]}
+  cta={{ heading: 'Come and see what we built.', text: 'Book a demo, or join the team.' }}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm split">
+      <div class="split__side"><h2 class="sec-title rv">Why ActyvateHR</h2></div>
+      <div class="prose rv">
+        <p>Most companies between 20 and 2,000 people run HR on a patchwork of hiring tools, attendance systems, spreadsheets and documents. Each one works, but none of them talk, so every report is a copy and paste job.</p>
+        <p>ActyvateHR puts the whole working life of an employee on one platform, from application to growth plan, and gives owners, HR and team leads their own view of it. We build for India and North America first because we know those rules and teams well.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What we believe</h2>
+      <div class="grid grid--2">{beliefs.map(([t, d]) => <article class="pcard rv"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+</InnerPage>

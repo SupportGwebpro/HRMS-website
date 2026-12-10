@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
+import partytown from '@astrojs/partytown';
 
 // Production URL. Used for canonical links, Open Graph URLs and sitemap.xml.
 // Set SITE_URL in the hosting provider's env vars once the domain is decided.
@@ -16,5 +18,10 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap()]
+  integrations: [
+    sitemap(), // sitemap-index.xml for search engines
+    mdx(), // write blog posts and long pages in .mdx
+    // runs third-party scripts (analytics, ads, chat) in a web worker: add type="text/partytown" to the script tag
+    partytown({ config: { forward: ['dataLayer.push', 'gtag'] } }),
+  ]
 });

@@ -1,0 +1,18 @@
+{
+ "Essentials": [
+  "core"
+ ],
+ "Growth": [
+  "core",
+  "hiring",
+  "reviews"
+ ],
+ "Complete": [
+  "core",
+  "hiring",
+  "assessments",
+  "reviews",
+  "growth",
+  "assistant"
+ ]
+}

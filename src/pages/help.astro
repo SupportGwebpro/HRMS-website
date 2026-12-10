@@ -1,0 +1,46 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import help from '@/content/data/help.json';
+import { faqSchema } from '@/helpers/structured-data';
+
+const list = help as [string, string, string][];
+const cats = [...new Set(list.map(h => h[0]))];
+---
+
+<InnerPage
+  title="Help center"
+  description="Answers to common questions about setting up and using ActyvateHR: importing employees, leave, attendance, reviews and payroll exports."
+  eyebrow="Help center"
+  heading="How can we help?"
+  lead="Answers to common questions about setting up and using ActyvateHR."
+  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Help center' }]}
+  jsonLd={[faqSchema(list.map(([, q, a]) => [q, a]))]}
+  cta={{ heading: 'Still stuck?', text: 'Send us a message and we will get back within one working day.' }}
+>
+  {
+    cats.map((c, i) => (
+      <section class={i % 2 ? 'sheet' : 'sheet sheet--tone'}>
+        <div class="wrap sec-sm split">
+          <div class="split__side">
+            <h2 class="sec-title rv">{c}</h2>
+          </div>
+          <div class="faq faq--one">
+            <div class="faq__list">
+              {list
+                .filter(h => h[0] === c)
+                .map(([, q, a]) => (
+                  <details>
+                    <summary>
+                      {q}
+                      <span class="ring-dot" aria-hidden="true" />
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</InnerPage>

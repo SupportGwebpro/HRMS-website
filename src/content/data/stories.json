@@ -1,0 +1,198 @@
+[
+ {
+  "id": "nashik-precision",
+  "co": "Nashik Precision",
+  "ind": "Manufacturing",
+  "size": "251 to 1,000",
+  "reg": "India",
+  "people": 640,
+  "mods": [
+   "attendance",
+   "assessments"
+  ],
+  "quote": "Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and payroll just matches.",
+  "who": "Meera Kulkarni",
+  "role": "Head of HR",
+  "metrics": [
+   [
+    "-62%",
+    "payroll corrections"
+   ],
+   [
+    "3 wks",
+    "to go live"
+   ],
+   [
+    "4",
+    "tools retired"
+   ]
+  ],
+  "challenge": "Three plants ran attendance on biometric exports and spreadsheets. Shift swaps were agreed in chat groups, so payroll corrections took two days every month.",
+  "solution": "Attendance and leave went live plant by plant. Supervisors approve swaps on mobile, and certification renewals for safety courses are tracked on each record.",
+  "results": "Payroll corrections fell by 62 percent in the first quarter, and the HR team stopped rebuilding the monthly overtime report by hand."
+ },
+ {
+  "id": "northbay-systems",
+  "co": "Northbay Systems",
+  "ind": "IT services",
+  "size": "101 to 250",
+  "reg": "Canada",
+  "people": 180,
+  "mods": [
+   "hiring",
+   "reviews",
+   "growth"
+  ],
+  "quote": "Our review cycle went from six weeks of chasing to nine days. Managers walked in with the notes already there.",
+  "who": "Daniel Lavoie",
+  "role": "COO",
+  "metrics": [
+   [
+    "9 days",
+    "review cycle"
+   ],
+   [
+    "94%",
+    "on-time reviews"
+   ],
+   [
+    "-11 hrs",
+    "per manager"
+   ]
+  ],
+  "challenge": "Reviews ran on documents and email. Managers rebuilt each review from memory, and the cycle stretched over six weeks.",
+  "solution": "Goals and weekly check-ins moved into ActyvateHR. Peer notes are collected automatically and appear in the review when the cycle opens.",
+  "results": "The cycle now closes in nine days with 94 percent of reviews on time, and managers save about eleven hours each."
+ },
+ {
+  "id": "sharma-living",
+  "co": "Sharma Living",
+  "ind": "Retail",
+  "size": "1,000+",
+  "reg": "India",
+  "people": 1150,
+  "mods": [
+   "hiring",
+   "attendance",
+   "assistant"
+  ],
+  "quote": "I can answer the board's headcount question from my phone, in the meeting, without calling anyone.",
+  "who": "Anita Sharma",
+  "role": "Founder",
+  "metrics": [
+   [
+    "12 to 1",
+    "monthly reports"
+   ],
+   [
+    "-38%",
+    "time to hire"
+   ],
+   [
+    "31",
+    "stores live"
+   ]
+  ],
+  "challenge": "Thirty-one stores reported headcount and attendance separately, and seasonal hiring overwhelmed a small HR team.",
+  "solution": "Store rosters, mobile check-in and bulk hiring went live store by store. The founder uses the assistant for live headcount questions.",
+  "results": "Twelve monthly reports became one live dashboard, and time to hire for store roles dropped by 38 percent."
+ },
+ {
+  "id": "kestrel-health",
+  "co": "Kestrel Health",
+  "ind": "Healthcare",
+  "size": "51 to 100",
+  "reg": "United States",
+  "people": 96,
+  "mods": [
+   "attendance",
+   "assessments",
+   "reviews"
+  ],
+  "quote": "Every licence renewal now shows up a month ahead. We have not had a lapsed credential since we switched.",
+  "who": "Rachel Okafor",
+  "role": "Practice Manager",
+  "metrics": [
+   [
+    "0",
+    "lapsed credentials"
+   ],
+   [
+    "5 days",
+    "setup"
+   ],
+   [
+    "100%",
+    "licences tracked"
+   ]
+  ],
+  "challenge": "Clinical licences and certifications were tracked in a shared spreadsheet that no one owned.",
+  "solution": "Credentials moved onto each employee record with renewal reminders for staff and managers.",
+  "results": "No credential has lapsed since go-live, and rosters now balance night shifts fairly."
+ },
+ {
+  "id": "velora-logistics",
+  "co": "Velora Logistics",
+  "ind": "Logistics",
+  "size": "251 to 1,000",
+  "reg": "United States",
+  "people": 420,
+  "mods": [
+   "attendance",
+   "hiring"
+  ],
+  "quote": "Drivers check in from the depot app and overtime is visible the same day, not after payroll closes.",
+  "who": "Marcus Bell",
+  "role": "VP Operations",
+  "metrics": [
+   [
+    "-27%",
+    "unplanned overtime"
+   ],
+   [
+    "same day",
+    "overtime visibility"
+   ],
+   [
+    "6",
+    "depots live"
+   ]
+  ],
+  "challenge": "Overtime was only visible after payroll closed, so depots overspent before anyone noticed.",
+  "solution": "Mobile check-in with geo-fencing at each depot and daily overtime alerts for managers.",
+  "results": "Unplanned overtime dropped by 27 percent across six depots."
+ },
+ {
+  "id": "maple-and-main",
+  "co": "Maple & Main",
+  "ind": "Hospitality",
+  "size": "101 to 250",
+  "reg": "Canada",
+  "people": 210,
+  "mods": [
+   "attendance",
+   "hiring",
+   "growth"
+  ],
+  "quote": "Provincial holiday rules used to be a guessing game. Now each location just follows its own calendar.",
+  "who": "Sophie Tremblay",
+  "role": "HR Director",
+  "metrics": [
+   [
+    "3",
+    "provinces"
+   ],
+   [
+    "-45%",
+    "scheduling time"
+   ],
+   [
+    "2x",
+    "internal promotions"
+   ]
+  ],
+  "challenge": "Restaurants in three provinces followed different statutory holidays and vacation pay rules.",
+  "solution": "Holiday calendars and leave rules per province, with growth paths for kitchen and front-of-house staff.",
+  "results": "Scheduling time fell by 45 percent and internal promotions doubled in a year."
+ }
+]

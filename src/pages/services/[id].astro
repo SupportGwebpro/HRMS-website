@@ -1,0 +1,94 @@
+---
+// One page per service. Copy: src/content/data/services.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import services from '@/content/data/services.json';
+import { faqSchema } from '@/helpers/structured-data';
+
+type Service = (typeof services)[keyof typeof services];
+export function getStaticPaths() {
+  return Object.entries(services as Record<string, Service>).map(([id, s]) => ({ params: { id }, props: { s, id } }));
+}
+const { s, id } = Astro.props as { s: Service; id: string };
+const others = Object.entries(services).filter(([k]) => k !== id);
+const faq = s.faq as [string, string][];
+---
+
+<InnerPage
+  title={s.name}
+  description={s.lede.slice(0, 158)}
+  eyebrow={`Services · ${s.name}`}
+  heading={s.title}
+  lead={s.lede}
+  crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name }]}
+  jsonLd={faq.length ? [faqSchema(faq)] : []}
+>
+  <div slot="hero-actions" class="hero__ctas">
+    <a class="btn btn--ink btn--lg" href="/#book">Plan my rollout<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+  </div>
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What is included</h2>
+      <div class="grid grid--3">
+        {
+          s.inc.map(([ic, t, d]) => (
+            <article class="pcard rv">
+              <span class="tile-ic" set:html={ic} />
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap sec-sm split">
+      <div class="split__side"><h2 class="sec-title rv">How it runs</h2></div>
+      <ol class="steps-v">
+        {s.steps.map(([when, what]) => <li class="rv"><b class="mono">{when}</b><span>{what}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {
+    faq.length > 0 && (
+      <section class="sheet sheet--tone">
+        <div class="wrap sec-sm">
+          <h2 class="sec-title rv">Questions</h2>
+          <div class="faq faq--one" style="margin-top:32px">
+            <div class="faq__list">
+              {faq.map(([q, a]) => (
+                <details>
+                  <summary>
+                    {q}
+                    <span class="ring-dot" aria-hidden="true" />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Other services</h2>
+      <div class="grid grid--4">
+        {
+          others.map(([k, o]) => (
+            <a class="pcard rv" href={`/services/${k}/`}>
+              <span class="tile-ic" set:html={o.ic} />
+              <h3>{o.name}</h3>
+              <span class="more">Learn more →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

@@ -1,0 +1,215 @@
+[
+ {
+  "slug": "five-logins-cost",
+  "kind": "Blog",
+  "title": "What five HR logins really cost a 200-person company",
+  "date": "2026-09-18",
+  "read": 6,
+  "mod": "All",
+  "sum": "A plain look at the hours lost when hiring, attendance, reviews and payroll live in separate tools.",
+  "body": [
+   [
+    "p",
+    "Most growing companies do not choose to run HR on five tools. It happens one problem at a time: a hiring tool when recruiting picks up, a biometric system for attendance, a spreadsheet for leave, documents for reviews and a payroll provider that expects clean data every month."
+   ],
+   [
+    "h",
+    "Where the time goes"
+   ],
+   [
+    "p",
+    "The cost is rarely the licences. It is the copying. Every report that crosses two tools needs someone to export, clean and paste. In a 200-person company that is typically several hours a week for HR and a few minutes per employee per month for managers."
+   ],
+   [
+    "ul",
+    [
+     "Rebuilding headcount and overtime reports by hand",
+     "Chasing approvals that live in email",
+     "Fixing payroll inputs after the month closes"
+    ]
+   ],
+   [
+    "h",
+    "A simple way to measure it"
+   ],
+   [
+    "p",
+    "Count the tools, count the people who touch them and estimate the minutes each spends moving data between them. Our team runs this with you in the demo and gives you a number you can take to your next budget meeting."
+   ],
+   [
+    "q",
+    "The question is not whether you can afford one system. It is how long you can afford five."
+   ],
+   [
+    "p",
+    "When the record is shared, the copying disappears. That is the whole idea behind ActyvateHR."
+   ]
+  ]
+ },
+ {
+  "slug": "leave-policy-checklist",
+  "kind": "Blog",
+  "title": "A leave policy checklist for teams in India, the US and Canada",
+  "date": "2026-09-02",
+  "read": 7,
+  "mod": "Attendance",
+  "sum": "The questions every leave policy should answer before it reaches employees.",
+  "body": [
+   [
+    "p",
+    "A good leave policy is short, specific and local. The same company can need different rules for an office in Pune, a team in Texas and a store in Ontario."
+   ],
+   [
+    "h",
+    "Questions to answer"
+   ],
+   [
+    "ul",
+    [
+     "Which leave types exist and how many days each",
+     "How leave accrues and whether it carries forward",
+     "Who approves, and what happens when they are away",
+     "How public holidays are chosen per location",
+     "What notice is needed and how emergencies are handled"
+    ]
+   ],
+   [
+    "h",
+    "Keep it local"
+   ],
+   [
+    "p",
+    "Minimum entitlements come from state, provincial and national law, and they change. Write your policy on top of the legal minimum and review it every year."
+   ],
+   [
+    "p",
+    "Our free leave policy builder turns these answers into a first draft you can review with your advisor."
+   ]
+  ]
+ },
+ {
+  "slug": "structured-interviews",
+  "kind": "Blog",
+  "title": "Structured interviews: fairer hiring in four steps",
+  "date": "2026-08-21",
+  "read": 5,
+  "mod": "Hiring",
+  "sum": "Why scorecards beat gut feel, and how to introduce them without slowing hiring down.",
+  "body": [
+   [
+    "p",
+    "Unstructured interviews feel natural, but they reward confidence over competence. Structured interviews ask every candidate the same questions and score them against the same scale."
+   ],
+   [
+    "h",
+    "The four steps"
+   ],
+   [
+    "ol",
+    [
+     "Agree the three to five skills that matter for the role",
+     "Write one or two questions per skill",
+     "Score each answer on a defined scale before discussing",
+     "Compare scores side by side, then decide"
+    ]
+   ],
+   [
+    "p",
+    "The result is faster debriefs and decisions you can explain."
+   ]
+  ]
+ },
+ {
+  "slug": "review-cycle-nine-days",
+  "kind": "Blog",
+  "title": "How to run a review cycle in nine days",
+  "date": "2026-08-05",
+  "read": 6,
+  "mod": "Reviews",
+  "sum": "Collect evidence all quarter so the review itself is short.",
+  "body": [
+   [
+    "p",
+    "Long review cycles are usually long because managers start from a blank page. The fix is to collect evidence continuously."
+   ],
+   [
+    "h",
+    "Collect as you go"
+   ],
+   [
+    "ul",
+    [
+     "Weekly two-line check-ins",
+     "Goals with clear owners and dates",
+     "Peer notes requested at the end of each project"
+    ]
+   ],
+   [
+    "h",
+    "Then decide quickly"
+   ],
+   [
+    "p",
+    "When the cycle opens, the draft is already there. Managers edit rather than write, and calibration takes a single meeting."
+   ]
+  ]
+ },
+ {
+  "slug": "career-paths-retention",
+  "kind": "Blog",
+  "title": "Career paths are a retention tool, not an HR project",
+  "date": "2026-07-22",
+  "read": 5,
+  "mod": "Growth",
+  "sum": "People stay when they can see their next step. Here is how to show it.",
+  "body": [
+   [
+    "p",
+    "Exit interviews repeat the same reason more often than any other: there was no visible next step."
+   ],
+   [
+    "h",
+    "Make the path visible"
+   ],
+   [
+    "p",
+    "Define levels for each role family, list the skills each level needs and link gaps to learning. Then let every employee see their own path."
+   ],
+   [
+    "p",
+    "It does not need to be perfect. It needs to exist and be honest."
+   ]
+  ]
+ },
+ {
+  "slug": "ai-in-hr-guardrails",
+  "kind": "Blog",
+  "title": "Using AI in HR without losing trust",
+  "date": "2026-07-08",
+  "read": 6,
+  "mod": "Assistant",
+  "sum": "Permissions, approvals and transparency: three guardrails for AI in people work.",
+  "body": [
+   [
+    "p",
+    "AI assistants can answer people questions in seconds. They also raise fair questions about privacy and fairness."
+   ],
+   [
+    "h",
+    "Three guardrails"
+   ],
+   [
+    "ol",
+    [
+     "Answers follow the same permissions as the person asking",
+     "Every action waits for a human to approve it",
+     "Every answer shows where the data came from"
+    ]
+   ],
+   [
+    "p",
+    "These rules are built into the ActyvateHR assistant from the start."
+   ]
+  ]
+ }
+]

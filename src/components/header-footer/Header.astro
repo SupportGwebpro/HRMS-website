@@ -1,26 +1,79 @@
 ---
+// Site header: logo, mega menu (desktop), drawer menu (mobile). Menu data: src/settings/nav.ts
 import Logo from '@/components/header-footer/Logo.astro';
+import Icon from '@/components/common/Icon.astro';
+import { NAV } from '@/settings/nav';
 ---
 
 <header class="nav" id="nav">
   <div class="wrap">
     <div class="nav__bar">
-      <a class="logo" href="#top" aria-label="ActyvateHR home"><Logo href={null} class="on-light" size="30px" /><Logo href={null} variant="dark" class="on-dark" size="30px" /></a>
+      <a class="logo" href="/" aria-label="ActyvateHR home"
+        ><Logo href={null} class="on-light" size="30px" /><Logo href={null} variant="dark" class="on-dark" size="30px" /></a
+      >
       <nav class="nav__links" aria-label="Primary">
-        <a href="#platform">Platform</a>
-        <a href="#ask">ActyvateHR AI</a>
-        <a href="#stories">Customers</a>
-        <a href="#connect">Integrations</a>
-        <a href="#faq">FAQ</a>
+        <ul class="mm">
+          {
+            NAV.map(m =>
+              m.href ? (
+                <li><a href={m.href}>{m.label}</a></li>
+              ) : (
+                <li class="mm__item">
+                  <button type="button" class="mm__btn" aria-expanded="false" aria-controls={`mega-${m.key}`}>
+                    {m.label}
+                    <Icon name="pi-caret-down" size={14} />
+                  </button>
+                  <div class="mega" id={`mega-${m.key}`} hidden>
+                    <div class="mega__cols" style={`--cols:${m.groups!.length}`}>
+                      {m.groups!.map(g => (
+                        <div class="mega__col">
+                          <p class="mono">{g.heading}</p>
+                          {g.items.map(it => (
+                            <a class={it.desc ? 'mi' : 'mi mi--sm'} href={it.href}>
+                              {it.icon && <span class="tile-ic"><Icon name={it.icon} size={18} /></span>}
+                              <span>
+                                <b>{it.label}</b>
+                                {it.desc && <small>{it.desc}</small>}
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                    {m.feature && (
+                      <div class="mega__feat">
+                        <span class="ring-dot" aria-hidden="true" />
+                        <b>{m.feature.heading}</b>
+                        <p>{m.feature.text}</p>
+                        <a class="btn btn--ink" href={m.feature.href}>{m.feature.cta}</a>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ),
+            )
+          }
+        </ul>
       </nav>
       <div class="nav__right">
-        <a class="btn btn--ink" href="#book">Book a demo</a>
+        <a class="btn btn--ink" href="/#book">Book a demo</a>
       </div>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
     <nav class="menu" id="menu" aria-label="Mobile">
-      <a href="#platform">Platform</a><a href="#ask">ActyvateHR AI</a><a href="#stories">Customers</a><a href="#connect">Integrations</a><a href="#faq">FAQ</a>
-      <a class="btn btn--ink" href="#book">Book a 30-min demo</a>
+      {
+        NAV.map(m =>
+          m.href ? (
+            <a href={m.href}>{m.label}</a>
+          ) : (
+            <details class="menu__grp">
+              <summary>{m.label}</summary>
+              {m.groups!.flatMap(g => g.items).map(it => <a class="menu__sub" href={it.href}>{it.label}</a>)}
+            </details>
+          ),
+        )
+      }
+      <a class="btn btn--ink" href="/#book">Book a 30-min demo</a>
     </nav>
   </div>
 </header>

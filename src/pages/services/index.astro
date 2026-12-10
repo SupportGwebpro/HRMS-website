@@ -1,0 +1,35 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import services from '@/content/data/services.json';
+---
+
+<InnerPage
+  title="Services"
+  description="Implementation, data migration, payroll setup, training and premium support from the ActyvateHR team. Most teams go live in 3 to 4 weeks."
+  eyebrow="Services"
+  heading="We set it up with you."
+  lead="A named specialist, a written plan and clean data on day one. Most teams under 500 people run their first payroll-ready month inside a month."
+  crumbs={[{ label: 'Services' }]}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <div class="grid grid--3" style="margin-top:0">
+        {
+          Object.entries(services).map(([id, s]) => (
+            <a class="pcard rv" href={`/services/${id}/`}>
+              <span class="tile-ic" set:html={s.ic} />
+              <h3>{s.name}</h3>
+              <p>{s.lede}</p>
+              <span class="more">Learn more →</span>
+            </a>
+          ))
+        }
+        <a class="pcard rv" href="/partners/">
+          <h3>Partner program</h3>
+          <p>For HR consultants and payroll firms who implement ActyvateHR for their clients.</p>
+          <span class="more">Become a partner →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</InnerPage>

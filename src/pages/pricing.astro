@@ -1,0 +1,123 @@
+---
+// Pricing: per active employee per month, built from modules. Sample prices: src/content/data/modules.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import modules from '@/content/data/modules.json';
+import presets from '@/content/data/presets.json';
+import { faqSchema } from '@/helpers/structured-data';
+
+const CUR = { INR: '₹', USD: '$', CAD: 'CA$' } as const;
+type Cur = keyof typeof CUR;
+const price = (keys: string[], c: Cur) => modules.filter(m => keys.includes(m.k)).reduce((a, m) => a + (m[c] as number), 0);
+const plans = Object.entries(presets as Record<string, string[]>).map(([name, keys]) => ({ name, keys, prices: { INR: price(keys, 'INR'), USD: price(keys, 'USD'), CAD: price(keys, 'CAD') } }));
+const blurb: Record<string, string> = {
+  Essentials: 'Core HR, attendance and leave for teams getting off spreadsheets.',
+  Growth: 'Add hiring and performance reviews as the team grows.',
+  Complete: 'Every module, with the AI assistant across all of it.',
+};
+const faq: [string, string][] = [
+  ['Is there a minimum?', 'Plans start at 20 active employees.'],
+  ['Do you offer volume pricing?', 'Teams of 500 or more receive volume pricing. Talk to us for a written quote.'],
+  ['Are inactive employees billed?', 'No. You pay only for active employees each month.'],
+  ['Is implementation included?', 'Implementation is included with annual plans for teams up to 500 employees.'],
+];
+---
+
+<InnerPage
+  title="Pricing"
+  description="ActyvateHR pricing: pay per active employee per month for the modules you use. Start with core HR and add hiring, assessments, reviews and the AI assistant."
+  eyebrow="Pricing"
+  heading="Pay for the modules you use. Nothing else."
+  lead="Priced per active employee per month. Start with core HR and add modules as you grow. Inactive employees are never billed. Sample pricing for this concept."
+  crumbs={[{ label: 'Pricing' }]}
+  jsonLd={[faqSchema(faq)]}
+>
+  <div slot="hero-actions" class="seg" role="group" aria-label="Currency">
+    {(Object.keys(CUR) as Cur[]).map((c, i) => <button type="button" data-cur={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+  </div>
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <div class="pricing" style="margin-top:0">
+        {
+          plans.map((p, i) => (
+            <article class={i === 1 ? 'plan plan--hi rv' : 'plan rv'}>
+              <span class="mono">{i === 1 ? 'Most teams start here' : 'Plan'}</span>
+              <h3>{p.name}</h3>
+              <p>{blurb[p.name]}</p>
+              <p class="price">
+                {(Object.keys(CUR) as Cur[]).map((c, k) => (
+                  <span data-price={c} hidden={k !== 0}>
+                    {CUR[c]}
+                    {p.prices[c]}
+                  </span>
+                ))}
+                <small> / employee / month</small>
+              </p>
+              <ul>
+                {modules
+                  .filter(m => p.keys.includes(m.k))
+                  .map(m => (
+                    <li>
+                      <span class="ring-dot" aria-hidden="true" />
+                      {m.name}
+                    </li>
+                  ))}
+              </ul>
+              <a class={i === 1 ? 'btn btn--rose' : 'btn btn--ink'} href="/#book">Book a demo</a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="card-note" style="margin-top:16px">Prices exclude applicable taxes. Annual billing saves 15 percent.</p>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Every module, priced on its own</h2>
+      <table class="cmp rv">
+        <thead><tr><th>Module</th><th>What it covers</th><th>Per employee / month</th></tr></thead>
+        <tbody>
+          {
+            modules.map(m => (
+              <tr>
+                <td><b>{m.name}</b>{m.req && <><br /><small>Required</small></>}</td>
+                <td>{m.d}</td>
+                <td>
+                  {(Object.keys(CUR) as Cur[]).map((c, k) => (
+                    <span data-price={c} hidden={k !== 0}>
+                      {CUR[c]}
+                      {m[c]}
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Pricing questions</h2>
+      <div class="faq faq--one" style="margin-top:32px">
+        <div class="faq__list">
+          {faq.map(([q, a]) => <details><summary>{q}<span class="ring-dot" aria-hidden="true" /></summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </div>
+  </section>
+</InnerPage>
+
+<script>
+  // currency switch: show the matching price spans
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-cur]')];
+  btns.forEach(b =>
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-price]').forEach(s => (s.hidden = s.dataset.price !== b.dataset.cur));
+    }),
+  );
+</script>

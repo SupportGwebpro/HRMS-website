@@ -1,0 +1,362 @@
+[
+ {
+  "id": "hiring",
+  "name": "Hiring",
+  "m": "Hire",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
+  "c": "c1",
+  "pos": [
+   17,
+   16
+  ],
+  "h": "Hire the right person, then hand them a ready record.",
+  "lede": "Post a role once, screen candidates together and turn an accepted offer into an employee record without typing anything twice.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-megaphone\"/></svg>",
+    "Post once, reach everywhere",
+    "Publish to your careers page and job boards from a single form, with approvals built in."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-kanban\"/></svg>",
+    "One shared pipeline",
+    "Recruiters and managers screen, schedule and score candidates on the same board."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-identification-card\"/></svg>",
+    "Offer to day one",
+    "An accepted offer becomes a record with documents, manager and start date already set."
+   ]
+  ],
+  "how": [
+   [
+    "Open the role",
+    "Pick a template, set the budget band and send it for approval."
+   ],
+   [
+    "Screen together",
+    "Scorecards keep every interviewer judging the same skills."
+   ],
+   [
+    "Offer and onboard",
+    "Send the offer, collect documents and plan the first week."
+   ]
+  ],
+  "st": [
+   [
+    "-38%",
+    "time to hire"
+   ],
+   [
+    "19 days",
+    "average time to offer"
+   ],
+   [
+    "1 click",
+    "candidate to employee"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>Data analyst · Pune</b><span class=\"tag\">Open 18 days</span></div><div class=\"funnel\"><div><span>Applied</span><b>312</b></div><div><span>Screened</span><b>96</b></div><div><span>Interviewed</span><b>28</b></div><div><span>Hired</span><b>9</b></div></div>",
+  "line": "This is hiring. Post once, screen together, and every new hire arrives with a ready record."
+ },
+ {
+  "id": "assessments",
+  "name": "Assessments",
+  "m": "Assess",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
+  "c": "c2",
+  "pos": [
+   83,
+   16
+  ],
+  "h": "Fair skill checks, scored the same way for everyone.",
+  "lede": "Role-based tests and structured interviews give every candidate and employee the same chance, and the scores stay on their record.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-books\"/></svg>",
+    "Ready test library",
+    "Start from tests for sales, operations, support and engineering roles, then adjust."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-list-checks\"/></svg>",
+    "Structured scorecards",
+    "Interviewers rate defined skills, so decisions rest on evidence, not memory."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrows-left-right\"/></svg>",
+    "Scores that travel",
+    "Results feed reviews and growth plans long after the hiring decision."
+   ]
+  ],
+  "how": [
+   [
+    "Choose the skills",
+    "Pick the skills that matter for the role."
+   ],
+   [
+    "Send the check",
+    "Candidates or employees take it on any device."
+   ],
+   [
+    "Compare fairly",
+    "See scores side by side with the same scale."
+   ]
+  ],
+  "st": [
+   [
+    "3x",
+    "more structured interviews"
+   ],
+   [
+    "12 min",
+    "to build a new test"
+   ],
+   [
+    "100%",
+    "scores kept on the record"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>Skills check · Ops lead</b><span class=\"tag\">Sample</span></div><div style=\"display:flex;gap:18px;align-items:center\"><div class=\"ring\"><span>86</span></div><div class=\"hbars\" style=\"flex:1\"><div>Process<span><i style=\"--w:90%\"></i></span>9</div><div>Comms<span><i style=\"--w:80%\"></i></span>8</div><div>Planning<span><i style=\"--w:70%\"></i></span>7</div></div></div>",
+  "line": "Here are assessments. Every person gets the same fair skill check, and the score stays on their record."
+ },
+ {
+  "id": "attendance",
+  "name": "Attendance and leave",
+  "m": "Attend",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+  "c": "c3",
+  "pos": [
+   85,
+   44
+  ],
+  "h": "Shifts, leave and holidays that payroll can trust.",
+  "lede": "Check in from a phone, apply leave in seconds and send clean attendance data to payroll in India, the US or Canada.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-device-mobile\"/></svg>",
+    "Mobile check-in",
+    "Shift rules, geo-fencing and late marks handled for office, field and plant teams."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-trifold\"/></svg>",
+    "Leave by region",
+    "Policies and holiday calendars set per state or province, all in one company."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-export\"/></svg>",
+    "Payroll-ready exports",
+    "Approved attendance and leave flow to your payroll provider every month."
+   ]
+  ],
+  "how": [
+   [
+    "Set your policies",
+    "Import shifts, leave types and holiday calendars."
+   ],
+   [
+    "Teams check in",
+    "People mark attendance and request leave on mobile."
+   ],
+   [
+    "Close the month",
+    "Approve exceptions and export to payroll."
+   ]
+  ],
+  "st": [
+   [
+    "-62%",
+    "payroll corrections"
+   ],
+   [
+    "98%",
+    "on-time attendance"
+   ],
+   [
+    "3 taps",
+    "to apply for leave"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>October · Operations</b><span class=\"tag\">38 people</span></div><div class=\"cal\"><i></i><i></i><i></i><i class=\"o\"></i><i></i><i class=\"w\"></i><i class=\"w\"></i><i></i><i class=\"h\"></i><i></i><i></i><i></i><i class=\"w\"></i><i class=\"w\"></i><i></i><i></i><i class=\"o\"></i><i class=\"o\"></i><i></i><i class=\"w\"></i></div><div class=\"mini-row\"><span>Present today</span><b>35 of 38</b></div>",
+  "line": "This is attendance and leave. Shifts, holidays and leave by region, ready for payroll every month."
+ },
+ {
+  "id": "reviews",
+  "name": "Performance reviews",
+  "m": "Review",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
+  "c": "c4",
+  "pos": [
+   83,
+   72
+  ],
+  "h": "Reviews that arrive already written.",
+  "lede": "Goals, check-ins and peer notes collect through the quarter, so managers open the cycle with the evidence in front of them.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-target\"/></svg>",
+    "Goals and check-ins",
+    "Set goals together and log short check-ins that roll up into the review."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chats-circle\"/></svg>",
+    "Peer notes",
+    "Collect feedback from colleagues without chasing anyone by email."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-scales\"/></svg>",
+    "Calibration view",
+    "Compare ratings across teams to keep outcomes fair."
+   ]
+  ],
+  "how": [
+   [
+    "Plan the cycle",
+    "Choose who reviews whom and the dates."
+   ],
+   [
+    "Gather evidence",
+    "Goals, notes and scores fill in automatically."
+   ],
+   [
+    "Decide and share",
+    "Calibrate, sign off and share outcomes."
+   ]
+  ],
+  "st": [
+   [
+    "9 days",
+    "review cycle"
+   ],
+   [
+    "94%",
+    "on-time reviews"
+   ],
+   [
+    "-11 hrs",
+    "per manager each cycle"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>Q3 review · Priya Raman</b><span class=\"tag\">Sample</span></div><div class=\"stars\"><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star\"/></svg></div><div class=\"mini-row\"><span>Goals met</span><b>4 of 5</b></div><div class=\"mini-row\"><span>Peer notes</span><b>7 received</b></div>",
+  "line": "Here are performance reviews. Goals and peer notes gather all quarter, so the review is nearly written."
+ },
+ {
+  "id": "growth",
+  "name": "Growth paths",
+  "m": "Grow",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plant\"/></svg>",
+  "c": "c5",
+  "pos": [
+   17,
+   72
+  ],
+  "h": "Show every person where they can go next.",
+  "lede": "Career paths, skill gaps and learning plans live on the same record, so growth conversations start with facts.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-path\"/></svg>",
+    "Career paths",
+    "Map the roles each person can grow into and what each step needs."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-graduation-cap\"/></svg>",
+    "Skills to courses",
+    "Gaps from assessments and reviews link straight to learning."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-users-three\"/></svg>",
+    "Succession view",
+    "See who is ready for key roles before you need them."
+   ]
+  ],
+  "how": [
+   [
+    "Map the paths",
+    "Define levels and skills for each role family."
+   ],
+   [
+    "Spot the gaps",
+    "Assessments and reviews show what is missing."
+   ],
+   [
+    "Plan the next step",
+    "Agree a plan and track progress on the record."
+   ]
+  ],
+  "st": [
+   [
+    "64%",
+    "average path progress"
+   ],
+   [
+    "2x",
+    "internal moves"
+   ],
+   [
+    "-21%",
+    "regretted attrition"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>Path · Ops lead to Ops manager</b><span class=\"tag\">64%</span></div><div class=\"bar\"><i style=\"width:64%\"></i></div><div class=\"steps-path\"><span>Associate</span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-caret-right\"/></svg><span class=\"now\">Lead</span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-caret-right\"/></svg><span>Manager</span></div>",
+  "line": "This is growth paths. Everyone can see where they can go next, and what gets them there."
+ },
+ {
+  "id": "assistant",
+  "name": "AI assistant",
+  "m": "Assistant",
+  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",
+  "c": "c2",
+  "pos": [
+   15,
+   44
+  ],
+  "h": "Ask in plain words. Approve the next step.",
+  "lede": "The assistant reads across every module, answers within each person's access and drafts actions that wait for a human to approve.",
+  "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-magnifying-glass\"/></svg>",
+    "Answers across modules",
+    "Leave, hiring, reviews and growth in one question."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-lock-key\"/></svg>",
+    "Follows permissions",
+    "A team lead sees their team. HR sees the company."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-hand-pointing\"/></svg>",
+    "You approve actions",
+    "Drafts and reminders never go out without a person."
+   ]
+  ],
+  "how": [
+   [
+    "Ask a question",
+    "Type it the way you would ask a colleague."
+   ],
+   [
+    "Check the answer",
+    "See the people and numbers behind it."
+   ],
+   [
+    "Approve the step",
+    "Send the draft, reminder or update."
+   ]
+  ],
+  "st": [
+   [
+    "4 sec",
+    "average answer time"
+   ],
+   [
+    "0",
+    "actions sent without approval"
+   ],
+   [
+    "5",
+    "modules it reads"
+   ]
+  ],
+  "vis": "<div class=\"row\"><b>&gt; Who is on leave next week in Sales?</b></div><div class=\"chiprow\"><span class=\"person\"><i>RK</i>Rohan K · Mon to Wed</span><span class=\"person\"><i>SL</i>Sara L · Thu</span><span class=\"person\"><i>NV</i>Neha V · all week</span></div><div class=\"draft\">Coverage stays above 70% all week. Want me to notify the Sales lead?</div>",
+  "line": "Meet the assistant. Ask in plain words, check the answer, and approve the next step."
+ }
+]

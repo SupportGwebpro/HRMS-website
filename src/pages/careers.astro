@@ -1,0 +1,38 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import jobs from '@/content/data/jobs.json';
+
+const list = jobs as [string, string, string, string][];
+---
+
+<InnerPage
+  title="Careers"
+  description="Join ActyvateHR. A small team across India and North America helping HR teams get their week back."
+  eyebrow="Careers"
+  heading="Help us give HR teams their week back."
+  lead="We are a small team across India and North America. We value clear writing, careful work and kindness. Sample job listings for the concept."
+  crumbs={[{ label: 'Company' }, { label: 'Careers' }]}
+  cta={false}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Open roles</h2>
+      <div class="grid">
+        {
+          list.map(([title, team, loc, type]) => (
+            <a class="row-link rv" href={`mailto:careers@actyvatehr.example?subject=${encodeURIComponent(title)}`}>
+              <span>
+                <b>{title}</b>
+                <br />
+                <small>
+                  {team} · {loc} · {type}
+                </small>
+              </span>
+              <span class="more">Apply →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

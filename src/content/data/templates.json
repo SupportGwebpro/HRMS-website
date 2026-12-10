@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "onboarding-checklist",
+  "title": "Onboarding checklist",
+  "sum": "Everything to prepare before and during an employee's first week.",
+  "text": "ONBOARDING CHECKLIST\n\nBEFORE DAY ONE\n[ ] Offer letter signed and stored on the record\n[ ] Laptop, accounts and access requested\n[ ] Buddy assigned\n[ ] First-week calendar shared\n[ ] Payroll and statutory details collected\n\nDAY ONE\n[ ] Welcome and introductions\n[ ] Policies acknowledged (leave, code of conduct, IT)\n[ ] Workspace and tools set up\n[ ] Lunch with the team\n\nFIRST WEEK\n[ ] Role expectations and 30/60/90 day goals agreed\n[ ] Key meetings attended\n[ ] First check-in with manager\n\nFIRST 30 DAYS\n[ ] Probation goals reviewed\n[ ] Feedback from buddy and manager\n[ ] Training plan confirmed\n"
+ },
+ {
+  "slug": "performance-review-form",
+  "title": "Performance review form",
+  "sum": "A simple, fair review structure with a five-point scale.",
+  "text": "PERFORMANCE REVIEW FORM\n\nEmployee:\nManager:\nPeriod:\n\nRATING SCALE\n1 Below expectations  2 Partly meets  3 Meets  4 Exceeds  5 Outstanding\n\n1. GOALS\nGoal | Result | Rating (1-5) | Evidence\n\n2. SKILLS\nSkill | Rating (1-5) | Example\n\n3. WHAT WENT WELL\n\n4. WHAT TO IMPROVE\n\n5. GROWTH FOR NEXT PERIOD\nNext role or skill | Support needed | Target date\n\n6. OVERALL RATING (1-5)\n\nSigned (employee):        Date:\nSigned (manager):         Date:\n"
+ },
+ {
+  "slug": "exit-checklist",
+  "title": "Exit checklist",
+  "sum": "A respectful, complete offboarding sequence.",
+  "text": "EXIT CHECKLIST\n\n[ ] Resignation or termination letter stored\n[ ] Last working day confirmed\n[ ] Handover plan agreed\n[ ] Exit interview scheduled\n[ ] Equipment returned\n[ ] Access revoked on last day\n[ ] Final pay, leave encashment and statutory forms processed\n[ ] Experience or relieving letter issued\n[ ] Record archived according to retention policy\n"
+ },
+ {
+  "slug": "attendance-policy",
+  "title": "Attendance policy template",
+  "sum": "Working hours, check-in, lateness and remote work rules.",
+  "text": "ATTENDANCE POLICY\n\n1. Working hours\nStandard hours are [hours] from [start] to [end], [days].\n\n2. Recording attendance\nEmployees record attendance through ActyvateHR (mobile or web) at the start and end of each shift.\n\n3. Lateness\nArrivals more than [minutes] minutes after the start time are marked late. [Number] late marks in a month lead to a conversation with the manager.\n\n4. Remote work\nRemote days must be requested and approved in advance.\n\n5. Overtime\nOvertime must be pre-approved by the manager and is compensated according to local law.\n\n6. Review\nThis policy is reviewed every year.\n"
+ },
+ {
+  "slug": "job-description",
+  "title": "Job description template",
+  "sum": "A clear, inclusive structure for any role.",
+  "text": "JOB DESCRIPTION\n\nRole title:\nTeam:\nLocation and work mode:\n\nABOUT THE ROLE\nTwo or three sentences on why this role exists.\n\nWHAT YOU WILL DO\n- \n- \n- \n\nWHAT YOU WILL BRING\n- Required skill\n- Required skill\n\nNICE TO HAVE\n- \n\nHOW WE HIRE\nScreening call, skills check, structured interview, offer.\n\nWe welcome applicants of every background.\n"
+ }
+]

@@ -1,0 +1,63 @@
+---
+// Blog posts. Copy: src/content/data/posts.json (body blocks: p, h, ul, ol, q).
+import InnerPage from '@/layouts/InnerPage.astro';
+import posts from '@/content/data/posts.json';
+import { articleSchema } from '@/helpers/structured-data';
+
+export function getStaticPaths() {
+  return posts.map(p => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const more = posts.filter(x => x.slug !== p.slug).slice(0, 3);
+type Block = [string, string | string[]];
+---
+
+<InnerPage
+  title={p.title}
+  description={p.sum.slice(0, 158)}
+  eyebrow={`${p.kind} · ${date} · ${p.read} min read`}
+  heading={p.title}
+  lead={p.sum}
+  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Blog', href: '/resources/#blog' }, { label: p.title }]}
+  jsonLd={[articleSchema(Astro.site!, { title: p.title, description: p.sum, date: p.date, path: Astro.url.pathname })]}
+>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <article class="prose">
+        {
+          (p.body as Block[]).map(([tag, val]) =>
+            tag === 'h' ? (
+              <h2>{val}</h2>
+            ) : tag === 'q' ? (
+              <blockquote class="sec-title" style="font-size:26px">{val}</blockquote>
+            ) : tag === 'ul' ? (
+              <ul>{(val as string[]).map(li => <li>{li}</li>)}</ul>
+            ) : tag === 'ol' ? (
+              <ol>{(val as string[]).map(li => <li>{li}</li>)}</ol>
+            ) : (
+              <p>{val}</p>
+            ),
+          )
+        }
+      </article>
+    </div>
+  </section>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Keep reading</h2>
+      <div class="grid grid--3">
+        {
+          more.map(x => (
+            <a class="pcard rv" href={`/blog/${x.slug}/`}>
+              <span class="tag">{x.kind}</span>
+              <h3>{x.title}</h3>
+              <p>{x.sum}</p>
+              <span class="more">{x.read} min read →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

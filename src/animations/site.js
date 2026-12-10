@@ -11,12 +11,7 @@ export function initSite() {
   (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve()).then(go);
   setTimeout(go, 1500);
 
-  // menu
-  const burger = $('#burger');
-  const setMenu = o => { root.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
-  burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
-  $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('resize', () => { if (innerWidth > 1100) setMenu(false); });
+  // menu: handled by nav.js
 
   // reveals
   const rv = $$('.rv');
@@ -238,8 +233,6 @@ export function initSite() {
   }
   s1();
 
-  // newsletter
-  $('#news').addEventListener('submit', e => { e.preventDefault(); const em = $('#newsE'); $('#newsMsg').textContent = em.value && em.checkValidity() ? 'Thanks. Check your inbox to confirm.' : 'Enter a valid work email, like you@company.com.'; });
 
   // ---------- Talk to ActyvateHR: a spoken tour (browser voice, EN / Hindi) ----------
   const SCRIPT = {
@@ -258,7 +251,7 @@ export function initSite() {
   gBtn.addEventListener('click', () => openG(g.hidden));
   $$('[data-guide]').forEach(b => b.addEventListener('click', () => openG(true)));
   $('#guideX').addEventListener('click', () => openG(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!g.hidden) openG(false); setMenu(false); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!g.hidden) openG(false); } });
   $$('.lang button', g).forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; $$('.lang button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); stop(); setIntro(); }));
   function stop() { run++; if (SS) SS.cancel(); g.classList.remove('talking'); play.textContent = 'Play the tour'; $$('.guide__chips a').forEach(a => a.classList.remove('lit')); }
   const pickVoice = l => { if (!SS) return null; const vs = SS.getVoices(); return vs.find(v => v.lang.toLowerCase().startsWith(l === 'hi' ? 'hi' : 'en-in')) || vs.find(v => v.lang.toLowerCase().startsWith(l)) || null; };

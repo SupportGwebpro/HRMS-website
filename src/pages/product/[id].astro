@@ -1,0 +1,91 @@
+---
+// One page per product module. Copy lives in src/content/data/products.json.
+import InnerPage from '@/layouts/InnerPage.astro';
+import products from '@/content/data/products.json';
+import stories from '@/content/data/stories.json';
+
+export function getStaticPaths() {
+  return products.map(p => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const others = products.filter(x => x.id !== p.id);
+const story = stories.find(s => s.mods.includes(p.id));
+---
+
+<InnerPage
+  title={`${p.name} software`}
+  description={`${p.h} ${p.lede}`.slice(0, 158)}
+  eyebrow={`Product · ${p.name}`}
+  heading={p.h}
+  lead={p.lede}
+  crumbs={[{ label: 'Products', href: '/product/' }, { label: p.name }]}
+>
+  <div slot="hero-actions" class="hero__ctas">
+    <a class="btn btn--ink btn--lg" href="/#book">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    <a class="btn btn--tone" href="/#ask">Try ActyvateHR AI</a>
+  </div>
+  <div slot="aside" class="vis" data-ui set:html={p.vis} />
+
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What it does</h2>
+      <div class="grid grid--3">
+        {
+          p.pts.map(([ic, t, d], i) => (
+            <article class="pcard rv" style={`--d:${i * 0.06}s`}>
+              <span class="tile-ic" set:html={ic} />
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap sec-sm split">
+      <div class="split__side">
+        <h2 class="sec-title rv">How it works</h2>
+        <p class="lead rv">{p.line}</p>
+        <div class="stats rv" style={`--n:${p.st.length}`}>
+          {p.st.map(([n, l]) => <div><strong class="num">{n}</strong><span>{l}</span></div>)}
+        </div>
+      </div>
+      <ol class="steps-v">
+        {p.how.map(([t, d], i) => <li class="rv"><b class="mono">Step {i + 1}</b><div><b>{t}</b><br /><span>{d}</span></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {
+    story && (
+      <section class="sheet sheet--tone">
+        <div class="wrap sec-sm">
+          <span class="mono eyebrow">Customer story (sample)</span>
+          <blockquote class="sec-title rv" style="margin-top:20px;max-width:30ch">“{story.quote}”</blockquote>
+          <p class="lead rv" style="margin-top:18px">{story.who}, {story.role}, {story.co}</p>
+          <a class="btn btn--tone" style="margin-top:28px" href={`/customers/${story.id}/`}>Read the story</a>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">The rest of the platform</h2>
+      <div class="grid grid--3">
+        {
+          others.map(o => (
+            <a class="pcard rv" href={`/product/${o.id}/`}>
+              <span class="tile-ic" set:html={o.ic} />
+              <h3>{o.name}</h3>
+              <p>{o.h}</p>
+              <span class="more">Explore {o.name.toLowerCase()} →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

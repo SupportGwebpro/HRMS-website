@@ -65,3 +65,21 @@ hrms-website/
 - **One component per file.** A big section gets its own folder: `sections/pricing/PricingTable.astro`.
 - **Every page** uses `PageLayout` with its own `title` and `description`.
 - **Empty folders** hold a `.gitkeep` so Git keeps them. Delete it once real files arrive.
+
+## Inner pages (added from oalio-ai.html)
+
+- `src/layouts/SiteLayout.astro`: fonts, styles, Header, Footer and `nav.js`. Every page uses it, through `PageLayout`.
+- `src/layouts/InnerPage.astro`: breadcrumb, hero (slots `hero-actions` and `aside`), CTA band and BreadcrumbList JSON-LD. Use it for every page except home.
+- `src/settings/nav.ts`: mega menu and footer links. Add a page here so people can reach it.
+- `src/content/data/*.json`: copy for products, solutions, services, stories, posts, pricing modules, compliance, compare, legal and the rest. Edit copy here, not in the page files. Stories, figures and prices are sample data.
+- `public/icons.svg`: Phosphor icon sprite. Use `<Icon name="pi-x" />` (`src/components/common/Icon.astro`).
+- Dynamic routes: `product/[id]`, `solutions/[id]`, `services/[id]`, `compliance/[id]`, `compare/[id]`, `customers/[id]`, `blog/[slug]`, `[legal]`.
+- `src/pages/rss.xml.ts`: blog RSS feed at `/rss.xml`.
+
+## Integrations
+
+- `@astrojs/sitemap`: generates `sitemap-index.xml`.
+- `@astrojs/mdx`: lets you write `.mdx` pages and posts.
+- `@astrojs/rss`: generates the blog feed.
+- `@astrojs/partytown`: runs third-party scripts in a web worker. Add `type="text/partytown"` to analytics script tags.
+- `@astrojs/check`: `npm run check` type-checks the site. `npm run build` runs it first.

@@ -1,0 +1,43 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import Logo from '@/components/header-footer/Logo.astro';
+
+const colors: [string, string][] = [
+  ['Navy', '#12325B'],
+  ['Blue', '#00A3F9'],
+  ['Ink', '#0F2440'],
+  ['Ground', '#F2F5F9'],
+];
+---
+
+<InnerPage title="Press" description="ActyvateHR press kit: company boilerplate, logo, brand colours and media contact." eyebrow="Press" heading="Press and media kit" lead="Brand assets, a short description and a media contact." crumbs={[{ label: 'Company' }, { label: 'Press' }]} cta={false}>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm split">
+      <div class="split__side"><h2 class="sec-title rv">About ActyvateHR</h2></div>
+      <div class="prose rv">
+        <p>ActyvateHR is an AI HRMS for companies of 20 to 2,000 people in India and North America. It brings hiring, assessments, attendance and leave, performance reviews and growth paths into a single employee record, with an AI assistant that answers people questions in plain words.</p>
+        <p>Media contact: <a href="mailto:press@actyvatehr.example">press@actyvatehr.example</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Logo and colours</h2>
+      <div class="grid grid--2">
+        <div class="pcard rv" style="align-items:center;justify-content:center;min-height:200px;background:#fff"><Logo href={null} size="40px" /></div>
+        <div class="pcard rv" style="align-items:center;justify-content:center;min-height:200px;background:#12325B"><Logo href={null} variant="dark" size="40px" /></div>
+      </div>
+      <div class="grid grid--4">
+        {
+          colors.map(([n, hex]) => (
+            <div class="pcard rv">
+              <span style={`display:block;height:64px;border-radius:14px;background:${hex};box-shadow:0 0 0 1px var(--line)`} />
+              <b>{n}</b>
+              <span class="mono">{hex}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

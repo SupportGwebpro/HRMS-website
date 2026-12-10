@@ -1,0 +1,234 @@
+{
+ "india": {
+  "code": "IN",
+  "title": "HR and payroll compliance in India",
+  "lede": "The recurring statutory items Indian employers track, and how ActyvateHR keeps them on schedule.",
+  "sec": [
+   [
+    "Social security",
+    [
+     [
+      "Employees' Provident Fund (EPF)",
+      "Applies to establishments with 20 or more employees. Employee and employer each contribute 12 percent of basic wages plus dearness allowance; coverage is mandatory for employees earning up to ₹15,000 a month at joining. Returns and payment are due monthly."
+     ],
+     [
+      "Employees' State Insurance (ESI)",
+      "Applies to establishments with 10 or more employees in notified areas, for employees earning up to ₹21,000 a month. Employee contribution is 0.75 percent and employer contribution 3.25 percent of wages, paid monthly."
+     ],
+     [
+      "Gratuity",
+      "Payable on exit after five years of continuous service, calculated at 15 days' wages for each completed year."
+     ]
+    ]
+   ],
+   [
+    "State-level rules",
+    [
+     [
+      "Professional Tax",
+      "Levied by some states, capped at ₹2,500 a year per employee. Rates, slabs and due dates vary by state."
+     ],
+     [
+      "Labour Welfare Fund",
+      "State-specific contributions, often half-yearly or annual."
+     ],
+     [
+      "Shops and Establishments Acts",
+      "State rules on working hours, weekly offs, leave and holidays."
+     ]
+    ]
+   ],
+   [
+    "Tax and leave",
+    [
+     [
+      "Tax deducted at source on salary",
+      "Deducted monthly, deposited with the government, reported in quarterly returns, with an annual certificate for each employee."
+     ],
+     [
+      "Maternity benefit",
+      "26 weeks of paid maternity leave for eligible employees for the first two children."
+     ],
+     [
+      "Holidays",
+      "Three national holidays (26 January, 15 August, 2 October) plus state and festival holidays."
+     ]
+    ]
+   ]
+  ],
+  "cal": [
+   [
+    "Monthly",
+    "EPF and ESI contributions and returns"
+   ],
+   [
+    "Monthly",
+    "TDS deposit"
+   ],
+   [
+    "Quarterly",
+    "TDS returns"
+   ],
+   [
+    "Half-yearly or annual",
+    "Labour Welfare Fund (state-specific)"
+   ],
+   [
+    "Annual",
+    "Tax certificates for employees, Professional Tax returns where applicable"
+   ]
+  ]
+ },
+ "united-states": {
+  "code": "US",
+  "title": "HR and payroll compliance in the United States",
+  "lede": "Federal basics every US employer tracks, plus the state rules that change by location.",
+  "sec": [
+   [
+    "Payroll taxes",
+    [
+     [
+      "FICA",
+      "Social Security tax of 6.2 percent from both employee and employer up to the annual wage base, and Medicare tax of 1.45 percent each with no cap. An additional 0.9 percent Medicare tax applies to employee wages over $200,000."
+     ],
+     [
+      "Federal income tax withholding",
+      "Withheld from each paycheck based on the employee's Form W-4."
+     ],
+     [
+      "Unemployment taxes",
+      "Employers pay federal unemployment tax (FUTA) and state unemployment insurance at rates set by each state."
+     ]
+    ]
+   ],
+   [
+    "Hiring and records",
+    [
+     [
+      "Form I-9",
+      "Employment eligibility verification for every new hire; the employer completes its section within three business days of the start date."
+     ],
+     [
+      "New hire reporting",
+      "New employees must be reported to the state; federal law sets a 20-day limit and some states require sooner."
+     ],
+     [
+      "Form W-2",
+      "Issued to employees and filed with the Social Security Administration by 31 January."
+     ]
+    ]
+   ],
+   [
+    "Pay and leave",
+    [
+     [
+      "Overtime (FLSA)",
+      "Non-exempt employees earn at least one and a half times their regular rate for hours over 40 in a workweek. The federal minimum wage is $7.25 an hour; many states and cities set higher rates."
+     ],
+     [
+      "FMLA",
+      "Up to 12 weeks of unpaid, job-protected leave for eligible employees of employers with 50 or more employees."
+     ],
+     [
+      "Paid sick leave",
+      "No general federal requirement for private employers, but many states and cities require it."
+     ]
+    ]
+   ]
+  ],
+  "cal": [
+   [
+    "Each payday",
+    "Withhold and track federal, state and local taxes"
+   ],
+   [
+    "Monthly or semiweekly",
+    "Federal tax deposits, depending on your deposit schedule"
+   ],
+   [
+    "Quarterly",
+    "Form 941 and state unemployment returns"
+   ],
+   [
+    "Annual",
+    "Form W-2 by 31 January and Form 940 for FUTA"
+   ]
+  ]
+ },
+ "canada": {
+  "code": "CA",
+  "title": "HR and payroll compliance in Canada",
+  "lede": "Federal source deductions plus provincial employment standards that differ by location.",
+  "sec": [
+   [
+    "Source deductions",
+    [
+     [
+      "Canada Pension Plan (CPP)",
+      "Contributions from both employee and employer. Quebec employers use the Quebec Pension Plan (QPP) instead."
+     ],
+     [
+      "Employment Insurance (EI)",
+      "Premiums from employee and employer. Quebec has a reduced EI rate because of the Quebec Parental Insurance Plan (QPIP), which has its own premiums."
+     ],
+     [
+      "Income tax",
+      "Federal and provincial tax deducted at source; Quebec provincial tax is administered by Revenu Québec."
+     ]
+    ]
+   ],
+   [
+    "Reporting",
+    [
+     [
+      "Remittances",
+      "Source deductions are remitted to the Canada Revenue Agency on a schedule that depends on the employer's remitter type."
+     ],
+     [
+      "T4 slips",
+      "Issued to employees and filed by the last day of February."
+     ],
+     [
+      "Record of Employment (ROE)",
+      "Issued when an employee has an interruption of earnings, such as leaving the job."
+     ]
+    ]
+   ],
+   [
+    "Employment standards",
+    [
+     [
+      "Provincial rules",
+      "Most employees are covered by provincial employment standards; federally regulated industries follow the Canada Labour Code."
+     ],
+     [
+      "Vacation",
+      "In most provinces at least two weeks after a year of service, with vacation pay of at least 4 percent; some provinces set more."
+     ],
+     [
+      "Statutory holidays",
+      "The list of paid public holidays differs by province."
+     ]
+    ]
+   ]
+  ],
+  "cal": [
+   [
+    "Each pay period",
+    "CPP, EI and income tax deductions"
+   ],
+   [
+    "Per remitter schedule",
+    "Remittances to the CRA"
+   ],
+   [
+    "As needed",
+    "ROE after an interruption of earnings"
+   ],
+   [
+    "Annual",
+    "T4 slips and summary by the end of February"
+   ]
+  ]
+ }
+}

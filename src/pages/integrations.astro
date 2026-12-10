@@ -1,0 +1,45 @@
+---
+// Integrations directory. Copy: src/content/data/integrations.json ([id, name, category, description])
+import InnerPage from '@/layouts/InnerPage.astro';
+import integrations from '@/content/data/integrations.json';
+
+const list = integrations as [string, string, string, string][];
+const cats = [...new Set(list.map(i => i[2]))];
+---
+
+<InnerPage
+  title="Integrations"
+  description="Connect ActyvateHR to Slack, Microsoft Teams, Google Workspace, job boards, biometric devices and accounting tools."
+  eyebrow="Integrations"
+  heading="Connect the tools you already use."
+  lead="Sync people, calendars, accounting and hiring data both ways, or build your own with the API. Integrations are planned for the production product; request early access on any of them."
+  crumbs={[{ label: 'Products', href: '/product/' }, { label: 'Integrations' }]}
+>
+  {
+    cats.map((c, i) => (
+      <section class={i % 2 ? 'sheet' : 'sheet sheet--tone'}>
+        <div class="wrap sec-sm">
+          <h2 class="sec-title rv">{c}</h2>
+          <div class="grid grid--3">
+            {list
+              .filter(x => x[2] === c)
+              .map(([, name, , desc]) => (
+                <article class="pcard rv">
+                  <span class="tag">Planned</span>
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Missing a tool?</h2>
+      <p class="lead rv">Tell us what you use. Popular requests go on the roadmap first.</p>
+      <a class="btn btn--ink" style="margin-top:24px" href="/contact/">Request an integration</a>
+    </div>
+  </section>
+</InnerPage>

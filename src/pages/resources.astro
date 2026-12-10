@@ -1,0 +1,100 @@
+---
+// Resources hub: blog, guides, webinars, templates. Copy: src/content/data/{posts,guides,webinars,templates}.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import posts from '@/content/data/posts.json';
+import guides from '@/content/data/guides.json';
+import webinars from '@/content/data/webinars.json';
+import templates from '@/content/data/templates.json';
+
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<InnerPage
+  title="Resources"
+  description="Articles, guides, webinars and templates for HR teams in India, the US and Canada."
+  eyebrow="Resources"
+  heading="Learn, plan and run HR better."
+  lead="Articles, guides, webinars and templates for HR teams in India, the US and Canada."
+  crumbs={[{ label: 'Resources' }]}
+>
+  <section class="sheet sheet--tone" id="blog">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Blog</h2>
+      <div class="grid grid--3">
+        {
+          posts.map(p => (
+            <a class="pcard rv" href={`/blog/${p.slug}/`}>
+              <span class="tag">{p.kind} · {fmt(p.date)}</span>
+              <h3>{p.title}</h3>
+              <p>{p.sum}</p>
+              <span class="more">{p.read} min read →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="guides">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">HR guides</h2>
+      <div class="grid grid--2">
+        {
+          guides.map(g => (
+            <article class="pcard rv">
+              <span class="tag">Guide · {g.pages} pages</span>
+              <h3>{g.title}</h3>
+              <p>{g.sum}</p>
+              <a class="more" href="/contact/">Request the guide →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet sheet--tone" id="webinars">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Webinars</h2>
+      <div class="grid">
+        {
+          webinars.map(w => (
+            <a class="row-link rv" href="/contact/">
+              <span>
+                <b>{w.title}</b>
+                <br />
+                <small>
+                  {fmt(w.date)} · {w.mins} min · {w.host}
+                </small>
+              </span>
+              <span class="more">Register →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="templates">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Templates</h2>
+      <p class="lead rv">Free to copy and adapt. Open one to read it in full.</p>
+      <div class="faq faq--one" style="margin-top:28px">
+        <div class="faq__list">
+          {
+            templates.map(t => (
+              <details>
+                <summary>
+                  {t.title}
+                  <span class="ring-dot" aria-hidden="true" />
+                </summary>
+                <p>{t.sum}</p>
+                <div class="prose" style="padding:0 22px 24px"><pre>{t.text}</pre></div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</InnerPage>

@@ -1,0 +1,39 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import regions from '@/content/data/regions.json';
+---
+
+<InnerPage
+  title="Contact"
+  description="Talk to ActyvateHR sales or support in India, the United States and Canada."
+  eyebrow="Say hello"
+  heading="Get in touch."
+  lead="Explore how ActyvateHR can unify your HR, discuss partnerships, or ask a general question. Looking for support instead? Visit the help center."
+  crumbs={[{ label: 'Company' }, { label: 'Contact' }]}
+>
+  <div slot="hero-actions" class="hero__ctas">
+    <a class="btn btn--ink btn--lg" href="/#book">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    <a class="btn btn--tone" href="/help/">Help center</a>
+  </div>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Our offices</h2>
+      <div class="grid grid--3">
+        {
+          Object.values(regions).map(r => (
+            <article class="pcard rv">
+              <span class="tag">{r.code}</span>
+              <h3>{r.name}</h3>
+              <p>
+                {r.phone}
+                <br />
+                {r.hours}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="card-note" style="margin-top:16px">Phone numbers shown are placeholders. Email: <a href="mailto:hello@actyvatehr.example">hello@actyvatehr.example</a></p>
+    </div>
+  </section>
+</InnerPage>

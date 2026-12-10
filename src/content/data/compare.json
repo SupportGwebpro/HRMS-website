@@ -1,0 +1,162 @@
+{
+ "spreadsheets": {
+  "name": "spreadsheets",
+  "title": "ActyvateHR vs spreadsheets",
+  "lede": "Spreadsheets are free and flexible until they become the HR system. Here is where they break and what changes when you switch.",
+  "rows": [
+   [
+    "Single source of employee data",
+    "y",
+    "One ActyvateHR profile per person",
+    "n",
+    "Copies in many files"
+   ],
+   [
+    "Leave balances",
+    "y",
+    "Calculated automatically",
+    "p",
+    "Formulas that break"
+   ],
+   [
+    "Approvals",
+    "y",
+    "Routed and escalated",
+    "n",
+    "Email and chat"
+   ],
+   [
+    "Access control",
+    "y",
+    "Role and field level",
+    "n",
+    "Whole file or nothing"
+   ],
+   [
+    "Audit trail",
+    "y",
+    "Every change logged",
+    "n",
+    "No history"
+   ],
+   [
+    "Mobile self-service",
+    "y",
+    "Employees apply on phone",
+    "n",
+    "Not available"
+   ],
+   [
+    "Payroll export",
+    "y",
+    "Ready each month",
+    "p",
+    "Manual preparation"
+   ],
+   [
+    "Cost",
+    "p",
+    "Per employee per month",
+    "y",
+    "Free licences, paid in hours"
+   ]
+  ],
+  "diffs": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-clock-counter-clockwise\"/></svg>",
+    "History you can trust",
+    "Every change is logged with who made it and when."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-lock-key\"/></svg>",
+    "Privacy by default",
+    "Managers see their team, salary stays with HR."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-lightning\"/></svg>",
+    "No more copy and paste",
+    "Reports build themselves from live data."
+   ]
+  ]
+ },
+ "legacy-hrms": {
+  "name": "a legacy HRMS",
+  "title": "ActyvateHR vs a legacy HRMS",
+  "lede": "Older HR suites store everything but are hard to use. ActyvateHR keeps the records and makes the daily work fast for managers and employees.",
+  "rows": [
+   [
+    "Time to go live",
+    "y",
+    "3 to 4 weeks typical",
+    "n",
+    "Months"
+   ],
+   [
+    "Manager adoption",
+    "y",
+    "Designed for daily use",
+    "p",
+    "Often avoided"
+   ],
+   [
+    "Hiring to employee hand-off",
+    "y",
+    "Automatic",
+    "p",
+    "Re-entry needed"
+   ],
+   [
+    "Reviews from continuous evidence",
+    "y",
+    "Check-ins roll up",
+    "n",
+    "Annual forms"
+   ],
+   [
+    "AI assistant with permissions",
+    "y",
+    "Built in",
+    "n",
+    "Not available"
+   ],
+   [
+    "Regional rules for IN, US, CA",
+    "y",
+    "Per location",
+    "p",
+    "Add-ons"
+   ],
+   [
+    "Pricing",
+    "y",
+    "Per module, per employee",
+    "p",
+    "Bundles and seats"
+   ],
+   [
+    "Data export",
+    "y",
+    "Full export any time",
+    "p",
+    "On request"
+   ]
+  ],
+  "diffs": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-rocket-launch\"/></svg>",
+    "Weeks, not months",
+    "A named specialist gets you live quickly."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-hand-pointing\"/></svg>",
+    "Built for managers",
+    "Approvals and check-ins in a few taps."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",
+    "Ask, do not search",
+    "Plain-language answers across every module."
+   ]
+  ]
+ }
+}

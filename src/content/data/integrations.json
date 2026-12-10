@@ -1,0 +1,146 @@
+[
+ [
+  "slack",
+  "Slack",
+  "Communication",
+  "Approve leave and get reminders without leaving Slack."
+ ],
+ [
+  "microsoft-teams",
+  "Microsoft Teams",
+  "Communication",
+  "Notifications and approvals inside Teams channels."
+ ],
+ [
+  "google-workspace",
+  "Google Workspace",
+  "Calendar and email",
+  "Sync leave to Google Calendar and provision accounts."
+ ],
+ [
+  "microsoft-365",
+  "Microsoft 365",
+  "Calendar and email",
+  "Outlook calendar sync and account provisioning."
+ ],
+ [
+  "zoom",
+  "Zoom",
+  "Communication",
+  "Create interview links automatically for scheduled interviews."
+ ],
+ [
+  "okta",
+  "Okta",
+  "Identity and SSO",
+  "Single sign-on and automatic user provisioning."
+ ],
+ [
+  "microsoft-entra-id",
+  "Microsoft Entra ID",
+  "Identity and SSO",
+  "SAML single sign-on and SCIM provisioning."
+ ],
+ [
+  "google-sso",
+  "Google sign-in",
+  "Identity and SSO",
+  "Let employees sign in with their Google account."
+ ],
+ [
+  "quickbooks",
+  "QuickBooks",
+  "Accounting and payroll",
+  "Send approved expenses and payroll journals."
+ ],
+ [
+  "xero",
+  "Xero",
+  "Accounting and payroll",
+  "Payroll journals and employee cost centres."
+ ],
+ [
+  "tally",
+  "Tally",
+  "Accounting and payroll",
+  "Payroll-ready exports for Tally users in India."
+ ],
+ [
+  "zoho-books",
+  "Zoho Books",
+  "Accounting and payroll",
+  "Sync cost centres and payroll journals."
+ ],
+ [
+  "adp",
+  "ADP",
+  "Accounting and payroll",
+  "Attendance and leave exports for ADP payroll."
+ ],
+ [
+  "linkedin-jobs",
+  "LinkedIn Jobs",
+  "Job boards",
+  "Post roles and import applicants."
+ ],
+ [
+  "naukri",
+  "Naukri",
+  "Job boards",
+  "Post roles to Naukri and pull applicants into the hiring board."
+ ],
+ [
+  "indeed",
+  "Indeed",
+  "Job boards",
+  "Publish roles to Indeed in one click."
+ ],
+ [
+  "google-drive",
+  "Google Drive",
+  "Storage and documents",
+  "Store signed documents in your own Drive."
+ ],
+ [
+  "onedrive",
+  "OneDrive",
+  "Storage and documents",
+  "Keep employee documents in OneDrive."
+ ],
+ [
+  "docusign",
+  "DocuSign",
+  "Storage and documents",
+  "Send offers and policies for e-signature."
+ ],
+ [
+  "jira",
+  "Jira",
+  "Productivity",
+  "Link goals to projects for engineering reviews."
+ ],
+ [
+  "asana",
+  "Asana",
+  "Productivity",
+  "Turn onboarding checklists into Asana tasks."
+ ],
+ [
+  "zapier",
+  "Zapier",
+  "Developer",
+  "Connect ActyvateHR to thousands of apps without code."
+ ],
+ [
+  "webhooks",
+  "Webhooks",
+  "Developer",
+  "Receive events when records, leave or reviews change."
+ ],
+ [
+  "rest-api",
+  "REST API",
+  "Developer",
+  "Read and write employee data from your own systems."
+ ]
+]

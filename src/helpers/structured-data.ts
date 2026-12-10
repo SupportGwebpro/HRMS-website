@@ -24,3 +24,37 @@ export function softwareApplicationSchema(site: URL) {
     url: site.href,
   };
 }
+
+export function breadcrumbSchema(site: URL, trail: { label: string; href?: string }[], currentPath: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      item: new URL(i === trail.length - 1 ? currentPath : (c.href ?? currentPath), site).href,
+    })),
+  };
+}
+
+export function faqSchema(items: [string, string][]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
+}
+
+export function articleSchema(site: URL, a: { title: string; description: string; date: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site).href } },
+    mainEntityOfPage: new URL(a.path, site).href,
+  };
+}

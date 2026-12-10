@@ -1,0 +1,43 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+
+const programs: [string, string, string][] = [
+  ['SOC 2 Type II', 'Roadmap target', 'Independent audit of security controls, planned for the production launch.'],
+  ['ISO/IEC 27001', 'Roadmap target', 'Information security management certification, planned.'],
+  ['India DPDP Act, 2023', 'Designed to align', 'Consent, purpose limitation and data principal rights built into workflows.'],
+  ['GDPR', 'Designed to align', 'Data processing terms and data subject requests supported.'],
+  ['PIPEDA (Canada)', 'Designed to align', 'Consent and access requests for Canadian employees.'],
+  ['CCPA / CPRA', 'Designed to align', 'Rights requests for California residents.'],
+];
+const practices: [string, string][] = [
+  ['Data residency', 'Customer data hosted in India, US or Canada regions.'],
+  ['Encryption', 'Data encrypted in transit and at rest.'],
+  ['Access control', 'Role-based permissions, single sign-on and audit logs for every change.'],
+  ['Human approval', 'AI suggestions are never sent to employees without a person approving them.'],
+];
+---
+
+<InnerPage
+  title="Trust and security"
+  description="How ActyvateHR protects people data: data residency, encryption, access control, and our compliance roadmap for SOC 2, ISO 27001, DPDP, GDPR and PIPEDA."
+  eyebrow="Trust center"
+  heading="How we protect people data."
+  lead="Employee data is the most sensitive data a company holds. Here is how ActyvateHR handles it, and where we are on certifications."
+  crumbs={[{ label: 'Company' }, { label: 'Trust and security' }]}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Security practices</h2>
+      <div class="grid grid--4">{practices.map(([t, d]) => <article class="pcard rv"><h3>{t}</h3><p>{d}</p></article>)}</div>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Compliance programs</h2>
+      <table class="cmp rv">
+        <thead><tr><th>Program</th><th>Status</th><th>What it means</th></tr></thead>
+        <tbody>{programs.map(([n, s, d]) => <tr><td><b>{n}</b></td><td><span class={s === 'Roadmap target' ? 'p' : 'y'}>{s}</span></td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+</InnerPage>

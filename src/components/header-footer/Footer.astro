@@ -1,21 +1,35 @@
 ---
 import Logo from '@/components/header-footer/Logo.astro';
+import { NAV, LEGAL_LINKS } from '@/settings/nav';
+
+const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.groups!.flatMap(g => g.items).slice(0, 7) }));
 ---
 
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <a class="foot__logo" href="#top" aria-label="ActyvateHR home"><Logo href={null} variant="dark" size="34px" /></a>
+      <a class="foot__logo" href="/" aria-label="ActyvateHR home"><Logo href={null} variant="dark" size="34px" /></a>
       <p>One AI-powered employee record for screening, assessment, attendance, performance and payroll-ready exports.</p>
       <div class="news">
         <label for="newsE">Get the monthly AI-for-HR playbook</label>
-        <form id="news" novalidate><input id="newsE" type="email" placeholder="you@company.com" autocomplete="email"><button class="btn btn--rose" type="submit">Subscribe</button></form>
+        <form id="news" novalidate><input id="newsE" type="email" placeholder="you@company.com" autocomplete="email" /><button class="btn btn--rose" type="submit">Subscribe</button></form>
         <small id="newsMsg" aria-live="polite">One email a month. Unsubscribe any time.</small>
       </div>
     </div>
-    <nav class="foot__links" aria-label="Footer">
-      <a href="#platform">Platform</a><a href="#ask">ActyvateHR AI</a><a href="#brief">Monday brief</a><a href="#stories">Customers</a><a href="#connect">Integrations</a><a href="#book">Book a demo</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+    <div class="foot__cols">
+      {
+        cols.map(c => (
+          <nav aria-label={c.label}>
+            <p class="foot__h">{c.label}</p>
+            {c.items.map(it => <a href={it.href}>{it.label}</a>)}
+          </nav>
+        ))
+      }
+    </div>
+    <nav class="foot__links" aria-label="Legal">
+      <a href="/pricing/">Pricing</a>
+      {LEGAL_LINKS.map(l => <a href={l.href}>{l.label}</a>)}
     </nav>
-    <div class="foot__base"><span>© 2026 ActyvateHR. Concept prototype. Stories, names and figures are sample data.</span><span>India · United States · Canada</span></div>
+    <div class="foot__base"><span>© 2026 ActyvateHR. Stories, names and figures are sample data.</span><span>India · United States · Canada</span></div>
   </div>
 </footer>

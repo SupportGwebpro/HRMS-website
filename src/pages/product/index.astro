@@ -1,0 +1,30 @@
+---
+import InnerPage from '@/layouts/InnerPage.astro';
+import products from '@/content/data/products.json';
+---
+
+<InnerPage
+  title="Products"
+  description="Hiring, assessments, attendance and leave, performance reviews, growth paths and an AI assistant, all on one employee record."
+  eyebrow="The platform"
+  heading="Every HR job on one employee record."
+  lead="Six modules that share the same data. Start with the ones you need and switch the rest on as you grow."
+  crumbs={[{ label: 'Products' }]}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <div class="grid grid--3" style="margin-top:0">
+        {
+          products.map((p, i) => (
+            <a class="pcard rv" style={`--d:${(i % 3) * 0.06}s`} href={`/product/${p.id}/`}>
+              <span class="tile-ic" set:html={p.ic} />
+              <h3>{p.name}</h3>
+              <p>{p.lede}</p>
+              <span class="more">Explore →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

@@ -1,0 +1,37 @@
+---
+// Legal pages: /privacy/, /terms/, /cookies/, /accessibility/. Copy: src/content/data/legal.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import legal from '@/content/data/legal.json';
+
+type Doc = [string, [string, string][]];
+export function getStaticPaths() {
+  return Object.entries(legal as unknown as Record<string, Doc>).map(([legal, doc]) => ({ params: { legal }, props: { doc } }));
+}
+const { doc } = Astro.props as { doc: Doc };
+const [title, parts] = doc;
+---
+
+<InnerPage
+  title={title}
+  description={`${title} for the ActyvateHR website.`}
+  eyebrow="Legal"
+  heading={title}
+  lead="Last updated 1 October 2026. Draft text for the concept; have it reviewed before launch."
+  crumbs={[{ label: title }]}
+  cta={false}
+>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <div class="prose">
+        {
+          parts.map(([h, p]) => (
+            <>
+              <h2>{h}</h2>
+              <p>{p}</p>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>

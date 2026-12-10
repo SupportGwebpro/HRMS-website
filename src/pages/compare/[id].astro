@@ -1,0 +1,51 @@
+---
+// ActyvateHR vs X comparison pages. Copy: src/content/data/compare.json
+import InnerPage from '@/layouts/InnerPage.astro';
+import compare from '@/content/data/compare.json';
+
+type Cmp = (typeof compare)[keyof typeof compare];
+export function getStaticPaths() {
+  return Object.entries(compare as Record<string, Cmp>).map(([id, c]) => ({ params: { id }, props: { c } }));
+}
+const { c } = Astro.props as { c: Cmp };
+const other = c.title.replace(/^ActyvateHR vs /, '');
+const mark = (m: string) => ({ y: 'Yes', n: 'No', p: 'Partly' })[m] ?? m;
+---
+
+<InnerPage title={c.title} description={c.lede.slice(0, 158)} eyebrow="Compare" heading={c.title} lead={c.lede} crumbs={[{ label: 'Products', href: '/product/' }, { label: c.title }]}>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Side by side</h2>
+      <table class="cmp rv">
+        <thead><tr><th>Capability</th><th>ActyvateHR</th><th>{other.charAt(0).toUpperCase() + other.slice(1)}</th></tr></thead>
+        <tbody>
+          {
+            c.rows.map(([f, m1, t1, m2, t2]) => (
+              <tr>
+                <td><b>{f}</b></td>
+                <td><span class={m1} title={mark(m1)}>{t1}</span></td>
+                <td><span class={m2} title={mark(m2)}>{t2}</span></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="sheet">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">What changes when you switch</h2>
+      <div class="grid grid--3">
+        {
+          c.diffs.map(([ic, t, d]) => (
+            <article class="pcard rv">
+              <span class="tile-ic" set:html={ic} />
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</InnerPage>
