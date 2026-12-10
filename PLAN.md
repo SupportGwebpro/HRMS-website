@@ -61,6 +61,10 @@ To add as pages are built:
 7. **Hosting and launch**: pick host, connect domain, set `SITE_URL`, HTTPS, Search Console, analytics.
 8. **Content**: blog and comparison pages on a schedule.
 
+## Skills used per phase
+
+The full skill-per-phase table lives in [CLAUDE.md](CLAUDE.md): design-to-code, visual polish, animation, SEO, structured data, keywords/content, AI visibility, audits, accessibility, copy and browser testing.
+
 ## Open decisions
 
 - Production domain (sets `SITE_URL`).
