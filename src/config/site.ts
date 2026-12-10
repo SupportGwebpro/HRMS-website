@@ -1,0 +1,11 @@
+// Single source of truth for brand and SEO defaults.
+export const SITE = {
+  name: 'ActyvateHR',
+  tagline: 'The complete AI HRMS',
+  description:
+    'ActyvateHR is a complete AI-powered HRMS: hiring, onboarding, attendance, performance reviews and payroll in one system. Book a demo.',
+  locale: 'en_US',
+  defaultOgImage: '/og-default.png',
+  twitter: '', // e.g. '@actyvatehr'
+  sameAs: [] as string[], // LinkedIn, X, YouTube profile URLs
+};
