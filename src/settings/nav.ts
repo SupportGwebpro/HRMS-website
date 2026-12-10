@@ -92,25 +92,25 @@ export const NAV: NavMenu[] = [
       {
         heading: 'Learn',
         items: [
-          { label: 'Blog', href: '/resources/#blog' },
-          { label: 'HR guides', href: '/resources/#guides' },
-          { label: 'Webinars', href: '/resources/#webinars' },
-          { label: 'Templates', href: '/resources/#templates' },
+          { label: 'Blog', href: '/resources/#blog', icon: 'pi-newspaper' },
+          { label: 'HR guides', href: '/resources/#guides', icon: 'pi-books' },
+          { label: 'Webinars', href: '/resources/#webinars', icon: 'pi-play-circle' },
+          { label: 'Templates', href: '/resources/#templates', icon: 'pi-copy' },
         ],
       },
       {
         heading: 'Support',
         items: [
-          { label: 'Help center', href: '/help/' },
-          { label: 'Product updates', href: '/changelog/' },
-          { label: 'Trust center', href: '/trust/' },
+          { label: 'Help center', href: '/help/', icon: 'pi-lifebuoy' },
+          { label: 'Product updates', href: '/changelog/', icon: 'pi-megaphone' },
+          { label: 'Trust center', href: '/trust/', icon: 'pi-shield-check' },
         ],
       },
       {
         heading: 'Free tools',
         items: [
           ...(tools as string[][]).map(([id, label, ic]) => ({ label, href: `/tools/${id}/`, icon: iconId(ic) })),
-          { label: 'All free tools', href: '/tools/' },
+          { label: 'All free tools', href: '/tools/', icon: 'pi-squares-four' },
         ],
       },
     ],

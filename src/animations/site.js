@@ -39,6 +39,8 @@ export function initSite() {
     const k = RM ? ws.length : Math.round(Math.min(1, Math.max(0, p / .7)) * ws.length);
     ws.forEach((w, i) => w.classList.toggle('on', i < k));
     flow.forEach((li, i) => li.classList.toggle('on', RM || p > .2 + i * .14));
+    const an = $('.anchor', rec).getBoundingClientRect(); rec.style.setProperty('--hy', (an.top + an.height / 2) + 'px'); // glow sits behind the mark
+    rec.style.setProperty('--fp', RM ? 1 : Math.min(1, Math.max(0, (p - .2) / .56))); // progress rail under the lifecycle steps
     const y = nav.offsetHeight / 2;
     gBtnEl.classList.toggle('show', scrollY > innerHeight * .55 || gOpen());
     nav.classList.toggle('nav--dark', darkSecs.some(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; }));

@@ -343,3 +343,38 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .ct-lines small{color:var(--ink-2);font-size:13px}
 @media (max-width:900px){.ct{grid-template-columns:1fr}}
 @media (max-width:560px){.ct .two{grid-template-columns:1fr}}
+
+/* home: "one record" stage. The glow is its own sticky layer under the WebGL canvas (z-index 1) */
+.record__halo{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:0;pointer-events:none;overflow:hidden}
+.record__halo span{position:absolute;left:50%;top:var(--hy,32%);width:min(520px,58vh,86vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 82%);mask-image:linear-gradient(180deg,#000 55%,transparent 82%);background:radial-gradient(circle,rgba(0,163,249,.22) 0%,rgba(0,163,249,.08) 38%,transparent 66%)}
+.record__halo i{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(0,163,249,.22);animation:haloSpin 28s linear infinite}
+.record__halo i:nth-child(2){inset:4%;border-style:dashed;border-color:rgba(18,50,91,.12);animation-duration:46s;animation-direction:reverse}
+.record__halo i:nth-child(3){inset:28%;border-color:rgba(0,163,249,.14)}
+.record__halo i::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,163,249,.18)}
+.record__halo i:nth-child(2)::after{background:var(--ink);box-shadow:none;width:6px;height:6px;top:-3px}
+.record__halo i:nth-child(3)::after{display:none}
+@keyframes haloSpin{to{rotate:360deg}}
+.record-stage .sticky{justify-content:flex-end;gap:0}
+.record-stage .anchor{max-height:50vh;margin-bottom:28px}
+.record__eyebrow{padding:8px 16px 8px 12px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(15,36,64,.06)}
+.record__eyebrow::before{background:var(--accent);box-shadow:0 0 0 4px rgba(0,163,249,.16)}
+.record__text{text-wrap:balance;max-width:21ch}
+.js .record__text .w{opacity:1;color:rgba(18,50,91,.2);transition:color .4s var(--ease-s)}
+.js .record__text .w.on{color:var(--ink)}
+.flow{position:relative;gap:clamp(6px,1.4vw,14px);margin-top:36px;--fp:0}
+.flow::before,.flow::after{content:"";position:absolute;left:24px;right:24px;top:50%;height:2px;border-radius:2px;background:var(--tone-2);z-index:-1}
+.flow::after{right:auto;width:calc((100% - 48px) * var(--fp));background:linear-gradient(90deg,var(--accent),var(--ink))}
+.flow li{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 9px;background:var(--panel);box-shadow:0 0 0 1px var(--line);transition:background-color .4s var(--ease),color .4s,box-shadow .4s,translate .4s var(--ease)}
+.flow li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tone);font-style:normal;font-size:10.5px;letter-spacing:0;transition:background-color .4s,color .4s}
+.flow li.on{translate:0 -2px;box-shadow:0 10px 24px rgba(15,36,64,.18)}
+.flow li.on i{background:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.record__halo i{animation:none}}
+@media (max-width:600px){.flow::before,.flow::after{display:none}}
+
+/* icon + text alignment: centre labels on their icon tiles */
+.mi{align-items:center}
+.mi>span:last-child{min-width:0}
+.mi--sm b{line-height:1.35}
+.int-list li{align-items:start}
+.int-list strong{display:flex;align-items:center;min-height:40px;margin-bottom:0;line-height:1.3}
+.int-list p{margin-top:-2px}
