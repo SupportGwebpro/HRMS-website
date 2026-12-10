@@ -2,7 +2,8 @@
 
 Marketing website for **ActyvateHR**, the complete AI HRMS. Built with Astro, Tailwind CSS and Motion. Static, crawlable, SEO-first.
 
-See [PLAN.md](PLAN.md) for stack, SEO checklist, site map and build phases.
+- [docs/PLAN.md](docs/PLAN.md): stack, SEO checklist, site map, build phases.
+- [docs/STRUCTURE.md](docs/STRUCTURE.md): folder layout and where new code goes.
 
 ## Develop
 
@@ -16,4 +17,4 @@ npm run preview
 ## Config
 
 - `SITE_URL` env var: production URL used for canonical links and the sitemap (defaults to a placeholder).
-- Brand and SEO defaults: `src/config/site.ts`.
+- Brand and SEO defaults: `src/settings/site.ts`.

@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Marketing site for ActyvateHR (AI HRMS). Plan, stack and SEO checklist: [PLAN.md](PLAN.md).
+Marketing site for ActyvateHR (AI HRMS). Plan, stack and SEO checklist: [docs/PLAN.md](docs/PLAN.md). Folder layout and where code goes: [docs/STRUCTURE.md](docs/STRUCTURE.md) — follow it.
 
 ## Required skills per phase
 
@@ -25,5 +25,5 @@ Invoke the matching skills (Skill tool) before doing work of that kind. The proj
 ## Rules
 
 - Content must be in the static HTML at load; animations enhance, never gate content. Respect `prefers-reduced-motion`.
-- Every page uses `BaseLayout` with a unique `title` and `description`.
+- Every page uses `PageLayout` with a unique `title` and `description`.
 - Run `npm run build` before committing.

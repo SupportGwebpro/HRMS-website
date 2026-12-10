@@ -20,7 +20,7 @@ Marketing site for **ActyvateHR**, the complete AI HRMS. Goals: explain the prod
 
 Already in the scaffold:
 - Static HTML for every page — fully crawlable without JavaScript.
-- `src/components/Seo.astro`: title, meta description, canonical, robots, Open Graph, Twitter card.
+- `src/components/seo/Seo.astro`: title, meta description, canonical, robots, Open Graph, Twitter card.
 - JSON-LD `Organization` and `SoftwareApplication` on the home page.
 - `sitemap-index.xml` (auto via `@astrojs/sitemap`) and `robots.txt` pointing to it.
 - `SITE_URL` env var drives canonical and sitemap URLs.
@@ -63,7 +63,7 @@ To add as pages are built:
 
 ## Skills used per phase
 
-The full skill-per-phase table lives in [CLAUDE.md](CLAUDE.md): design-to-code, visual polish, animation, SEO, structured data, keywords/content, AI visibility, audits, accessibility, copy and browser testing.
+The full skill-per-phase table lives in [CLAUDE.md](../CLAUDE.md): design-to-code, visual polish, animation, SEO, structured data, keywords/content, AI visibility, audits, accessibility, copy and browser testing.
 
 ## Open decisions
 

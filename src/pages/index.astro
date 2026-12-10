@@ -1,36 +1,16 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { SITE } from '@/settings/site';
+import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
 
-const site = Astro.site!.href;
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE.name,
-    url: site,
-    logo: new URL('/favicon.svg', site).href,
-    sameAs: SITE.sameAs,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: SITE.name,
-    applicationCategory: 'BusinessApplication',
-    applicationSubCategory: 'Human Resource Management System',
-    operatingSystem: 'Web',
-    description: SITE.description,
-    url: site,
-  },
-];
+const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
 ---
 
-<BaseLayout jsonLd={jsonLd}>
+<PageLayout jsonLd={jsonLd}>
   <main class="min-h-screen grid place-items-center p-8">
     <div class="max-w-2xl text-center">
       <h1 class="text-5xl font-bold tracking-tight">{SITE.name}</h1>
       <p class="mt-4 text-lg text-neutral-600">{SITE.tagline}. Site under construction — design pending.</p>
     </div>
   </main>
-</BaseLayout>
+</PageLayout>
