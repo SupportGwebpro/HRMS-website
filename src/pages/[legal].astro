@@ -11,7 +11,7 @@ const { doc } = Astro.props as { doc: Doc };
 const [title, parts] = doc;
 ---
 
-<InnerPage
+<InnerPage art={false}
   title={title}
   description={`${title} for the ActyvateHR website.`}
   eyebrow="Legal"

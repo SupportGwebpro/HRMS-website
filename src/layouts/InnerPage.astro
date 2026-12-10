@@ -1,6 +1,7 @@
 ---
 // Layout for every page except home: breadcrumb, page hero, your sections (default slot), closing CTA.
-// Optional slot "aside" fills the right side of the hero.
+// The hero's right side shows a small 3D scene (prop "art", see src/animations/hero3d.js);
+// optional slot "aside" floats a card over it. art={false} gives a text-only hero.
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { breadcrumbSchema } from '@/helpers/structured-data';
 
@@ -18,8 +19,9 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   cta?: false | { heading: string; text: string };
   noindex?: boolean;
+  art?: false | 'stack' | 'orbit' | 'globe' | 'pages' | 'shield' | 'mark';
 }
-const { title, description, heading, lead, eyebrow, crumbs = [], jsonLd = [], cta, noindex } = Astro.props;
+const { title, description, heading, lead, eyebrow, crumbs = [], jsonLd = [], cta, noindex, art = 'mark' } = Astro.props;
 const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
 const hasAside = Astro.slots.has('aside');
 const ctaBox = cta === false ? null : (cta ?? { heading: 'See ActyvateHR with your own team inside.', text: 'A 30-minute demo, shaped around the modules you care about.' });
@@ -39,21 +41,33 @@ const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jso
           ))
         }
       </nav>
-      <div class={hasAside ? 'page-hero__grid' : ''}>
+      <div class={art || hasAside ? 'page-hero__grid' : 'page-hero__solo'}>
         <div>
           {eyebrow && <span class="mono eyebrow">{eyebrow}</span>}
           <h1>{heading}</h1>
           {lead && <p class="lead">{lead}</p>}
           <slot name="hero-actions" />
         </div>
-        {hasAside && <div><slot name="aside" /></div>}
+        {
+          (art || hasAside) && (
+            <div class="art" data-art={art || undefined}>
+              {art && <canvas aria-hidden="true" />}
+              {hasAside && (
+                <div class="art__float">
+                  <slot name="aside" />
+                </div>
+              )}
+            </div>
+          )
+        }
       </div>
     </section>
     <slot />
     {
       ctaBox && (
         <section class="wrap sec-sm">
-          <div class="cta-band">
+          <div class="cta-band rv">
+            <span class="cta-band__rings" aria-hidden="true" />
             <div>
               <h2>{ctaBox.heading}</h2>
               <p>{ctaBox.text}</p>
@@ -70,3 +84,12 @@ const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jso
     }
   </main>
 </SiteLayout>
+
+<script>
+  // load the hero's 3D scene after the page is idle; the page never waits for it
+  const art = document.querySelector<HTMLElement>('.art[data-art]');
+  if (art) {
+    const go = () => import('@/animations/hero3d.js').then(m => m.initArt(art)).catch(() => art.classList.add('art--flat'));
+    'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 300);
+  }
+</script>

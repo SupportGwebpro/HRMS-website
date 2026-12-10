@@ -47,6 +47,30 @@ export function initNav() {
     $('#newsMsg').textContent = em.value && em.checkValidity() ? 'Thanks. Check your inbox to confirm.' : 'Enter a valid work email, like you@company.com.';
   });
 
+  // stagger items inside grids so a row reveals left to right
+  $$('.grid,.pricing,.stats,.steps-v').forEach(g => [...g.children].forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 6) * 0.07}s`)));
+
+  // cards tilt in 3D under a fine pointer, with a light sheen that follows it (styles: .tilt in site.css)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('a.pcard,.plan').forEach(card => {
+      let off;
+      card.addEventListener('pointermove', e => {
+        clearTimeout(off);
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--rx', `${((0.5 - y) * 6).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((x - 0.5) * 8).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        card.classList.add('tilt');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        off = setTimeout(() => card.classList.remove('tilt'), 320);
+      });
+    });
+  }
+
   // reveal-on-scroll for .rv elements (the home page also reveals its own)
   const rv = $$('.rv:not(.in)');
   if (rv.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

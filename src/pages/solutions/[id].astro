@@ -14,7 +14,7 @@ const mods = products.filter(p => s.mods.includes(p.id));
 const story = stories.find(x => x.id === s.story);
 ---
 
-<InnerPage
+<InnerPage art="orbit"
   title={`ActyvateHR for ${s.name.toLowerCase()}`}
   description={s.lede.slice(0, 158)}
   eyebrow={`${s.group} · ${s.name}`}

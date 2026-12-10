@@ -13,7 +13,7 @@ const more = posts.filter(x => x.slug !== p.slug).slice(0, 3);
 type Block = [string, string | string[]];
 ---
 
-<InnerPage
+<InnerPage art="pages"
   title={p.title}
   description={p.sum.slice(0, 158)}
   eyebrow={`${p.kind} · ${date} · ${p.read} min read`}
