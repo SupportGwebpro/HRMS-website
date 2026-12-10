@@ -29,7 +29,11 @@ type Solution = (typeof solutions)[keyof typeof solutions];
 const solutionGroup = (group: string): NavItem[] =>
   Object.entries(solutions as Record<string, Solution>)
     .filter(([, s]) => s.group === group)
-    .map(([id, s]) => ({ label: s.name, href: `/solutions/${id}/`, icon: id === 'owners' ? 'pi-briefcase' : iconId(s.ic) })); // owners and mid-size share an icon in the data
+    .map(([id, s]) => {
+      // 'Mid-size (100 to 1,000)' becomes a short label with the headcount as a subline
+      const m = s.name.match(/^(.*?)\s*\((.+)\)$/);
+      return { label: m ? m[1] : s.name, desc: m ? `${m[2]} people` : undefined, href: `/solutions/${id}/`, icon: id === 'owners' ? 'pi-briefcase' : iconId(s.ic) }; // owners and mid-size share an icon in the data
+    });
 
 export const NAV: NavMenu[] = [
   {

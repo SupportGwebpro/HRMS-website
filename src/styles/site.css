@@ -378,3 +378,10 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .int-list li{align-items:start}
 .int-list strong{display:flex;align-items:center;min-height:40px;margin-bottom:0;line-height:1.3}
 .int-list p{margin-top:-2px}
+
+/* mega menu: more room so labels stay on one line; same label weight with or without a subline */
+.mega{width:min(1180px,calc(100vw - 2*var(--g)));grid-template-columns:minmax(0,1fr) 240px}
+.mega__cols{gap:6px 10px}
+.mega .mi b{font-weight:500}
+.mega .mi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mega .mi--sm b,.mega .mi b{text-wrap:balance}
