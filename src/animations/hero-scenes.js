@@ -1326,7 +1326,7 @@ function mail() {
   const hinge = group(flap);
   hinge.position.set(0, 0.6, 0.08);
   const seal = ball(0.09, NAVY);
-  seal.position.set(0, -0.68, 0.06);
+  seal.position.set(0, -0.26, 0.05); // near the flap tip (the flap mesh is centred)
   flap.add(seal);
   const plane = extrude(poly([[0, 0.3], [0.13, -0.2], [0, -0.1], [-0.13, -0.2]]), 0.02, BLUE, 0.01);
   plane.geometry.rotateX(Math.PI / 2);
@@ -1337,8 +1337,11 @@ function mail() {
     object: g,
     tick(t) {
       const k = cycle(t, 6.5, 0.32, 0.4);
-      hinge.rotation.x = -k * 2.7;
-      letter.position.set(0, clamp01((k - 0.45) / 0.55) * 0.8, 0);
+      // the flap swings over the top; past horizontal its hinge moves behind the body so the letter rises in front of it
+      const a = Math.min(1, k / 0.55) * Math.PI;
+      hinge.rotation.x = -a;
+      hinge.position.z = 0.08 - 0.17 * clamp01((a - Math.PI / 2) / (Math.PI / 2));
+      letter.position.set(0, -0.05 + ease((k - 0.55) / 0.45) * 0.85, 0);
       plane.position.copy(at(t * 0.8));
       plane.lookAt(g.localToWorld(at(t * 0.8 + 0.1)));
       g.rotation.y = Math.sin(t * 0.45) * 0.3;
