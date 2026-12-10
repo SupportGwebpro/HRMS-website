@@ -77,4 +77,24 @@ export function initNav() {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     rv.forEach(el => io.observe(el));
   } else rv.forEach(el => el.classList.add('in'));
+
+  // footer: staggered reveal once it scrolls into view
+  const foot = $('.foot');
+  if (foot) {
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fio = new IntersectionObserver(([x]) => { if (x.isIntersecting) { foot.classList.add('in'); fio.disconnect(); } }, { threshold: 0.08 });
+      fio.observe(foot);
+    } else foot.classList.add('in');
+  }
+
+  // call-to-action band: the glow follows the pointer
+  $$('.cta-band').forEach(b => {
+    if (!matchMedia('(hover:hover)').matches) return;
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      b.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    });
+    b.addEventListener('pointerleave', () => (b.style.removeProperty('--mx'), b.style.removeProperty('--my')));
+  });
 }

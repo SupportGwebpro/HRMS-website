@@ -6,6 +6,7 @@ const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.grou
 ---
 
 <footer class="foot">
+  <div class="foot__fx" aria-hidden="true"><i></i><i></i><span></span></div>
   <div class="wrap">
     <div class="foot__top">
       <a class="foot__logo" href="/" aria-label="ActyvateHR home"><Logo href={null} variant="dark" size="34px" /></a>
@@ -18,8 +19,8 @@ const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.grou
     </div>
     <div class="foot__cols">
       {
-        cols.map(c => (
-          <nav aria-label={c.label}>
+        cols.map((c, i) => (
+          <nav aria-label={c.label} style={`--i:${i}`}>
             <p class="foot__h">{c.label}</p>
             {c.items.map(it => <a href={it.href}>{it.label}</a>)}
           </nav>
