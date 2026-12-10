@@ -1,7 +1,5 @@
 ---
-// The home page, shared by both hero versions:
-//   /         -> linked rings (stage3d="rings")
-//   /bubble/  -> the 3D ActyvateHR person-bubble mark (stage3d="bubble")
+// The home page. The hero 3D object is the ActyvateHR person-bubble mark.
 import PageLayout from '@/layouts/PageLayout.astro';
 import '@fontsource/albert-sans/400.css';
 import '@fontsource/albert-sans/500.css';
@@ -26,20 +24,13 @@ import Faq from '@/components/sections/Faq.astro';
 import Closing from '@/components/sections/Closing.astro';
 import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
 
-interface Props {
-  stage3d: 'rings' | 'bubble';
-  noindex?: boolean;
-}
-const { stage3d, noindex = false } = Astro.props;
 const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
 ---
 
 <PageLayout
   description="ActyvateHR is the AI HRMS that screens candidates, scores assessments, tracks attendance, drafts reviews and prepares payroll. Your team approves every step."
-  noindex={noindex}
   jsonLd={jsonLd}
 >
-  <div data-stage3d={stage3d} id="stage3d-root" hidden></div>
   <HeroChips />
   <Header />
   <main id="top">
@@ -63,9 +54,8 @@ const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro
 <script>
   import { initSite } from '@/animations/site.js';
   import { initStage } from '@/animations/stage.js';
-  import { buildRings, buildBubble } from '@/animations/models.js';
+  import { buildBubble } from '@/animations/models.js';
 
   initSite();
-  const which = document.getElementById('stage3d-root')?.dataset.stage3d;
-  initStage(which === 'bubble' ? buildBubble : buildRings);
+  initStage(buildBubble);
 </script>

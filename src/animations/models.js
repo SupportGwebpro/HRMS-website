@@ -1,30 +1,5 @@
-// 3D objects for the scroll stage. Each builder returns { object, update(e, spread) }.
+// 3D object for the scroll stage. The builder returns { object, sway, update(e, spread) }.
 // e = separation, 1 = apart (start of the "one record" stage), 0 = joined.
-
-// Two linked rings (the design's original motif), in ActyvateHR blue and pearl.
-export function buildRings(THREE) {
-  const R = 1, TUBE = 0.2, D = 0.34;
-  const geo = new THREE.TorusGeometry(R, TUBE, 72, 220);
-  const matA = new THREE.MeshPhysicalMaterial({ color: 0x0a8fe0, roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 });
-  const matB = new THREE.MeshPhysicalMaterial({ color: 0xf2f7fc, roughness: 0.26, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.08, iridescence: 0.5, iridescenceIOR: 1.3, sheen: 1, sheenColor: new THREE.Color(0xa9ddfb), sheenRoughness: 0.45 });
-  const object = new THREE.Group();
-  const ringA = new THREE.Mesh(geo, matA), ringB = new THREE.Mesh(geo, matB);
-  object.add(ringA, ringB);
-
-  const qA0 = new THREE.Quaternion(), qB0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
-  const qA1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.5, 0.9, 0.25));
-  const qB1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(2.0, -0.7, 0.35));
-
-  return {
-    object,
-    update(e, spread) {
-      ringA.position.set(-D + (-spread + D) * e, 0.22 * e, 0);
-      ringB.position.set(D + (spread - D) * e, -0.22 * e, 0);
-      ringA.quaternion.slerpQuaternions(qA0, qA1, e);
-      ringB.quaternion.slerpQuaternions(qB0, qB1, e);
-    },
-  };
-}
 
 // The ActyvateHR mark: a chat-bubble C with a person inside.
 // Geometry follows the logo SVG (viewBox centre 52,50, radius 52), scaled to radius 1.

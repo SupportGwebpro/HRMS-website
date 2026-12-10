@@ -89,7 +89,7 @@ function start(build) {
     renderer.render(scene, camera);
     if (!root.classList.contains('gl-ready')) root.classList.add('gl-ready');
 
-    // lifecycle chips orbit the rings in the hero only
+    // lifecycle chips orbit the 3D mark in the hero only
     const hero = heroStage.el.getBoundingClientRect();
     const heroVis = Math.max(0, Math.min(1, (hero.bottom - H * 0.35) / (H * 0.4)));
     const chipIn = reduce ? 1 : smooth(0.55, 1, (now - t0) / 1800 - 0.1);
