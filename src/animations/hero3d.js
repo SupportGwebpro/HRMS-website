@@ -61,14 +61,32 @@ export function initArt(el) {
   // a card floats over the lower left: lift the object up and right so both read.
   // On narrow screens the card sits below the canvas instead, so the object stays centred.
   const lifted = el.querySelector('.art__float') !== null;
-  const place = () => (lifted && innerWidth > 900 ? tilt.position.set(0.7, 0.9, 0) : tilt.position.set(0, 0, 0));
+  // Measure the scene across its loop once, then fit it to the free part of the canvas
+  // (the upper right when a card covers the lower left), so nothing is cut off at the edges.
+  const box = new THREE.Box3(), part = new THREE.Box3();
+  for (let t = 0; t <= 12; t += 0.4) {
+    m.tick(t);
+    m.object.updateMatrixWorld(true);
+    part.setFromObject(m.object);
+    if (!part.isEmpty()) box.union(part);
+  }
+  const bc = box.getCenter(new THREE.Vector3()), bs = box.getSize(new THREE.Vector3());
+  let fit = 1;
+  const place = () => {
+    const hh = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z, hw = hh * cam.aspect;
+    const side = lifted && innerWidth > 900;
+    // free region in world units: [x0, x1] x [y0, y1]
+    const [x0, x1, y0, y1] = side ? [-0.22 * hw, 0.84 * hw, 0.02 * hh, 0.86 * hh] : [-0.86 * hw, 0.86 * hw, -0.82 * hh, 0.82 * hh];
+    fit = Math.min(side ? 0.9 : 1, (x1 - x0) / Math.max(bs.x, 0.01), (y1 - y0) / Math.max(bs.y, 0.01));
+    tilt.position.set((x0 + x1) / 2 - bc.x * fit, (y0 + y1) / 2 - bc.y * fit, 0);
+  };
   place();
 
   let px = 0, py = 0, tx = 0, ty = 0, intro = reduce ? 1 : 0;
   const draw = t => {
     m.tick(t);
     tilt.rotation.set(ty * 0.18, tx * 0.3, 0);
-    tilt.scale.setScalar((lifted && innerWidth > 900 ? 0.72 : 1) * (0.72 + 0.28 * intro));
+    tilt.scale.setScalar(fit * (0.72 + 0.28 * intro));
     renderer.render(scene, cam);
   };
   const size = () => {

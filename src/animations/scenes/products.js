@@ -127,7 +127,10 @@ function funnel() {
   const spout = new THREE.Vector3(FX, FY - 0.82, 0);
   const ctrl = new THREE.Vector3(0.55, -0.75, 0.4);
 
-  const g = group(plinth(1.45, -1.05), fun, ...stream.map(s => s.m), hero, card);
+  // a compact base right under the spout, so the funnel stands on it instead of floating
+  const base = plinth(0.95, -0.74);
+  base.position.x = FX;
+  const g = group(base, fun, ...stream.map(s => s.m), hero, card);
   g.rotation.x = 0.16;
   return {
     object: g,

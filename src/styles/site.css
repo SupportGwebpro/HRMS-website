@@ -406,3 +406,8 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .calc__sum .bk-msg{color:#fff}
 .calc__sum .field input{border-color:transparent}
 .record-stage .sticky{padding-top:96px}
+
+/* .vis div>div sets justify-content:space-between for simple rows; grid widgets must not inherit it
+   (it collapses the bar column and pushes the ring's number to the left edge) */
+.vis .ring{justify-content:center}
+.vis .hbars,.vis .hbars>div{justify-content:normal}
