@@ -1,0 +1,71 @@
+---
+// The home page, shared by both hero versions:
+//   /         -> linked rings (stage3d="rings")
+//   /bubble/  -> the 3D ActyvateHR person-bubble mark (stage3d="bubble")
+import PageLayout from '@/layouts/PageLayout.astro';
+import '@fontsource/albert-sans/400.css';
+import '@fontsource/albert-sans/500.css';
+import '@fontsource/albert-sans/600.css';
+import '@fontsource/geist-mono/500.css';
+import '@/styles/design.css';
+import Header from '@/components/header-footer/Header.astro';
+import Footer from '@/components/header-footer/Footer.astro';
+import HeroChips from '@/components/common/HeroChips.astro';
+import VoiceGuide from '@/components/common/VoiceGuide.astro';
+import Hero from '@/components/sections/Hero.astro';
+import ProofBand from '@/components/sections/ProofBand.astro';
+import PainPoints from '@/components/sections/PainPoints.astro';
+import OneRecord from '@/components/sections/OneRecord.astro';
+import Platform from '@/components/sections/Platform.astro';
+import AskAI from '@/components/sections/AskAI.astro';
+import MondayBrief from '@/components/sections/MondayBrief.astro';
+import Stories from '@/components/sections/Stories.astro';
+import Integrations from '@/components/sections/Integrations.astro';
+import BookDemo from '@/components/sections/BookDemo.astro';
+import Faq from '@/components/sections/Faq.astro';
+import Closing from '@/components/sections/Closing.astro';
+import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
+
+interface Props {
+  stage3d: 'rings' | 'bubble';
+  noindex?: boolean;
+}
+const { stage3d, noindex = false } = Astro.props;
+const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
+---
+
+<PageLayout
+  description="ActyvateHR is the AI HRMS that screens candidates, scores assessments, tracks attendance, drafts reviews and prepares payroll. Your team approves every step."
+  noindex={noindex}
+  jsonLd={jsonLd}
+>
+  <div data-stage3d={stage3d} id="stage3d-root" hidden></div>
+  <HeroChips />
+  <Header />
+  <main id="top">
+    <Hero />
+    <ProofBand />
+    <PainPoints />
+    <OneRecord />
+    <Platform />
+    <AskAI />
+    <MondayBrief />
+    <Stories />
+    <Integrations />
+    <BookDemo />
+    <Faq />
+    <Closing />
+  </main>
+  <Footer />
+  <VoiceGuide />
+</PageLayout>
+
+<script>
+  import { initSite } from '@/animations/site.js';
+  import { initStage } from '@/animations/stage.js';
+  import { buildRings, buildBubble } from '@/animations/models.js';
+
+  initSite();
+  const which = document.getElementById('stage3d-root')?.dataset.stage3d;
+  initStage(which === 'bubble' ? buildBubble : buildRings);
+</script>

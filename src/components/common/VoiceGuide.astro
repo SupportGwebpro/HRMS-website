@@ -1,0 +1,15 @@
+---
+// Ported from the design file. Edit copy here.
+---
+
+<button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide"><span class="orbit-ico" aria-hidden="true"><i></i></span><b>Talk to ActyvateHR</b><span class="sr">Open the spoken guide</span></button>
+<section class="guide" id="guide" hidden aria-labelledby="guideName" role="dialog">
+  <div class="guide__hd"><div><strong id="guideName">ActyvateHR guide</strong><span>A one-minute spoken tour</span></div><button class="guide__x" type="button" id="guideX" aria-label="Close the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="guide__orb" aria-hidden="true"><i></i></div>
+  <p class="guide__say" id="guideSay" aria-live="polite"></p>
+  <div class="guide__ctl">
+    <button class="btn btn--ink" type="button" id="guidePlay">Play the tour</button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी">हि</button></div>
+  </div>
+  <nav class="guide__chips" aria-label="Jump to"><a href="#platform" data-c="screen">Screening</a><a href="#platform" data-c="assess">Assessments</a><a href="#platform" data-c="attend">Attendance</a><a href="#platform" data-c="review">Reviews</a><a href="#platform" data-c="pay">Payroll</a><a href="#ask" data-c="ai">ActyvateHR AI</a></nav>
+</section>

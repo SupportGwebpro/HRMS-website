@@ -2,8 +2,25 @@
 import Logo from '@/components/header-footer/Logo.astro';
 ---
 
-<header class="border-b border-neutral-200 bg-white">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <Logo size="28px" />
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav__bar">
+      <a class="logo" href="#top" aria-label="ActyvateHR home"><Logo href={null} class="on-light" size="30px" /><Logo href={null} variant="dark" class="on-dark" size="30px" /></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#platform">Platform</a>
+        <a href="#ask">ActyvateHR AI</a>
+        <a href="#stories">Customers</a>
+        <a href="#connect">Integrations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__right">
+        <a class="btn btn--ink" href="#book">Book a demo</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Mobile">
+      <a href="#platform">Platform</a><a href="#ask">ActyvateHR AI</a><a href="#stories">Customers</a><a href="#connect">Integrations</a><a href="#faq">FAQ</a>
+      <a class="btn btn--ink" href="#book">Book a 30-min demo</a>
+    </nav>
   </div>
 </header>

@@ -1,0 +1,20 @@
+---
+// Ported from the design file. Edit copy here.
+---
+
+  <section class="sheet sheet--tone" id="brief" aria-labelledby="brief-h">
+    <div class="wrap sec">
+      <div class="brief">
+        <div class="rv">
+          <h2 class="h2" id="brief-h">Skip the dashboards. Read your Monday brief.</h2>
+          <p class="lead">A personal playbook built from live data: shortlists, pending assessments, attendance alerts, activity trends, due reviews and payroll adjustments, cut to what your role needs.</p>
+          <div class="roles" role="tablist" aria-label="Choose a role">
+            <button class="role" role="tab" aria-selected="true" aria-controls="paper" data-r="0"><span class="ring-dot" aria-hidden="true"></span><span><strong>Owner</strong><small>Cost, headcount, risk</small></span></button>
+            <button class="role" role="tab" aria-selected="false" aria-controls="paper" data-r="1" tabindex="-1"><span class="ring-dot" aria-hidden="true"></span><span><strong>HR manager</strong><small>Screening, compliance, cycles</small></span></button>
+            <button class="role" role="tab" aria-selected="false" aria-controls="paper" data-r="2" tabindex="-1"><span class="ring-dot" aria-hidden="true"></span><span><strong>Department head</strong><small>Team, coverage, performance</small></span></button>
+          </div>
+        </div>
+        <div class="paper-stage rv" style="--d:.1s"><article class="paper" id="paper" role="tabpanel" aria-live="polite" data-ui></article></div>
+      </div>
+    </div>
+  </section>

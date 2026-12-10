@@ -72,3 +72,12 @@ The full skill-per-phase table lives in [CLAUDE.md](../CLAUDE.md): design-to-cod
 - Scheduler/CRM (Cal.com, HubSpot, other).
 - Analytics (Plausible vs GA4).
 - Whether marketing staff need a CMS.
+
+## Before launch: replace placeholder content
+
+The home page copy was ported from the iHR design. These are samples, not ActyvateHR facts, and must be replaced or confirmed:
+
+- Customer stories and names (`src/components/sections/Stories.astro`)
+- Stats and claims (proof band, platform cards, FAQ)
+- Booking and newsletter forms run in preview mode until `BOOKING_ENDPOINT` in `src/animations/site.js` is set
+- `/bubble/` is an alternative hero (3D mark instead of rings), noindex. Pick one and delete the other before launch.

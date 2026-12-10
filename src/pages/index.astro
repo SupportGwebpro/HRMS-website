@@ -1,18 +1,5 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
-import Header from '@/components/header-footer/Header.astro';
-import { SITE } from '@/settings/site';
-import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
-
-const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
+import HomeTemplate from '@/layouts/HomeTemplate.astro';
 ---
 
-<PageLayout jsonLd={jsonLd}>
-  <Header />
-  <main class="min-h-screen grid place-items-center p-8">
-    <div class="max-w-2xl text-center">
-      <h1 class="text-5xl font-bold tracking-tight">{SITE.name}</h1>
-      <p class="mt-4 text-lg text-neutral-600">{SITE.tagline}. Site under construction — design pending.</p>
-    </div>
-  </main>
-</PageLayout>
+<HomeTemplate stage3d="rings" />

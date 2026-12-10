@@ -24,9 +24,9 @@ const Tag = href ? 'a' : 'span';
 
 <Tag
   href={href ?? undefined}
-  class:list={['logo', className]}
+  class:list={['brand-logo', className]}
   style={`font-size: ${size}; color: ${text}`}
-  aria-label="ActyvateHR home"
+  aria-label={href ? 'ActyvateHR home' : undefined}
 >
   <span class="wordmark" aria-hidden="true"
     >A<svg class="mark" viewBox="-2 -2 108 104" focusable="false">
@@ -44,7 +44,7 @@ const Tag = href ? 'a' : 'span';
 </Tag>
 
 <style>
-  .logo {
+  .brand-logo {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
