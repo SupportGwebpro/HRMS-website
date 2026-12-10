@@ -11,9 +11,10 @@ export function getStaticPaths() {
 const { s, id } = Astro.props as { s: Service; id: string };
 const others = Object.entries(services).filter(([k]) => k !== id);
 const faq = s.faq as [string, string][];
+const ART: Record<string, string> = { implementation: "rocket", "data-migration": "migrate", "payroll-setup": "coins", training: "cap", "premium-support": "buoy" };
 ---
 
-<InnerPage
+<InnerPage art={ART[id] ?? "mark"}
   title={s.name}
   description={s.lede.slice(0, 158)}
   eyebrow={`Services · ${s.name}`}

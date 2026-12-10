@@ -10,9 +10,10 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const others = products.filter(x => x.id !== p.id);
 const story = stories.find(s => s.mods.includes(p.id));
+const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard", attendance: "clock", reviews: "stars", growth: "stairs", assistant: "chat" };
 ---
 
-<InnerPage art="stack"
+<InnerPage art={ART[p.id] ?? "stack"}
   title={`${p.name} software`}
   description={`${p.h} ${p.lede}`.slice(0, 158)}
   eyebrow={`Product · ${p.name}`}

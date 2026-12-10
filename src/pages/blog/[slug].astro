@@ -11,9 +11,10 @@ const { p } = Astro.props;
 const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const more = posts.filter(x => x.slug !== p.slug).slice(0, 3);
 type Block = [string, string | string[]];
+const ART: Record<string, string> = { "five-logins-cost": "merge", "leave-policy-checklist": "calendar", "structured-interviews": "scorecard", "review-cycle-nine-days": "stars", "career-paths-retention": "stairs", "ai-in-hr-guardrails": "chat" };
 ---
 
-<InnerPage art="pages"
+<InnerPage art={ART[p.slug] ?? "pages"}
   title={p.title}
   description={p.sum.slice(0, 158)}
   eyebrow={`${p.kind} · ${date} · ${p.read} min read`}

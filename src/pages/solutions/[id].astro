@@ -12,9 +12,10 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: Solution };
 const mods = products.filter(p => s.mods.includes(p.id));
 const story = stories.find(x => x.id === s.story);
+const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "department-heads": "tree", "small-teams": "teamGrid", "mid-size": "blocks", enterprise: "towers", manufacturing: "gears", "it-services": "rack", retail: "bag", healthcare: "cross" };
 ---
 
-<InnerPage art="orbit"
+<InnerPage art={ART[Astro.params.id!] ?? "orbit"}
   title={`ActyvateHR for ${s.name.toLowerCase()}`}
   description={s.lede.slice(0, 158)}
   eyebrow={`${s.group} · ${s.name}`}

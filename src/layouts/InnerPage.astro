@@ -19,7 +19,7 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   cta?: false | { heading: string; text: string };
   noindex?: boolean;
-  art?: false | 'stack' | 'orbit' | 'globe' | 'pages' | 'shield' | 'mark';
+  art?: false | string; // a scene id from src/animations/hero-scenes.js, or "mark"
 }
 const { title, description, heading, lead, eyebrow, crumbs = [], jsonLd = [], cta, noindex, art = 'mark' } = Astro.props;
 const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
