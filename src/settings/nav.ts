@@ -29,7 +29,7 @@ type Solution = (typeof solutions)[keyof typeof solutions];
 const solutionGroup = (group: string): NavItem[] =>
   Object.entries(solutions as Record<string, Solution>)
     .filter(([, s]) => s.group === group)
-    .map(([id, s]) => ({ label: s.name, href: `/solutions/${id}/` }));
+    .map(([id, s]) => ({ label: s.name, href: `/solutions/${id}/`, icon: id === 'owners' ? 'pi-briefcase' : iconId(s.ic) })); // owners and mid-size share an icon in the data
 
 export const NAV: NavMenu[] = [
   {
@@ -61,9 +61,9 @@ export const NAV: NavMenu[] = [
       {
         heading: 'By region',
         items: [
-          { label: 'India', href: '/compliance/india/' },
-          { label: 'United States', href: '/compliance/united-states/' },
-          { label: 'Canada', href: '/compliance/canada/' },
+          { label: 'India', href: '/compliance/india/', icon: 'pi-map-pin' },
+          { label: 'United States', href: '/compliance/united-states/', icon: 'pi-map-pin' },
+          { label: 'Canada', href: '/compliance/canada/', icon: 'pi-map-pin' },
         ],
       },
       { heading: 'By industry', items: solutionGroup('By industry') },
