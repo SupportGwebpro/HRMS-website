@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import Header from '@/components/header-footer/Header.astro';
 import { SITE } from '@/settings/site';
 import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
 
@@ -7,6 +8,7 @@ const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro
 ---
 
 <PageLayout jsonLd={jsonLd}>
+  <Header />
   <main class="min-h-screen grid place-items-center p-8">
     <div class="max-w-2xl text-center">
       <h1 class="text-5xl font-bold tracking-tight">{SITE.name}</h1>

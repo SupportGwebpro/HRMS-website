@@ -1,0 +1,75 @@
+---
+// ActyvateHR logo. Source of truth: the "ActyvateHR logo" Claude Design canvas.
+// The C in ACTYVATE is the person-in-chat-bubble mark. Sizes are in em, so the
+// whole logo scales with `size` (the font size of the wordmark).
+import '@fontsource/montserrat/800.css';
+
+interface Props {
+  variant?: 'light' | 'dark'; // light = for white backgrounds, dark = for navy backgrounds
+  size?: string; // CSS font-size, e.g. '28px'
+  href?: string | null; // null renders without a link
+  class?: string;
+}
+
+const { variant = 'light', size = '28px', href = '/', class: className } = Astro.props;
+
+const NAVY = '#12325B';
+const BLUE = '#00A3F9';
+const text = variant === 'dark' ? '#FFFFFF' : NAVY;
+
+// Unique mask id so several logos can share a page.
+const maskId = `logo-c-${Math.random().toString(36).slice(2, 8)}`;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href ?? undefined}
+  class:list={['logo', className]}
+  style={`font-size: ${size}; color: ${text}`}
+  aria-label="ActyvateHR home"
+>
+  <span class="wordmark" aria-hidden="true"
+    >A<svg class="mark" viewBox="-2 -2 108 104" focusable="false">
+      <mask id={maskId}>
+        <rect x="-10" y="-10" width="130" height="130" fill="#fff"></rect>
+        <circle cx="52" cy="50" r="30" fill="#000"></circle>
+        <polygon points="39.3,77.2 26,65 19,84" fill="#000"></polygon>
+        <polygon points="74,30 120,-10 120,110 74,70" fill="#000"></polygon>
+      </mask>
+      <circle cx="52" cy="50" r="52" fill={BLUE} mask={`url(#${maskId})`}></circle>
+      <circle cx="52" cy="39" r="8.5" fill="currentColor"></circle>
+      <path d="M35 67 A17 15 0 0 1 69 67 Z" fill="currentColor"></path>
+    </svg><span class="ty">T</span><span class="ty">Y</span>VATE<span class="hr">HR</span></span
+  >
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .wordmark {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .mark {
+    display: inline-block;
+    width: 0.74em;
+    height: 0.74em;
+    vertical-align: -0.03em;
+    margin: 0 0.04em 0 0.03em;
+  }
+  /* Spacing tuned by hand in the design canvas (104px: T/Y +5px, HR -6px) */
+  .ty {
+    letter-spacing: 0.048em;
+  }
+  .hr {
+    color: #00a3f9;
+    letter-spacing: -0.057em;
+    margin-left: 0.28em;
+  }
+</style>
