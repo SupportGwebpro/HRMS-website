@@ -67,7 +67,7 @@ const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jso
       ctaBox && (
         <section class="wrap sec-sm">
           <div class="cta-band rv">
-            <span class="cta-fx" aria-hidden="true"><i class="cta-fx__grid"></i><i class="cta-fx__ring"></i><i class="cta-fx__dash"><b></b></i><i class="cta-fx__wave"></i><i class="cta-fx__wave"></i><i class="cta-fx__glow"></i></span>
+            <span class="cta-band__rings" aria-hidden="true" />
             <div>
               <h2>{ctaBox.heading}</h2>
               <p>{ctaBox.text}</p>

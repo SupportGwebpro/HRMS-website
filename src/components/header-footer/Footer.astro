@@ -1,36 +1,54 @@
 ---
 import Logo from '@/components/header-footer/Logo.astro';
+import Icon from '@/components/common/Icon.astro';
 import { NAV, LEGAL_LINKS } from '@/settings/nav';
 
-const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.groups!.flatMap(g => g.items).slice(0, 7) }));
+// five link columns from the main menu, kept short so the footer stays compact
+const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.groups!.flatMap(g => g.items).slice(0, 5) }));
 ---
 
 <footer class="foot">
   <div class="foot__fx" aria-hidden="true"><i></i><i></i><span></span></div>
   <div class="wrap">
-    <div class="foot__top">
-      <a class="foot__logo" href="/" aria-label="ActyvateHR home"><Logo href={null} variant="dark" size="34px" /></a>
-      <p>One AI-powered employee record for screening, assessment, attendance, performance and payroll-ready exports.</p>
-      <div class="news">
-        <label for="newsE">Get the monthly AI-for-HR playbook</label>
-        <form id="news" novalidate><input id="newsE" type="email" placeholder="you@company.com" autocomplete="email" /><button class="btn btn--rose" type="submit">Subscribe</button></form>
-        <small id="newsMsg" aria-live="polite">One email a month. Unsubscribe any time.</small>
+    <div class="ft-top">
+      <div class="ft-brand ft-rv">
+        <a class="foot__logo" href="/" aria-label="ActyvateHR home"><Logo href={null} variant="dark" size="30px" /></a>
+        <p>One AI-powered employee record, from first interview to final payroll.</p>
+        <div class="ft-chips">
+          <span><Icon name="pi-shield-check" size={14} />Human approval on every AI action</span>
+          <span><Icon name="pi-map-pin" size={14} />India · United States · Canada</span>
+        </div>
+      </div>
+      <div class="ft-news ft-rv">
+        <span class="ft-news__ic"><Icon name="pi-envelope-simple" size={18} /></span>
+        <div class="news">
+          <label for="newsE">The monthly AI-for-HR playbook</label>
+          <form id="news" novalidate><input id="newsE" type="email" placeholder="you@company.com" autocomplete="email" /><button class="btn btn--rose" type="submit">Subscribe</button></form>
+          <small id="newsMsg" aria-live="polite">One email a month. Unsubscribe any time.</small>
+        </div>
       </div>
     </div>
-    <div class="foot__cols">
+
+    <div class="ft-cols">
       {
         cols.map((c, i) => (
-          <nav aria-label={c.label} style={`--i:${i}`}>
+          <nav class="ft-rv" aria-label={c.label} style={`--i:${i}`}>
             <p class="foot__h">{c.label}</p>
             {c.items.map(it => <a href={it.href}>{it.label}</a>)}
           </nav>
         ))
       }
     </div>
-    <nav class="foot__links" aria-label="Legal">
-      <a href="/pricing/">Pricing</a>
-      {LEGAL_LINKS.map(l => <a href={l.href}>{l.label}</a>)}
-    </nav>
-    <div class="foot__base"><span>© 2026 ActyvateHR. Stories, names and figures are sample data.</span><span>India · United States · Canada</span></div>
+
+    <div class="ft-bar ft-rv">
+      <span class="ft-status"><i></i>All systems normal</span>
+      <nav aria-label="Legal">
+        <a href="/pricing/">Pricing</a>
+        {LEGAL_LINKS.map(l => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <a class="ft-top-btn" href="#top" aria-label="Back to top"><Icon name="pi-arrow-up" size={16} /></a>
+    </div>
+    <p class="ft-copy">© 2026 ActyvateHR. Stories, names and figures are sample data.</p>
+    <div class="foot__mark" aria-hidden="true">{[..."ActyvateHR"].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</div>
   </div>
 </footer>

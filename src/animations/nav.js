@@ -86,15 +86,4 @@ export function initNav() {
       fio.observe(foot);
     } else foot.classList.add('in');
   }
-
-  // call-to-action band: the glow follows the pointer
-  $$('.cta-band').forEach(b => {
-    if (!matchMedia('(hover:hover)').matches) return;
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-      b.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-    });
-    b.addEventListener('pointerleave', () => (b.style.removeProperty('--mx'), b.style.removeProperty('--my')));
-  });
 }
