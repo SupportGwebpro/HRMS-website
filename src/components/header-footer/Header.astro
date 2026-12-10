@@ -26,7 +26,7 @@ import { NAV } from '@/settings/nav';
                   <div class="mega" id={`mega-${m.key}`} hidden>
                     <div class="mega__cols" style={`--cols:${m.groups!.length}`}>
                       {m.groups!.map(g => (
-                        <div class="mega__col">
+                        <div class="mega__col" style={g.cols ? `--gc:${g.cols}` : undefined}>
                           <p class="mono">{g.heading}</p>
                           {g.items.map(it => (
                             <a class={it.desc ? 'mi' : 'mi mi--sm'} href={it.href}>

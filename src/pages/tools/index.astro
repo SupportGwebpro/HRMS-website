@@ -1,0 +1,35 @@
+---
+// Free tools hub. Tool list: src/content/data/tools.json. Each tool page: src/pages/tools/[id].astro
+import InnerPage from '@/layouts/InnerPage.astro';
+import tools from '@/content/data/tools.json';
+
+const list = tools as [string, string, string, string, string][];
+---
+
+<InnerPage art="lens"
+  title="Free HR tools"
+  description="Free HR tools for teams in India, the US and Canada: public holiday calendar, leave policy builder, salary breakdown calculator and offer letter generator. No sign-up."
+  eyebrow="Free tools"
+  heading="Free HR tools. No sign-up."
+  lead="Practical tools for HR teams in India, the US and Canada. Use them as often as you like. Everything runs in your browser and nothing you type is sent to us."
+  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Free tools' }]}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Pick a tool</h2>
+      <div class="grid grid--2">
+        {
+          list.map(([id, title, icon, , desc]) => (
+            <a class="pcard rv" href={`/tools/${id}/`}>
+              <span class="tile-ic" set:html={icon} />
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <span class="more">Open tool →</span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="card-note" style="margin-top:16px">These tools give estimates and first drafts. They are not legal, tax or financial advice.</p>
+    </div>
+  </section>
+</InnerPage>

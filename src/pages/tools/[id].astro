@@ -1,0 +1,309 @@
+---
+// One page per free tool: /tools/holidays/, /leave-policy/, /salary/, /offer-letter/.
+// Form, headings and notes are static HTML; the script below fills the output. Logic: src/helpers/tools.ts
+import InnerPage from '@/layouts/InnerPage.astro';
+import tools from '@/content/data/tools.json';
+import '@/styles/tools.css';
+
+export function getStaticPaths() {
+  return (tools as [string, string, string, string, string][]).map(([id, title, , , desc]) => ({ params: { id }, props: { id, title, desc } }));
+}
+const { id, title, desc } = Astro.props;
+const list = tools as [string, string, string, string, string][];
+const year = new Date().getFullYear();
+
+const meta: Record<string, { art: string; seo: string; eyebrow: string; heading: string; lead: string; notes: string[] }> = {
+  holidays: {
+    art: 'calendar',
+    seo: 'Free public holiday calendar for India, the United States and Canada. Pick a country and year, then download the dates as a calendar (.ics) or spreadsheet (.csv) file.',
+    eyebrow: 'Free tool · Holidays',
+    heading: 'Public holiday calendar',
+    lead: 'Public holidays computed for any year. Download them as a calendar file or a spreadsheet.',
+    notes: [
+      'The US list shows federal holidays, with the weekday on which a weekend holiday is observed. Canada shows federal statutory holidays; provinces differ.',
+      'India shows national and widely observed fixed-date holidays. Festival holidays follow the lunar calendar and are set per state each year, so add them from your state notification.',
+    ],
+  },
+  'leave-policy': {
+    art: 'pages',
+    seo: 'Free leave policy builder. Answer a few questions about leave days, accrual and carry forward and get a first-draft leave policy for India, the US or Canada.',
+    eyebrow: 'Free tool · Leave policy',
+    heading: 'Leave policy builder',
+    lead: 'Answer the questions and get a first-draft policy you can review with your advisor.',
+    notes: [
+      'The draft covers purpose, leave types, accrual, requests, carry forward, exit and legal minimums for the region you choose.',
+      'It is a starting point, not legal advice. Local law can give employees more leave than your policy, and the law then applies.',
+    ],
+  },
+  salary: {
+    art: 'coins',
+    seo: 'Free salary breakdown calculator: split an Indian CTC into basic, HRA, PF and in-hand pay, or see US payroll taxes and Canadian pay per period. An estimate, not tax advice.',
+    eyebrow: 'Free tool · Salary',
+    heading: 'Salary breakdown calculator',
+    lead: 'An estimate of how a salary splits into components and deductions. Not tax advice.',
+    notes: [
+      'India: assumes employer PF at 12% of basic, gratuity provision at 4.81% of basic and HRA as a share of basic. Income tax, professional tax and ESI are not included.',
+      'US: includes Social Security (6.2%) and Medicare (1.45%) only. Income tax, benefits and the Social Security wage base are not applied. Canada: gross pay per period only.',
+    ],
+  },
+  'offer-letter': {
+    art: 'mail',
+    seo: 'Free offer letter generator. Fill in the role, start date and compensation, then download or copy a clean, friendly offer letter as a text file.',
+    eyebrow: 'Free tool · Offer letter',
+    heading: 'Offer letter generator',
+    lead: 'Fill in the details and download a clean, friendly offer letter.',
+    notes: [
+      'The letter points to a separate employment agreement for benefits, leave and notice period. Have it reviewed against your local employment law before sending.',
+    ],
+  },
+};
+const m = meta[id];
+---
+
+<InnerPage art={m.art}
+  title={title}
+  description={m.seo}
+  eyebrow={m.eyebrow}
+  heading={m.heading}
+  lead={m.lead}
+  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Free tools', href: '/tools/' }, { label: title }]}
+  cta={{ heading: 'Want this built into your HR system?', text: 'ActyvateHR handles leave, attendance, payroll exports and offer letters in one place.' }}
+>
+  <section class="sheet sheet--tone">
+    <div class="wrap sec-sm" data-tool={id}>
+      <div class="tool">
+        <div class="tool__panel rv">
+          <h2>{id === 'holidays' ? 'Choose a country and year' : id === 'leave-policy' ? 'Your policy' : id === 'salary' ? 'Salary details' : 'Offer details'}</h2>
+
+          {id === 'holidays' && (
+            <form class="tform" id="toolForm" novalidate>
+              <div class="row">
+                <div class="tf"><label for="f-country">Country</label>
+                  <select id="f-country" name="country"><option value="IN">India</option><option value="US">United States</option><option value="CA">Canada</option></select></div>
+                <div class="tf"><label for="f-year">Year</label>
+                  <input type="number" id="f-year" name="year" value={year} min="2000" max="2100" inputmode="numeric" /></div>
+              </div>
+            </form>
+          )}
+
+          {id === 'leave-policy' && (
+            <form class="tform" id="toolForm" novalidate>
+              <div class="tf"><label for="f-company">Company name</label><input type="text" id="f-company" name="company" value="Your Company" autocomplete="organization" /></div>
+              <div class="row">
+                <div class="tf"><label for="f-region">Region</label>
+                  <select id="f-region" name="region"><option value="IN">India</option><option value="US">United States</option><option value="CA">Canada</option></select></div>
+                <div class="tf"><label for="f-year">Leave year</label>
+                  <select id="f-year" name="year"><option>Calendar year (Jan to Dec)</option><option>Financial year (Apr to Mar)</option><option>Anniversary of joining</option></select></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-annual">Annual leave days</label><input type="number" id="f-annual" name="annual" value="18" min="0" max="60" inputmode="numeric" /></div>
+                <div class="tf"><label for="f-sick">Sick leave days</label><input type="number" id="f-sick" name="sick" value="8" min="0" max="60" inputmode="numeric" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-casual">Casual or personal days</label><input type="number" id="f-casual" name="casual" value="6" min="0" max="30" inputmode="numeric" /></div>
+                <div class="tf"><label for="f-carry">Carry-forward cap (days)</label><input type="number" id="f-carry" name="carry" value="10" min="0" max="60" inputmode="numeric" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-accrual">Accrual</label>
+                  <select id="f-accrual" name="accrual"><option>Monthly</option><option>Up front each year</option></select></div>
+                <div class="tf"><label for="f-notice">Notice for planned leave (days)</label><input type="number" id="f-notice" name="notice" value="7" min="0" max="60" inputmode="numeric" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-prob">Probation (months)</label><input type="number" id="f-prob" name="prob" value="3" min="0" max="12" inputmode="numeric" /></div>
+                <div class="tf"><label for="f-approver">Approver</label>
+                  <select id="f-approver" name="approver"><option>Reporting manager</option><option>Reporting manager, then HR</option><option>Department head</option></select></div>
+              </div>
+              <label class="tcheck" for="f-encash"><input type="checkbox" id="f-encash" name="encash" checked /><span>Allow leave encashment on exit</span></label>
+            </form>
+          )}
+
+          {id === 'salary' && (
+            <form class="tform" id="toolForm" novalidate>
+              <div class="tf"><label for="f-country">Country</label>
+                <select id="f-country" name="country"><option value="IN">India (CTC breakdown)</option><option value="US">United States (payroll taxes)</option><option value="CA">Canada (pay per period)</option></select></div>
+              <div class="tf"><label for="f-amount" id="amtL">Annual CTC (₹)</label><input type="number" id="f-amount" name="amount" value="1200000" min="0" step="1000" inputmode="numeric" /></div>
+              <div data-for="IN" class="tform">
+                <div class="row">
+                  <div class="tf"><label for="f-basic">Basic (% of CTC)</label><input type="number" id="f-basic" name="basic" value="40" min="20" max="60" inputmode="numeric" /></div>
+                  <div class="tf"><label for="f-city">City type</label>
+                    <select id="f-city" name="city"><option value="metro">Metro (HRA 50% of basic)</option><option value="non">Non-metro (HRA 40% of basic)</option></select></div>
+                </div>
+                <label class="tcheck" for="f-pfcap"><input type="checkbox" id="f-pfcap" name="pfcap" checked /><span>Cap employer PF at the ₹15,000 wage ceiling</span></label>
+              </div>
+              <div data-for="US CA" class="tf" hidden>
+                <label for="f-freq">Pay frequency</label>
+                <select id="f-freq" name="freq"><option value="26">Every two weeks (26)</option><option value="24">Twice a month (24)</option><option value="12">Monthly (12)</option><option value="52">Weekly (52)</option></select>
+              </div>
+            </form>
+          )}
+
+          {id === 'offer-letter' && (
+            <form class="tform" id="toolForm" novalidate>
+              <div class="tf"><label for="f-company">Company name</label><input type="text" id="f-company" name="company" value="Your Company" autocomplete="organization" /></div>
+              <div class="row">
+                <div class="tf"><label for="f-cand">Candidate name</label><input type="text" id="f-cand" name="cand" value="Arjun Mehta" /></div>
+                <div class="tf"><label for="f-role">Job title</label><input type="text" id="f-role" name="role" value="Data Analyst" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-location">Location</label><input type="text" id="f-location" name="location" value="Pune" /></div>
+                <div class="tf"><label for="f-start">Start date</label><input type="date" id="f-start" name="start" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-pay">Compensation</label><input type="text" id="f-pay" name="pay" value="₹12,00,000 per year (CTC)" /></div>
+                <div class="tf"><label for="f-manager">Reporting manager</label><input type="text" id="f-manager" name="manager" value="Priya Raman" /></div>
+              </div>
+              <div class="row">
+                <div class="tf"><label for="f-prob">Probation (months)</label><input type="number" id="f-prob" name="prob" value="3" min="0" max="12" inputmode="numeric" /></div>
+                <div class="tf"><label for="f-exp">Offer valid until</label><input type="date" id="f-exp" name="exp" /></div>
+              </div>
+              <div class="tf"><label for="f-signer">Signed by</label><input type="text" id="f-signer" name="signer" value="Asha Nair, Head of People" /></div>
+            </form>
+          )}
+        </div>
+
+        <div class="tool__panel rv">
+          <h2>Result</h2>
+          <div class="tool__out" id="toolOut" aria-live="polite">
+            <noscript><p class="tfine">This tool needs JavaScript to show results.</p></noscript>
+          </div>
+        </div>
+      </div>
+
+      <div class="tnotes rv">
+        <h2 class="sec-title">About this tool</h2>
+        <p>{desc}</p>
+        {m.notes.map(n => <p>{n}</p>)}
+      </div>
+
+      <nav class="tabs" aria-label="Free tools">
+        {list.map(([tid, ttitle]) => <a href={`/tools/${tid}/`} aria-current={tid === id ? 'page' : undefined}>{ttitle}</a>)}
+      </nav>
+    </div>
+  </section>
+</InnerPage>
+
+<script>
+  import {
+    REGION_NAMES, holidays, holidaysIcs, holidaysCsv, fmtD, buildLeavePolicy, salaryBreakdown, buildOffer, isoDay, slugify, saveFile, copyText,
+    type Region, type LeaveInput, type OfferInput,
+  } from '@/helpers/tools';
+
+  const root = document.querySelector<HTMLElement>('[data-tool]');
+  const form = document.querySelector<HTMLFormElement>('#toolForm');
+  const out = document.querySelector<HTMLElement>('#toolOut');
+  const tool = root?.dataset.tool;
+
+  const DL = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-download-simple"/></svg>';
+  const CP = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-copy"/></svg>';
+
+  const el = <T extends HTMLElement>(tag: string, cls = '', text = '') => {
+    const e = document.createElement(tag) as T;
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  const btn = (label: string, cls: string, icon: string, onClick: () => void) => {
+    const b = el<HTMLButtonElement>('button', 'btn ' + cls);
+    b.type = 'button';
+    b.innerHTML = icon + ' ';
+    b.append(label);
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  const row = (k: string, v: string, sub?: string, wide = false) => {
+    const r = el('div', 'trow' + (wide ? ' trow--wide' : ''));
+    const l = el('span');
+    l.append(el('b', '', k));
+    if (sub) { const s = el('small', '', sub); l.append(s); }
+    r.append(l, el('b', '', v));
+    return r;
+  };
+  const fval = (n: string) => (form!.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
+  const fnum = (n: string) => Number(fval(n)) || 0;
+  const fchk = (n: string) => (form!.elements.namedItem(n) as HTMLInputElement).checked;
+
+  function holidaysTool() {
+    const paint = () => {
+      const c = fval('country') as Region;
+      const y = Math.min(2100, Math.max(2000, Math.round(fnum('year')) || new Date().getFullYear()));
+      const list = holidays(c, y);
+      const head = el('div', 'tout-head');
+      head.append(el('h3', '', `${REGION_NAMES[c]}, ${y}`), el('span', 'tag', `${list.length} holidays`));
+      const acts = el('div', 'tactions');
+      acts.append(
+        btn('Calendar (.ics)', 'btn--ink', DL, () => saveFile(`holidays-${c}-${y}.ics`, holidaysIcs(c, y, list), 'text/calendar')),
+        btn('Spreadsheet (.csv)', 'btn--tone', DL, () => saveFile(`holidays-${c}-${y}.csv`, holidaysCsv(list), 'text/csv')),
+      );
+      const rows = list.map(h => row(h.n, fmtD(h.d), h.t + (h.obs ? ' · observed ' + fmtD(h.obs) : ''), true));
+      out!.replaceChildren(head, ...rows, acts);
+    };
+    form!.addEventListener('input', paint);
+    paint();
+  }
+
+  function docOutput(text: string, filename: string) {
+    const pre = el('pre', 'tdoc', text);
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', 'Generated document');
+    const acts = el('div', 'tactions');
+    acts.append(btn('Download', 'btn--ink', DL, () => saveFile(filename, text)), btn('Copy', 'btn--tone', CP, () => copyText(text)));
+    out!.replaceChildren(pre, acts);
+  }
+
+  function leaveTool() {
+    const paint = () => {
+      const v: LeaveInput = {
+        company: fval('company').trim(), region: fval('region') as Region, year: fval('year'), annual: fnum('annual'), sick: fnum('sick'), casual: fnum('casual'),
+        carry: fnum('carry'), accrual: fval('accrual'), notice: fnum('notice'), prob: fnum('prob'), approver: fval('approver'), encash: fchk('encash'),
+      };
+      docOutput(buildLeavePolicy(v), slugify(v.company || 'company') + '-leave-policy.txt');
+    };
+    form!.addEventListener('input', paint);
+    form!.addEventListener('change', paint);
+    paint();
+  }
+
+  function salaryTool() {
+    const label = document.querySelector<HTMLElement>('#amtL')!;
+    const defaults: Record<Region, number> = { IN: 1200000, US: 85000, CA: 80000 };
+    const names: Record<Region, string> = { IN: 'Annual CTC (₹)', US: 'Annual gross salary ($)', CA: 'Annual gross salary (CA$)' };
+    let last: Region = 'IN';
+    const sync = () => {
+      const c = fval('country') as Region;
+      if (c !== last) { (form!.elements.namedItem('amount') as HTMLInputElement).value = String(defaults[c]); last = c; }
+      label.textContent = names[c];
+      form!.querySelectorAll<HTMLElement>('[data-for]').forEach(s => (s.hidden = !(s.dataset.for ?? '').split(' ').includes(c)));
+    };
+    const paint = () => {
+      sync();
+      const c = fval('country') as Region;
+      const r = salaryBreakdown({ country: c, amount: fnum('amount'), basicPct: fnum('basic'), metro: fval('city') === 'metro', pfCap: fchk('pfcap'), freq: fnum('freq') });
+      const big = el('div', 'tbig', r.head);
+      const note = el('p', 'tfine', r.headNote);
+      out!.replaceChildren(big, note, ...r.rows.map(([k, v]) => row(k, v)));
+    };
+    form!.addEventListener('input', paint);
+    form!.addEventListener('change', paint);
+    paint();
+  }
+
+  function offerTool() {
+    const today = isoDay(new Date());
+    (form!.elements.namedItem('start') as HTMLInputElement).value = today;
+    (form!.elements.namedItem('exp') as HTMLInputElement).value = isoDay(new Date(Date.now() + 7 * 864e5));
+    const paint = () => {
+      const g = (n: string) => fval(n).trim();
+      const v: OfferInput = { company: g('company'), cand: g('cand'), role: g('role'), location: g('location'), start: g('start'), pay: g('pay'), manager: g('manager'), prob: g('prob'), exp: g('exp'), signer: g('signer') };
+      docOutput(buildOffer(v, today), 'offer-letter-' + slugify(v.cand || 'candidate') + '.txt');
+    };
+    form!.addEventListener('input', paint);
+    paint();
+  }
+
+  if (form && out) {
+    if (tool === 'holidays') holidaysTool();
+    else if (tool === 'leave-policy') leaveTool();
+    else if (tool === 'salary') salaryTool();
+    else if (tool === 'offer-letter') offerTool();
+  }
+</script>

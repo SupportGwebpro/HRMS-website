@@ -8,10 +8,12 @@ export function getStaticPaths() {
   return stories.map(s => ({ params: { id: s.id }, props: { s } }));
 }
 const { s } = Astro.props;
+// hero scene per industry
+const ART: Record<string, string> = { Manufacturing: "gears", "IT services": "rack", Retail: "bag", Healthcare: "cross", Logistics: "truck", Hospitality: "bell" };
 const mods = products.filter(p => s.mods.includes(p.id));
 ---
 
-<InnerPage art="orbit"
+<InnerPage art={ART[s.ind] ?? "trophy"}
   title={`${s.co} customer story`}
   description={`${s.quote}`.slice(0, 158)}
   eyebrow={`${s.ind} · ${s.reg} · ${s.people} people`}

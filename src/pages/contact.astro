@@ -1,39 +1,198 @@
 ---
+// Contact: two-step enquiry form (services first, then details) and the sales, support and security routes.
+// Sample site: the form validates and confirms, but nothing is sent yet.
 import InnerPage from '@/layouts/InnerPage.astro';
+import Icon from '@/components/common/Icon.astro';
 import regions from '@/content/data/regions.json';
+
+const SERVICES = ['Screening', 'Assessments', 'Performance', 'Attendance', 'Payroll', 'Support', 'Other'];
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
 ---
 
-<InnerPage art="globe"
+<InnerPage art="mail"
   title="Contact"
-  description="Talk to ActyvateHR sales or support in India, the United States and Canada."
+  description="Talk to ActyvateHR sales, support or security. Tell us what you need and we reply within one business day."
   eyebrow="Say hello"
   heading="Get in touch."
   lead="Explore how ActyvateHR can unify your HR, discuss partnerships, or ask a general question. Looking for support instead? Visit the help center."
   crumbs={[{ label: 'Company' }, { label: 'Contact' }]}
 >
   <div slot="hero-actions" class="hero__ctas">
-    <a class="btn btn--ink btn--lg" href="/#book">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    <a class="btn btn--ink btn--lg" href="#enquiry">Send us a message<span class="arr" set:html={arrow} /></a>
     <a class="btn btn--tone" href="/help/">Help center</a>
   </div>
-  <section class="sheet sheet--tone">
+
+  <section class="sheet sheet--tone" id="enquiry">
+    <div class="wrap sec-sm ct">
+      <div class="ct__copy">
+        <h2 class="ct__say rv">Say<br />hello</h2>
+        <p class="ct__lead rv">Tell us what you want to fix first. We reply within one business day and route you to someone who knows your region.</p>
+        <p class="card-note rv">Looking for <a href="/help/">support</a> instead?</p>
+      </div>
+
+      <div class="bk ct__form rv" data-ct>
+        <form novalidate>
+          <div class="ct-steps" aria-hidden="true"><span class="on" data-pill="1"><i>1</i>Services</span><span data-pill="2"><i>2</i>Your details</span></div>
+
+          <div class="ct-pane" data-pane="1">
+            <fieldset class="ct-svc">
+              <legend>What can we help with? <small>Pick one or more</small></legend>
+              <div class="ct-chips">
+                {SERVICES.map(v => <label><input type="checkbox" name="svc" value={v} /><span>{v}</span></label>)}
+              </div>
+              <p class="ct-err" data-err="svc" hidden>Pick at least one service.</p>
+            </fieldset>
+            <p class="ct-note" data-note aria-live="polite">Pick one or more services and we will tailor the conversation.</p>
+            <div class="field">
+              <label for="ct-msg">Message</label>
+              <textarea id="ct-msg" name="message" rows="5" maxlength="4000" required placeholder="Tell us about your team and what you want to fix first."></textarea>
+              <p class="ct-err" data-err="message" hidden>Add a short message.</p>
+            </div>
+            <button class="btn btn--ink ct-wide" type="button" data-next>Next: your details<span class="arr" set:html={arrow} /></button>
+          </div>
+
+          <div class="ct-pane" data-pane="2" hidden>
+            <button type="button" class="ct-back" data-back>← Back to services</button>
+            <div class="two">
+              <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" required maxlength="120" /><p class="ct-err" data-err="name" hidden>Please add your name.</p></div>
+              <div class="field"><label for="ct-email">Business email</label><input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="ct-err" data-err="email" hidden>Use a valid work email.</p></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="ct-phone">Company phone <small>(optional)</small></label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" /><p class="ct-err" data-err="phone" hidden>Use digits, spaces, + ( ) or -.</p></div>
+              <div class="field"><label for="ct-co">Company name</label><input id="ct-co" name="company" autocomplete="organization" required maxlength="120" /><p class="ct-err" data-err="company" hidden>Please add your company name.</p></div>
+            </div>
+            <button class="btn btn--ink ct-wide" type="submit">Submit request<span class="arr" set:html={arrow} /></button>
+          </div>
+        </form>
+        <div class="ct-done" data-done hidden tabindex="-1">
+          <span class="ring-dot" aria-hidden="true"></span>
+          <h3 data-done-h></h3>
+          <p data-done-p></p>
+          <p class="card-note">This is a sample site, so nothing is sent yet.</p>
+          <button type="button" class="ct-back" data-again>Send another message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">Our offices</h2>
+      <h2 class="sec-title rv">Talk to the right team</h2>
       <div class="grid grid--3">
-        {
-          Object.values(regions).map(r => (
-            <article class="pcard rv">
-              <span class="tag">{r.code}</span>
-              <h3>{r.name}</h3>
-              <p>
-                {r.phone}
-                <br />
-                {r.hours}
-              </p>
-            </article>
-          ))
-        }
+        <article class="pcard ct-card rv">
+          <span class="tile-ic"><Icon name="pi-phone" size={20} /></span>
+          <h3>Sales</h3>
+          <ul class="ct-lines">
+            {Object.values(regions).map(r => <li><b>{r.name}</b><span>{r.phone}</span><small>{r.hours}</small></li>)}
+          </ul>
+        </article>
+        <article class="pcard ct-card rv">
+          <span class="tile-ic"><Icon name="pi-lifebuoy" size={20} /></span>
+          <h3>Support</h3>
+          <p>Customers can reach support from the help menu in the app.</p>
+          <a href="/help/">Help center</a>
+        </article>
+        <article class="pcard ct-card rv">
+          <span class="tile-ic"><Icon name="pi-shield-check" size={20} /></span>
+          <h3>Security</h3>
+          <p>Questionnaires and reviews through the <a href="/trust/">trust center</a>.</p>
+        </article>
       </div>
       <p class="card-note" style="margin-top:16px">Phone numbers shown are placeholders. Email: <a href="mailto:hello@actyvatehr.example">hello@actyvatehr.example</a></p>
     </div>
   </section>
 </InnerPage>
+
+<script>
+  const NOTES: Record<string, string> = {
+    Screening: 'We will show AI call interviews and shortlists pulled from your job boards.',
+    Assessments: 'We will walk through role-based skill tests that score every candidate the same way.',
+    Performance: 'We will show goals, check-ins and 360° reviews drafted from the quarter’s notes.',
+    Attendance: 'We will show shifts, leave and holidays by region, with mobile check-in.',
+    Payroll: 'We will show approved, payroll-ready exports for India, the US and Canada.',
+    Support: 'Already a customer? The help center is the fastest route.',
+    Other: 'Tell us more in the message and we will route it to the right person.',
+  };
+  const box = document.querySelector<HTMLElement>('[data-ct]')!;
+  const f = box.querySelector('form')!;
+  const q = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+  const p1 = q('[data-pane="1"]'), p2 = q('[data-pane="2"]'), note = q('[data-note]');
+  const picked = () => [...f.querySelectorAll<HTMLInputElement>('input[name=svc]:checked')].map(x => x.value);
+  const val = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // show or clear one field's error; returns whether it passed
+  function check(name: string, ok: boolean) {
+    const err = q(`[data-err="${name}"]`);
+    err.hidden = ok;
+    const el = f.elements.namedItem(name) as HTMLInputElement | null;
+    if (el && name !== 'svc') ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+
+  f.addEventListener('change', e => {
+    if ((e.target as HTMLInputElement).name !== 'svc') return;
+    const p = picked();
+    if (p.length) check('svc', true);
+    const rest = p.filter(v => v !== 'Support');
+    note.textContent = !p.length
+      ? 'Pick one or more services and we will tailor the conversation.'
+      : !rest.length
+        ? NOTES.Support
+        : rest.slice(0, 2).map(v => NOTES[v]).join(' ') + (rest.length > 2 ? ` Plus ${rest.length - 2} more on the call.` : '') + (p.includes('Support') ? ' For product help, the help center is fastest.' : '');
+  });
+
+  function show(n: 1 | 2) {
+    const [from, to] = n === 2 ? [p1, p2] : [p2, p1];
+    box.querySelectorAll<HTMLElement>('[data-pill]').forEach(x => x.classList.toggle('on', +x.dataset.pill! === n));
+    from.classList.add('ct-fade');
+    setTimeout(() => {
+      from.hidden = true;
+      from.classList.remove('ct-fade');
+      to.hidden = false;
+      to.classList.add('ct-fade');
+      requestAnimationFrame(() => requestAnimationFrame(() => to.classList.remove('ct-fade')));
+      (n === 2 ? q<HTMLInputElement>('#ct-name') : q<HTMLInputElement>('input[name=svc]')).focus({ preventScroll: true });
+    }, reduce ? 0 : 220);
+  }
+
+  q('[data-next]').addEventListener('click', () => {
+    const okS = check('svc', picked().length > 0);
+    const okM = check('message', val('message').length > 1);
+    if (!okS) return q<HTMLInputElement>('input[name=svc]').focus();
+    if (!okM) return q<HTMLTextAreaElement>('#ct-msg').focus();
+    show(2);
+  });
+  q('[data-back]').addEventListener('click', () => show(1));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (p2.hidden) return q<HTMLButtonElement>('[data-next]').click();
+    const nm = (v: string) => v.length > 0 && v.length <= 120;
+    const oks = [
+      check('name', nm(val('name'))),
+      check('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))),
+      check('phone', val('phone') === '' || /^[+()\-\s\d]{6,20}$/.test(val('phone'))),
+      check('company', nm(val('company'))),
+    ];
+    const bad = ['name', 'email', 'phone', 'company'][oks.indexOf(false)];
+    if (bad) return (f.elements.namedItem(bad) as HTMLInputElement).focus();
+    const done = q('[data-done]');
+    q('[data-done-h]').textContent = `Thanks, ${val('name').split(' ')[0]}. We will be in touch.`;
+    q('[data-done-p]').textContent = `We reply within one business day at ${val('email')} about ${picked().join(', ')}.`;
+    f.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+
+  q('[data-again]').addEventListener('click', () => {
+    f.reset();
+    note.textContent = 'Pick one or more services and we will tailor the conversation.';
+    p2.hidden = true;
+    p1.hidden = false;
+    box.querySelectorAll<HTMLElement>('[data-pill]').forEach(x => x.classList.toggle('on', x.dataset.pill === '1'));
+    q('[data-done]').hidden = true;
+    f.hidden = false;
+    q<HTMLInputElement>('input[name=svc]').focus();
+  });
+</script>

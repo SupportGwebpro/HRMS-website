@@ -2,6 +2,7 @@
 import products from '@/content/data/products.json';
 import solutions from '@/content/data/solutions.json';
 import services from '@/content/data/services.json';
+import tools from '@/content/data/tools.json';
 
 export interface NavItem {
   label: string;
@@ -11,6 +12,7 @@ export interface NavItem {
 }
 export interface NavGroup {
   heading: string;
+  cols?: number; // lay the group out as a grid of this many columns
   items: NavItem[];
 }
 export interface NavMenu {
@@ -74,6 +76,7 @@ export const NAV: NavMenu[] = [
     groups: [
       {
         heading: 'We do it with you',
+        cols: 3,
         items: [
           ...Object.entries(services).map(([id, s]) => ({ label: s.name, href: `/services/${id}/`, desc: s.title, icon: iconId(s.ic) })),
           { label: 'Partner program', href: '/partners/', desc: 'For HR consultants and payroll firms', icon: 'pi-handshake' },
@@ -101,6 +104,13 @@ export const NAV: NavMenu[] = [
           { label: 'Help center', href: '/help/' },
           { label: 'Product updates', href: '/changelog/' },
           { label: 'Trust center', href: '/trust/' },
+        ],
+      },
+      {
+        heading: 'Free tools',
+        items: [
+          ...(tools as string[][]).map(([id, label, ic]) => ({ label, href: `/tools/${id}/`, icon: iconId(ic) })),
+          { label: 'All free tools', href: '/tools/' },
         ],
       },
     ],

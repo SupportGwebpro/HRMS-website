@@ -271,7 +271,7 @@ function chart() {
   const base = box(2.8, 0.12, 1.4, WHITE, 0.06);
   base.position.y = -1.1;
   const H = [0.6, 0.9, 0.75, 1.3, 1.7];
-  const bars = H.map((h, i) => {
+  const bars = H.map((_, i) => {
     const m = box(0.36, 1, 0.36, i === 4 ? BLUE : i % 2 ? MID : NAVY, 0.06);
     m.position.set(-1.05 + i * 0.52, 0, 0);
     return m;
@@ -1055,7 +1055,302 @@ function globe(focus) {
   };
 }
 
+// ---------- hub pages ----------
+// products overview: six module tiles around one core; each lifts and lights in turn
+function modules() {
+  const core = cyl(0.55, 0.6, 0.3, NAVY);
+  const cap = cyl(0.42, 0.42, 0.06, BLUE);
+  cap.position.y = 0.18;
+  const base = new THREE.Color(WHITE), lit = new THREE.Color(BLUE);
+  const tiles = [...Array(6)].map(() => box(0.62, 0.2, 0.62, WHITE, 0.08));
+  const ring = group(...tiles);
+  const g = group(core, cap, ring);
+  g.rotation.set(0.55, 0, 0);
+  return {
+    object: g,
+    tick(t) {
+      ring.rotation.y = t * 0.22;
+      tiles.forEach((m, i) => {
+        const a = (i / 6) * Math.PI * 2, k = cycle(t + 60 - i, 6, 0.12, 0.18);
+        const R = 1.3 + 0.3 * k;
+        m.position.set(Math.cos(a) * R, 0.35 * k + Math.sin(t * 1.4 + i) * 0.03, Math.sin(a) * R);
+        m.rotation.y = -a;
+        m.material.color.lerpColors(base, lit, k);
+      });
+    },
+  };
+}
+
+// solutions overview: a compass needle settling on a new heading, one per kind of team
+function compass() {
+  const face = cyl(1.2, 1.2, 0.12, WHITE);
+  face.rotation.x = Math.PI / 2;
+  const rim = torus(1.22, 0.07, NAVY);
+  const ticks = [...Array(8)].map((_, i) => {
+    const a = (i * Math.PI) / 4, b = box(0.07, i % 2 ? 0.12 : 0.24, 0.04, i % 2 ? SKY : NAVY, 0.02);
+    b.position.set(Math.sin(a) * 0.98, Math.cos(a) * 0.98, 0.08);
+    b.rotation.z = -a;
+    return b;
+  });
+  const north = extrude(poly([[0, 0.85], [0.13, 0], [-0.13, 0]]), 0.05, BLUE, 0.02);
+  north.position.y = 0.42;
+  const south = extrude(poly([[0, -0.85], [0.13, 0], [-0.13, 0]]), 0.05, NAVY, 0.02);
+  south.position.y = -0.42;
+  const needle = group(north, south);
+  needle.position.z = 0.12;
+  const hub = ball(0.1, WHITE);
+  hub.position.z = 0.18;
+  const g = group(face, rim, ...ticks, needle, hub);
+  const heads = [0.4, -1.3, 2.2, -2.5, 1.1];
+  return {
+    object: g,
+    tick(t) {
+      const n = Math.floor(t / 2.6), u = (t % 2.6) / 2.6;
+      const a = heads[(n + heads.length - 1) % heads.length], b = heads[n % heads.length];
+      needle.rotation.z = a + (b - a) * (1 - Math.exp(-7 * u) * Math.cos(11 * u));
+      g.rotation.set(-0.25 + Math.sin(t * 0.6) * 0.05, Math.sin(t * 0.4) * 0.25, 0);
+    },
+  };
+}
+
+// services overview: a rollout road with milestone flags that light as the marker passes
+function roadmap() {
+  const curve = new THREE.CatmullRomCurve3([V(-1.7, 0, 0.6), V(-0.6, 0, -0.55), V(0.45, 0, 0.5), V(1.6, 0, -0.45)]);
+  const road = new THREE.Mesh(new THREE.TubeGeometry(curve, 90, 0.08, 12, false), gloss(SKY));
+  const off = new THREE.Color(WHITE), on = new THREE.Color(BLUE);
+  const marks = [0.1, 0.4, 0.7, 0.97].map(u => {
+    const p = curve.getPoint(u);
+    const pole = cyl(0.02, 0.02, 0.62, NAVY, 10);
+    pole.position.set(p.x, 0.31, p.z);
+    const flag = box(0.3, 0.19, 0.03, WHITE, 0.02);
+    flag.position.set(p.x + 0.16, 0.52, p.z);
+    return { u, pole, flag };
+  });
+  const runner = ball(0.13, BLUE);
+  const g = group(road, runner, ...marks.flatMap(m => [m.pole, m.flag]));
+  g.rotation.set(0.5, -0.15, 0);
+  return {
+    object: g,
+    tick(t) {
+      const u = (t * 0.11) % 1, p = curve.getPoint(u);
+      runner.position.set(p.x, 0.15 + Math.abs(Math.sin(t * 7)) * 0.07, p.z);
+      marks.forEach(m => {
+        m.flag.material.color.lerpColors(off, on, clamp01((u - m.u + 0.02) / 0.05));
+        m.flag.rotation.y = Math.sin(t * 3 + m.u * 9) * 0.25;
+      });
+    },
+  };
+}
+
+// resources overview: a shelf of guides; one at a time slides out to be read
+function books() {
+  const shelf = box(2.9, 0.12, 1.1, NAVY, 0.04);
+  shelf.position.y = -0.8;
+  const cols = [NAVY, BLUE, SKY, WHITE, MID, BLUE];
+  const hs = [1.3, 1.55, 1.2, 1.45, 1.35, 1.5];
+  const list = hs.map((h, i) => {
+    const s = group(box(0.36, h, 0.9, cols[i], 0.04));
+    [0.3, 0.2].forEach((y, j) => {
+      const band = box(0.24, j ? 0.05 : 0.09, 0.02, i === 3 ? NAVY : WHITE, 0.01);
+      band.position.set(0, y * h, 0.46);
+      s.add(band);
+    });
+    s.userData.h = h;
+    s.userData.x = -1.15 + i * 0.46;
+    return s;
+  });
+  const g = group(shelf, ...list);
+  g.rotation.set(0.2, -0.55, 0);
+  return {
+    object: g,
+    tick(t) {
+      list.forEach((s, i) => {
+        const k = cycle(t + 90 - i * 2.2, 13.2, 0.12, 0.16);
+        s.position.set(s.userData.x, -0.74 + s.userData.h / 2 + k * 0.35, k * 0.75);
+        s.rotation.set(-k * 0.25, k * 0.5, 0);
+      });
+    },
+  };
+}
+
+// ---------- customers ----------
+// stories overview: a trophy with stars circling it
+function trophy() {
+  const metal = { metalness: 0.35, roughness: 0.18 };
+  const prof = [[0.08, 0], [0.13, 0.06], [0.13, 0.22], [0.42, 0.42], [0.6, 0.9], [0.64, 0.95]].map(([x, y]) => new THREE.Vector2(x, y));
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), gloss(SKY, { ...metal, side: THREE.DoubleSide }));
+  cup.position.y = -0.05;
+  const handles = [-1, 1].map(s => {
+    const h = torus(0.24, 0.05, BLUE, Math.PI);
+    h.rotation.z = (s * Math.PI) / 2;
+    h.position.set(s * 0.55, 0.55, 0);
+    return h;
+  });
+  const stem = cyl(0.09, 0.14, 0.4, BLUE);
+  stem.position.y = -0.25;
+  const base = box(0.9, 0.22, 0.6, NAVY, 0.06);
+  base.position.y = -0.55;
+  const plate = box(0.5, 0.1, 0.02, WHITE, 0.02);
+  plate.position.set(0, -0.55, 0.31);
+  const cupG = group(cup, ...handles, stem, base, plate);
+  const stars = [...Array(4)].map((_, i) => extrude(starShape(0.15, 0.065), 0.05, i % 2 ? BLUE : WHITE, 0.02));
+  const g = group(cupG, ...stars);
+  g.rotation.x = 0.15;
+  return {
+    object: g,
+    tick(t) {
+      cupG.rotation.y = t * 0.45;
+      stars.forEach((s, i) => {
+        const a = t * 0.7 + (i * Math.PI) / 2;
+        s.position.set(Math.cos(a) * 1.35, 0.35 + Math.sin(a * 2) * 0.35, Math.sin(a) * 0.7);
+        s.rotation.set(0, 0, t * 2 + i);
+      });
+    },
+  };
+}
+
+// logistics story: a delivery truck on a moving road
+function truck() {
+  const body = group();
+  const box1 = box(1.5, 0.82, 0.8, WHITE, 0.06);
+  box1.position.set(-0.35, 0.58, 0);
+  const stripe = box(1.52, 0.1, 0.82, BLUE, 0.03);
+  stripe.position.set(-0.35, 0.45, 0);
+  const cab = box(0.62, 0.64, 0.78, BLUE, 0.1);
+  cab.position.set(0.76, 0.49, 0);
+  const glass = box(0.05, 0.24, 0.62, NAVY, 0.02);
+  glass.position.set(1.07, 0.62, 0);
+  const chassis = box(2.25, 0.12, 0.62, NAVY, 0.04);
+  chassis.position.y = 0.14;
+  body.add(box1, stripe, cab, glass, chassis);
+  const wheels = [[-0.75, 0.38], [-0.75, -0.38], [0.72, 0.38], [0.72, -0.38]].map(([x, z]) => {
+    const w = group(cyl(0.2, 0.2, 0.16, NAVY), cyl(0.09, 0.09, 0.17, SKY));
+    const spoke = box(0.3, 0.03, 0.06, WHITE, 0.01);
+    spoke.position.y = 0;
+    w.add(spoke);
+    w.position.set(x, 0, z);
+    return w;
+  });
+  const road = box(4.2, 0.04, 1.3, SKY, 0.02);
+  road.position.y = -0.22;
+  const dashes = [...Array(7)].map(() => box(0.36, 0.02, 0.07, WHITE, 0.01));
+  const g = group(road, ...dashes, body, ...wheels);
+  g.rotation.set(0.35, -0.55, 0);
+  return {
+    object: g,
+    tick(t) {
+      body.position.y = Math.abs(Math.sin(t * 9)) * 0.02;
+      wheels.forEach(w => w.rotation.set(Math.PI / 2, -t * 7, 0));
+      dashes.forEach((d, i) => d.position.set(2 - (((t * 1.4 + i * 0.6) % 4.2)), -0.19, 0));
+    },
+  };
+}
+
+// hospitality story: a front-desk bell, tapped, ringing out
+function bell() {
+  const base = cyl(1.0, 1.1, 0.18, NAVY);
+  base.position.y = -0.55;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.85, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), gloss(WHITE, { metalness: 0.45, roughness: 0.14 }));
+  dome.position.y = -0.46;
+  const stem = cyl(0.05, 0.05, 0.25, NAVY, 12);
+  const knob = ball(0.12, BLUE);
+  const btn = group(stem, knob);
+  stem.position.y = 0.0;
+  knob.position.y = 0.14;
+  const rings = [0, 1].map(() => {
+    const r = pulseRing(0.98, 1.04);
+    r.rotation.x = -Math.PI / 2;
+    r.position.y = -0.2;
+    return r;
+  });
+  const g = group(base, dome, btn, ...rings);
+  g.rotation.x = 0.35;
+  return {
+    object: g,
+    tick(t) {
+      const p = (t % 2.4) / 2.4;
+      const press = p < 0.06 ? ease(p / 0.06) : p < 0.16 ? 1 - ease((p - 0.06) / 0.1) : 0;
+      btn.position.y = 0.5 - press * 0.12;
+      dome.scale.set(1 + press * 0.02, 1 - press * 0.03, 1 + press * 0.02);
+      rings.forEach((r, i) => {
+        const q = clamp01((p - 0.08 - i * 0.12) / 0.6);
+        r.scale.setScalar(1 + q * 0.8);
+        r.material.opacity = q > 0 ? (1 - q) * 0.7 : 0;
+      });
+      g.rotation.y = Math.sin(t * 0.5) * 0.3;
+    },
+  };
+}
+
+// ---------- company ----------
+// careers: a team badge on a lanyard, swinging, with sparks of "you're hired"
+function badge() {
+  const card = lineCard(1.2, 1.5, WHITE, [[-0.12, 0.7], [-0.24, 0.9, SKY], [-0.34, 0.55, SKY]], NAVY);
+  const head = box(1.2, 0.26, 0.08, BLUE, 0.04);
+  head.position.y = 0.62;
+  const face = ball(0.22, SKY);
+  face.position.set(0, 0.22, 0.08);
+  const body = ball(0.3, NAVY);
+  body.scale.set(1, 0.5, 0.4);
+  body.position.set(0, -0.02, 0.06);
+  const clip = box(0.32, 0.14, 0.1, NAVY, 0.03);
+  clip.position.y = 0.82;
+  const cardG = group(card, head, face, body, clip);
+  cardG.position.y = -1.15;
+  const strap = [link(V(-0.32, 0, 0), V(0, -0.27, 0), BLUE, 0.03), link(V(0.32, 0, 0), V(0, -0.27, 0), BLUE, 0.03)];
+  const pivot = group(cardG, ...strap);
+  pivot.position.y = 1.1;
+  const sparks = [...Array(3)].map(() => extrude(starShape(0.11, 0.045), 0.04, BLUE, 0.015));
+  const g = group(pivot, ...sparks);
+  return {
+    object: g,
+    tick(t) {
+      pivot.rotation.z = Math.sin(t * 1.3) * 0.12;
+      pivot.rotation.y = Math.sin(t * 0.6) * 0.45;
+      sparks.forEach((s, i) => {
+        const p = (t * 0.35 + i / 3) % 1;
+        s.position.set((i - 1) * 0.9 + Math.sin(p * 6) * 0.1, -0.6 + p * 1.6, 0.5);
+        s.scale.setScalar(Math.sin(p * Math.PI) + 0.01);
+        s.rotation.z = t * 2 + i;
+      });
+    },
+  };
+}
+
+// contact: an envelope opens, the letter rises, a paper plane circles
+function mail() {
+  const env = box(1.9, 1.2, 0.12, WHITE, 0.05);
+  const letter = lineCard(1.6, 1.0, SKY, [[0.25, 0.8], [0.08, 0.95], [-0.09, 0.6]], NAVY);
+  const flap = extrude(poly([[-0.95, 0], [0.95, 0], [0, -0.7]]), 0.03, BLUE, 0.015);
+  flap.position.set(0, -0.35, 0.02);
+  const hinge = group(flap);
+  hinge.position.set(0, 0.6, 0.08);
+  const seal = ball(0.09, NAVY);
+  seal.position.set(0, -0.68, 0.06);
+  flap.add(seal);
+  const plane = extrude(poly([[0, 0.3], [0.13, -0.2], [0, -0.1], [-0.13, -0.2]]), 0.02, BLUE, 0.01);
+  plane.geometry.rotateX(Math.PI / 2);
+  const g = group(letter, env, hinge, plane);
+  g.rotation.set(-0.12, 0, 0);
+  const at = u => V(Math.cos(u) * 1.75, 0.95 + Math.sin(u * 2) * 0.2, Math.sin(u) * 0.8);
+  return {
+    object: g,
+    tick(t) {
+      const k = cycle(t, 6.5, 0.32, 0.4);
+      hinge.rotation.x = -k * 2.7;
+      letter.position.set(0, clamp01((k - 0.45) / 0.55) * 0.8, 0);
+      plane.position.copy(at(t * 0.8));
+      plane.lookAt(g.localToWorld(at(t * 0.8 + 0.1)));
+      g.rotation.y = Math.sin(t * 0.45) * 0.3;
+    },
+  };
+}
+
 export const SCENES = {
+  // hub pages
+  modules, compass, roadmap, books,
+  // customers and company
+  trophy, truck, bell, badge, mail,
   // products
   funnel, scorecard, clock, stars, stairs, chat,
   // solutions

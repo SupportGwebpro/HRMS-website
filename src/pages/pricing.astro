@@ -72,7 +72,66 @@ const faq: [string, string][] = [
     </div>
   </section>
 
-  <section class="sheet">
+  <section class="sheet" id="calculator">
+    <div class="wrap sec-sm">
+      <h2 class="sec-title rv">Build your plan</h2>
+      <div class="calc" data-calc>
+        <div class="bk calc__mods rv">
+          <div class="calc__hd">
+            <p class="lbl">Modules</p>
+            <div class="seg seg--sm" role="group" aria-label="Presets">
+              {Object.keys(presets).map(p => <button type="button" data-preset={p} aria-pressed="false">{p}</button>)}
+            </div>
+          </div>
+          {
+            modules.map(m => (
+              <div class="mrow">
+                <span class="tile-ic" set:html={m.ic} />
+                <span class="mrow__txt"><b>{m.name}</b><small>{m.d}</small></span>
+                <span class="mrow__price">
+                  {(Object.keys(CUR) as Cur[]).map((c, k) => <span data-price={c} hidden={k !== 0}>{CUR[c]}{m[c]}</span>)}
+                  <small>/emp/mo</small>
+                </span>
+                {m.req ? (
+                  <span class="tag">Included</span>
+                ) : (
+                  <label class="switch"><input type="checkbox" data-mod={m.k} checked={(presets as Record<string, string[]>).Growth.includes(m.k)} /><i aria-hidden="true" /><span class="sr-only">Include {m.name}</span></label>
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <div class="calc__sum rv">
+          <div class="calc__field">
+            <label for="cEmp">Active employees <output id="cEmpO" for="cEmp">40</output></label>
+            <input type="range" id="cEmp" min="20" max="2000" step="10" value="40" />
+          </div>
+          <label class="switch switch--txt"><input type="checkbox" id="cAnnual" checked /><i aria-hidden="true" /><span>Annual billing (save 15%)</span></label>
+          <div class="seg seg--sm" role="group" aria-label="Currency">
+            {(Object.keys(CUR) as Cur[]).map((c, i) => <button type="button" data-cur={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+          </div>
+          <div>
+            <p class="calc__lbl">Estimated monthly total</p>
+            <p class="calc__total" id="cTotal" aria-live="polite">—</p>
+            <p class="calc__per" id="cPer"></p>
+          </div>
+          <div class="calc__lines" id="cLines"></div>
+          <div class="calc__cta">
+            <button class="btn btn--ink" type="button" id="cQuote" aria-expanded="false" aria-controls="cQuoteF">Email me this quote<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+            <a class="btn btn--tone" href="/#book">Book a demo</a>
+          </div>
+          <form class="calc__quote" id="cQuoteF" hidden novalidate>
+            <div class="field"><label for="cMail">Work email</label><input type="email" id="cMail" name="email" autocomplete="email" required /></div>
+            <button class="btn btn--ink" type="submit">Send my quote</button>
+            <p class="bk-msg" id="cMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+      <p class="card-note" style="margin-top:16px">Teams of 500 or more get 10 percent off. Above 1,000 employees we prepare a custom quote. Sample pricing for this concept.</p>
+    </div>
+  </section>
+
+  <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Every module, priced on its own</h2>
       <table class="cmp rv">
@@ -99,7 +158,7 @@ const faq: [string, string][] = [
     </div>
   </section>
 
-  <section class="sheet sheet--tone">
+  <section class="sheet">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Pricing questions</h2>
       <div class="faq faq--one" style="margin-top:32px">
@@ -112,12 +171,89 @@ const faq: [string, string][] = [
 </InnerPage>
 
 <script>
-  // currency switch: show the matching price spans
-  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-cur]')];
-  btns.forEach(b =>
+  // Pricing: currency switch (hero + calculator stay in sync) and the plan calculator.
+  import modules from '@/content/data/modules.json';
+  import presets from '@/content/data/presets.json';
+
+  type Cur = 'INR' | 'USD' | 'CAD';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const st = { cur: 'INR' as Cur, emps: 40, annual: true };
+  const money = (v: number, d = 0) =>
+    new Intl.NumberFormat(st.cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: st.cur, maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+  const num = (v: number) => new Intl.NumberFormat('en-IN').format(v);
+
+  const curBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-cur]')];
+  curBtns.forEach(b =>
     b.addEventListener('click', () => {
-      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>('[data-price]').forEach(s => (s.hidden = s.dataset.price !== b.dataset.cur));
+      st.cur = b.dataset.cur as Cur;
+      curBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cur === st.cur)));
+      document.querySelectorAll<HTMLElement>('[data-price]').forEach(s => (s.hidden = s.dataset.price !== st.cur));
+      calc();
     }),
   );
+
+  const mods = [...document.querySelectorAll<HTMLInputElement>('[data-mod]')];
+  const presetBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+  const P = presets as Record<string, string[]>;
+  const on = () => new Set(['core', ...mods.filter(m => m.checked).map(m => m.dataset.mod!)]);
+  presetBtns.forEach(b =>
+    b.addEventListener('click', () => {
+      const keys = P[b.dataset.preset!];
+      mods.forEach(m => (m.checked = keys.includes(m.dataset.mod!)));
+      calc();
+    }),
+  );
+  mods.forEach(m => m.addEventListener('change', calc));
+
+  const range = $<HTMLInputElement>('#cEmp');
+  range.addEventListener('input', () => {
+    st.emps = +range.value;
+    calc();
+  });
+  $<HTMLInputElement>('#cAnnual').addEventListener('change', e => {
+    st.annual = (e.target as HTMLInputElement).checked;
+    calc();
+  });
+
+  function calc() {
+    const set = on();
+    presetBtns.forEach(b => {
+      const k = P[b.dataset.preset!];
+      b.setAttribute('aria-pressed', String(k.length === set.size && k.every(x => set.has(x))));
+    });
+    $('#cEmpO').textContent = num(st.emps) + (st.emps >= 2000 ? '+' : '');
+    range.style.setProperty('--p', ((st.emps - 20) / 1980) * 100 + '%');
+    const per = modules.filter(m => set.has(m.k)).reduce((a, m) => a + (m[st.cur] as number), 0);
+    const base = st.emps * per, ann = st.annual ? 0.15 : 0, vol = st.emps >= 500 ? 0.1 : 0;
+    const total = base * (1 - ann) * (1 - vol);
+    $('#cTotal').textContent = money(total);
+    $('#cPer').textContent = `${money(total / st.emps, 2)} per employee per month${st.annual ? ', billed yearly at ' + money(total * 12) : ''}`;
+    const line = (a: string, b: string) => `<div><span>${a}</span><b>${b}</b></div>`;
+    $('#cLines').innerHTML =
+      line(`${set.size} modules × ${num(st.emps)} employees`, money(base)) +
+      (ann ? line('Annual billing', '-15%') : '') +
+      (vol ? line('Volume (500+)', '-10%') : '') +
+      (st.emps > 1000 ? line('Over 1,000 employees', 'Custom quote') : '');
+  }
+  calc();
+
+  // "Email me this quote": reveal a one-field form (sample site: nothing is sent)
+  const qBtn = $<HTMLButtonElement>('#cQuote'), qForm = $<HTMLFormElement>('#cQuoteF');
+  qBtn.addEventListener('click', () => {
+    qForm.hidden = !qForm.hidden;
+    qBtn.setAttribute('aria-expanded', String(!qForm.hidden));
+    if (!qForm.hidden) $<HTMLInputElement>('#cMail').focus();
+  });
+  qForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const mail = $<HTMLInputElement>('#cMail'), msg = $('#cMsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) {
+      mail.setAttribute('aria-invalid', 'true');
+      msg.textContent = 'Use a valid work email.';
+      mail.focus();
+      return;
+    }
+    mail.removeAttribute('aria-invalid');
+    msg.textContent = `Thanks. A quote for ${num(st.emps)} employees (${$('#cTotal').textContent} a month) is on its way. This is a sample site, so nothing is sent yet.`;
+  });
 </script>
