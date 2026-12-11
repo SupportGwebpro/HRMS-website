@@ -16,6 +16,7 @@ import BookDemo from '@/components/sections/BookDemo.astro';
 import Faq from '@/components/sections/Faq.astro';
 import Closing from '@/components/sections/Closing.astro';
 import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
+import '@/styles/home-motion.css';
 
 const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
 ---
@@ -46,7 +47,9 @@ const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro
   import { initSite } from '@/animations/site.js';
   import { initStage } from '@/animations/stage.js';
   import { buildBubble } from '@/animations/models.js';
+  import { initHomeMotion } from '@/animations/home-motion.js';
 
+  initHomeMotion();
   initSite();
   initStage(buildBubble);
 </script>
