@@ -2,7 +2,7 @@
 //
 // Runs as the SALES Google account. That account's primary calendar is the source of truth:
 // open times are read from it, and each booking creates an event on it with a Google Meet link,
-// invites the lead (and SALES_INBOX), and emails the lead a confirmation with the link.
+// invites the lead, SALES_INBOX and MANAGER_EMAIL, and emails the lead a confirmation with the link.
 //
 // Called only by the site's Netlify functions (netlify/functions/demo-slots.mjs and demo-book.mjs),
 // never by browsers. Setup steps: docs/FORMS.md, section "Demo scheduler".
@@ -10,7 +10,8 @@
 // Needs the advanced service "Google Calendar API" (Services + in the Apps Script editor).
 
 const SECRET = 'paste-the-scheduler-secret-here'; // same value as SCHEDULER_SECRET in Netlify
-const SALES_INBOX = '';                           // e.g. 'sales@actyvatehr.com'; '' invites nobody else
+const SALES_INBOX = '';                           // e.g. 'sales@actyvatehr.com'; invited, and the reply-to address; '' to skip
+const MANAGER_EMAIL = '';                         // e.g. 'manager@actyvatehr.com'; invited to every demo; '' to skip
 const TZ = 'Asia/Kolkata';                        // host time zone for the hours below
 const DAY_START = 10;                             // first slot starts 10:00
 const DAY_END = 22;                               // last slot ends 22:00
@@ -78,8 +79,9 @@ function book(l) {
   try {
     if (overlaps(start, busy(start, end))) return { conflict: true };
     const name = clip(l.name, 80), company = clip(l.company, 120);
+    // lead, sales and manager; the organizer (this account) is on the event already. Duplicates are skipped.
     const attendees = [{ email, displayName: name || undefined }];
-    if (SALES_INBOX && SALES_INBOX.toLowerCase() !== email.toLowerCase()) attendees.push({ email: SALES_INBOX });
+    [SALES_INBOX, MANAGER_EMAIL].forEach(g => { if (g && !attendees.some(a => a.email.toLowerCase() === g.toLowerCase())) attendees.push({ email: g }); });
     const ev = Calendar.Events.insert({
       summary: `ActyvateHR demo · ${company || name || email}`,
       description: [

@@ -60,7 +60,7 @@ If the sheet variables are missing, leads are still stored and emailed; only the
 
 ### 4. Demo scheduler (Google Calendar + Meet)
 The home page booking shows real open times from the **sales** Google account's calendar and books the demo on it:
-a 30-minute Google Meet event, calendar invites to the lead and `SALES_INBOX` (Google emails the invite, which puts it in the
+a 30-minute Google Meet event, calendar invites to the lead, `SALES_INBOX` and `MANAGER_EMAIL` (Google emails the invite, which puts it in the
 lead's calendar), and a confirmation email with the Meet link. Then the lead is stored as usual (`book-demo`,
 with `meet_link` and `scheduled: yes`).
 
@@ -74,7 +74,7 @@ How it fits together:
 
 Setup, signed in to the **sales** Google account:
 1. Go to script.google.com and click **New project**. Name it `ActyvateHR demo scheduler`.
-2. Replace the code with `apps-script/demo-scheduler.gs`. Set `SECRET` to a new long random string and `SALES_INBOX` to the sales inbox.
+2. Replace the code with `apps-script/demo-scheduler.gs`. Set `SECRET` to a new long random string, `SALES_INBOX` to the sales inbox and `MANAGER_EMAIL` to the manager.
 3. In the editor, click **Services +**, choose **Google Calendar API**, and click **Add**.
 4. Click **Deploy > New deployment > Web app**. Execute as **Me**, Who has access **Anyone**. Deploy, authorize, and copy the `/exec` URL.
 5. In Netlify, add `SCHEDULER_URL` (the URL) and `SCHEDULER_SECRET` (the same string), scope Functions, then redeploy.
