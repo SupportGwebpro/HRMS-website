@@ -24,6 +24,12 @@
 .js .h1[data-blur] .l{overflow:visible}
 .js .h1[data-blur] .l>span{transform:none;transition:none}
 
+/* React island version (components/islands/TextBlurReveal.tsx): words need a box to move and blur */
+.tbr__w{display:inline-block}
+.tbr--hidden .tbr__w{opacity:0;filter:blur(10px);transform:translateY(-.45em)}
+.tbr--show .tbr__w{animation:blurIn .45s cubic-bezier(0,0,.58,1) min(calc(var(--i)*40ms),.3s) both}
+@media (prefers-reduced-motion:reduce){.tbr--hidden .tbr__w{opacity:1;filter:none;transform:none}.tbr--show .tbr__w{animation:none}}
+
 /* ---------- Infinite Marquee (21st: wensity/infinite-marquee) ---------- */
 @keyframes proofMq{to{transform:translateX(-50%)}}
 .proof .wrap.proof__viewport{display:block;overflow:hidden;padding-block:26px;

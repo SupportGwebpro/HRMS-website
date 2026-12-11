@@ -21,6 +21,7 @@ hrms-website/
 │   │   ├── header-footer/     Header, Footer, menus
 │   │   ├── sections/          Page sections: Hero, Features, Testimonials, FAQ, CTA
 │   │   ├── common/            Small reusable pieces: Button, Card, Badge, Input
+│   │   ├── islands/           React islands (21st.dev components), hydrated with client:idle
 │   │   └── seo/               Seo.astro — meta tags, social tags, structured data
 │   ├── content/               Blog posts and feature write-ups (Markdown)
 │   ├── animations/            Scroll and entrance animations (Motion)

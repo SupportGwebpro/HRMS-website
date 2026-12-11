@@ -1,4 +1,5 @@
 ---
+import TextBlurReveal from '@/components/islands/TextBlurReveal';
 // Ported from the design file. Edit copy here.
 ---
 
@@ -6,7 +7,7 @@
     <div class="wrap sec">
       <div class="faq">
         <div class="rv">
-          <h2 class="h2" data-blur id="faq-h">Ask first. We answer straight.</h2>
+          <h2 class="h2" id="faq-h"><TextBlurReveal client:idle text="Ask first. We answer straight." /></h2>
           <p class="lead">Still deciding? These are the questions HR teams ask before the demo.</p>
         </div>
         <div class="faq__list rv" style="--d:.08s">

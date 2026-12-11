@@ -1,4 +1,6 @@
-// Site-wide motion, ported to vanilla JS from 21st.dev components (no React shipped).
+// Site-wide motion, ported to vanilla JS from 21st.dev components.
+// The home page also uses the same components as React islands (src/components/islands/);
+// elements inside an <astro-island> are left to those.
 // Loaded on every page by SiteLayout.astro; styles in styles/motion.css.
 //   - Text Blur Reveal   https://21st.dev/@wensity/components/text-blur-reveal
 //   - Spotlight Card     https://21st.dev/@infiniterraetincelle/components/spotlight-card
@@ -45,9 +47,10 @@ export function initMotion() {
   });
 
   // ---------- Spotlight Card: soft brand-blue glow that trails the pointer on a spring ----------
-  // (.pcard and .plan keep their own tilt + sheen from nav.js)
+  // (.pcard and .plan keep their own tilt + sheen from nav.js; cards inside a React island
+  //  get the same glow from components/islands/SpotlightGroup.tsx)
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    $$('.pain__list li, .story-cards .story, .card[data-tilt], .cmp, .row-link').forEach(c => {
+    $$('.card[data-tilt], .cmp, .row-link').filter(c => !c.closest('astro-island')).forEach(c => {
       c.classList.add('spot');
       let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, a = 0, on = 0, raf = 0, last = 0;
       const place = e => { const r = c.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; };
@@ -89,7 +92,7 @@ export function initMotion() {
     };
     requestAnimationFrame(run);
   }), { threshold: .6 });
-  $$('[data-ticker] .num, .stats .num').forEach(el => {
+  $$('[data-ticker] .num, .stats .num').filter(el => !el.closest('astro-island')).forEach(el => {
     const m = el.textContent.trim().match(NUM);
     if (!m || el.children.length || el.getBoundingClientRect().top < innerHeight) return;
     Object.assign(el.dataset, { pre: m[1], num: m[2], post: m[3] });
