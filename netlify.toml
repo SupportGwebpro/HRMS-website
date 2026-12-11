@@ -6,6 +6,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Google Tag Manager container (public ID, not a secret). Production only, so deploy previews send no data.
+# GA4, Google Ads, LinkedIn Insight and Meta Pixel are configured inside this container: docs/ANALYTICS.md
+[context.production.environment]
+  PUBLIC_GTM_ID = "GTM-TGJLSBSV"
+
 [functions]
   directory = "netlify/functions"
 

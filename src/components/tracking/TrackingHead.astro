@@ -1,7 +1,7 @@
 ---
 // Google Consent Mode v2 defaults + Google Tag Manager. Goes first in <head> (PageLayout).
 // Every tag (GA4, Google Ads, LinkedIn Insight, Meta Pixel) lives inside the GTM container,
-// so the only ID in code is PUBLIC_GTM_ID. Set it in Netlify > Site configuration > Environment variables.
+// so the only ID in code is PUBLIC_GTM_ID, set for production builds in netlify.toml.
 // Storage starts denied for everyone; ConsentBanner.astro updates it when the visitor chooses.
 // Setup guide for the container: docs/ANALYTICS.md
 const gtmId = import.meta.env.PUBLIC_GTM_ID;

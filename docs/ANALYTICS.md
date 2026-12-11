@@ -16,7 +16,7 @@ No name, email or phone ever goes into the dataLayer.
 
 ## GTM container setup (about 30 minutes)
 
-1. **Create the container.** At tagmanager.google.com, create a Web container. Copy its ID (`GTM-XXXXXXX`) into Netlify as the environment variable `PUBLIC_GTM_ID`, then redeploy.
+1. **Create the container.** At tagmanager.google.com, create a Web container. The container is `GTM-TGJLSBSV`, set as `PUBLIC_GTM_ID` for production builds in `netlify.toml` (deploy previews load no GTM). To change it, edit that line and redeploy.
 2. **Turn on consent overview.** Go to Admin > Container Settings and tick "Enable consent overview". Each tag below lists the consent it needs.
 3. **Variables.** Create Data Layer Variables `form_name`, `company_size` and `region`.
 4. **Triggers.**

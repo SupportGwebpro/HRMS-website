@@ -5,7 +5,7 @@ Code-side work is done. Items marked **(you)** need an account, a decision or re
 ## Hosting (Netlify)
 - [ ] **(you)** In Netlify, create the site from the GitHub repo. Build settings come from `netlify.toml` (`npm run build`, publish `dist`, Node 22).
 - [ ] **(you)** Add the custom domain and turn on HTTPS. Netlify adds the certificate automatically.
-- [ ] **(you)** Set these environment variables (see `.env.example`): `SITE_URL`, `PUBLIC_GTM_ID`, `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`, and optionally `PUBLIC_GSC_VERIFICATION` and `PUBLIC_BING_VERIFICATION`. Redeploy after setting them.
+- [ ] **(you)** Set these environment variables (see `.env.example`): `SITE_URL`, `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`, and optionally `PUBLIC_GSC_VERIFICATION` and `PUBLIC_BING_VERIFICATION`. Redeploy after setting them. (`PUBLIC_GTM_ID` is already set in `netlify.toml`.)
 - [x] Security headers and long-term caching: `public/_headers`
 - [x] 404 page: `src/pages/404.astro`
 - [x] Deploy previews are kept out of search: `noindex` plus `Disallow: /` in robots.txt whenever Netlify's `CONTEXT` is not `production`
