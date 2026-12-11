@@ -56,21 +56,25 @@
 :root.js .pain__list li.spot{border-radius:0 0 18px 18px}
 
 /* ---------- Shimmer Button (21st: dillionverma/shimmer-button) ---------- */
-@property --shim-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes shimSpin{to{--shim-a:360deg}}
-@keyframes shimSweep{0%,35%{background-position:150% 0}75%,100%{background-position:-50% 0}}
-.btn--shimmer{position:relative;isolation:isolate;box-shadow:0 10px 30px -12px rgba(0,163,249,.55)}
-.btn--shimmer .shim{position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:conic-gradient(from var(--shim-a),transparent 0 62%,rgba(169,221,251,.9) 80%,#00A3F9 90%,transparent 100%);
+/* Both effects animate transform only (GPU-composited, no repaint per frame):
+   the edge light is a conic gradient on .shim::before that rotates, clipped to a 1.5px ring by the mask on .shim;
+   the sweep is a narrow gradient strip (::before on the button) that slides across. */
+@keyframes shimSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes shimSweep{0%,35%{transform:translateX(-110%)}75%,100%{transform:translateX(360%)}}
+.btn--shimmer{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,163,249,.55)}
+.btn--shimmer .shim{position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  animation:shimSpin 3.2s linear infinite}
-.btn--shimmer::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(105deg,transparent 40%,rgba(169,221,251,.22) 50%,transparent 60%) no-repeat;background-size:250% 100%;
-  animation:shimSweep 4.2s ease-in-out infinite}
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.btn--shimmer .shim::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;
+  background:conic-gradient(transparent 0 62%,rgba(169,221,251,.9) 80%,#00A3F9 90%,transparent 100%);
+  transform:translate(-50%,-50%);animation:shimSpin 3.2s linear infinite;will-change:transform}
+.btn--shimmer::before{content:"";position:absolute;inset:0 auto 0 0;width:40%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0,rgba(169,221,251,.22) 50%,transparent 100%);
+  transform:translateX(-110%);animation:shimSweep 4.2s ease-in-out infinite;will-change:transform}
 /* on the sky (rose) button the edge light runs navy to blue so it stays visible */
-.btn--rose.btn--shimmer .shim{background:conic-gradient(from var(--shim-a),transparent 0 62%,rgba(18,50,91,.55) 80%,#00A3F9 90%,transparent 100%)}
-.btn--rose.btn--shimmer::before{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%)}
+.btn--rose.btn--shimmer .shim::before{background:conic-gradient(transparent 0 62%,rgba(18,50,91,.55) 80%,#00A3F9 90%,transparent 100%)}
+.btn--rose.btn--shimmer::before{background-image:linear-gradient(105deg,transparent 0,rgba(255,255,255,.45) 50%,transparent 100%)}
 @media (prefers-reduced-motion:reduce){
   .btn--shimmer .shim,.btn--shimmer::before{animation:none;display:none}
+  .btn--shimmer .shim::before{animation:none}
 }

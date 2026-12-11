@@ -14,6 +14,8 @@ const site = process.env.SITE_URL ?? process.env.URL ?? 'https://www.example.com
 // https://astro.build/config
 export default defineConfig({
   site,
+  // CSS goes into each page's <style>, so first paint does not wait on a stylesheet request
+  build: { inlineStylesheets: 'always' },
   trailingSlash: 'always',
   vite: {
     plugins: [tailwindcss()]

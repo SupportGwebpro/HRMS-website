@@ -2,10 +2,16 @@
 // Shell for every page: SEO head (PageLayout), fonts, design styles, header, footer and menu script.
 // Home: HomeTemplate.astro. Inner pages: InnerPage.astro (adds breadcrumb + hero).
 import PageLayout from '@/layouts/PageLayout.astro';
-import '@fontsource/albert-sans/400.css';
-import '@fontsource/albert-sans/500.css';
-import '@fontsource/albert-sans/600.css';
-import '@fontsource/geist-mono/500.css';
+// latin + latin-ext only (latin-ext carries the rupee sign); the full sets added ~15 KB of
+// render-blocking @font-face rules and inlined font data for scripts the site never shows
+import '@fontsource/albert-sans/latin-400.css';
+import '@fontsource/albert-sans/latin-ext-400.css';
+import '@fontsource/albert-sans/latin-500.css';
+import '@fontsource/albert-sans/latin-ext-500.css';
+import '@fontsource/albert-sans/latin-600.css';
+import '@fontsource/albert-sans/latin-ext-600.css';
+import '@fontsource/geist-mono/latin-500.css';
+import '@fontsource/geist-mono/latin-ext-500.css';
 import '@/styles/design.css';
 import '@/styles/site.css';
 import '@/styles/motion.css';
