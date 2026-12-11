@@ -57,7 +57,7 @@ export function initSite() {
   const sugg = $('#sugg'), ans = $('#ans'), askIn = $('#askIn');
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const QI = ['<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>', '<path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/>', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'];
-  QS.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + QI[i] + '</svg><span>' + x.q + '</span>'; b.addEventListener('click', () => { auto = false; ask(i); }); sugg.appendChild(b); });
+  QS.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + QI[i] + '</svg><span>' + x.q + '</span>'; b.addEventListener('click', () => { auto = false; ask(i); }); sugg.appendChild(b); });
   let typing = 0, auto = true, qi = 0;
   function show(i, q) {
     ans.innerHTML = '<p class="q">&gt; ' + esc(q || QS[i].q) + '</p>' + QS[i].a;
