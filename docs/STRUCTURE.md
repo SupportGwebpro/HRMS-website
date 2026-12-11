@@ -36,7 +36,8 @@ hrms-website/
 │   │   └── page-meta.ts       Meta title + description for every page (edit here)
 │   └── styles/
 │       └── global.css         Tailwind and design tokens (colors, fonts, spacing)
-├── netlify/functions/        submission-created.mjs: form leads to Google Sheet
+├── apps-script/              demo-scheduler.gs: Google Apps Script for demo booking (paste into script.google.com)
+├── netlify/functions/        submission-created.mjs (leads to Google Sheet), demo-slots.mjs and demo-book.mjs (demo scheduler)
 ├── scripts/                  check-seo.mjs (runs after build), og-image.mjs
 ├── netlify.toml              Netlify build settings (headers: public/_headers)
 ├── astro.config.mjs           Astro settings: site URL, plugins

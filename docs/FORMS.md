@@ -4,7 +4,7 @@ Four forms send leads. All go through `src/helpers/lead.ts` to **Netlify Forms**
 
 | Form name | Where | Fields |
 |---|---|---|
-| `book-demo` | Home page booking (3 steps) | name, email, company, company_size, region, modules, slot |
+| `book-demo` | Home page booking (3 steps) | name, email, company, company_size, region, modules, slot, meet_link, scheduled |
 | `contact` | /contact/ | name, email, phone, company, services, message |
 | `quote` | /pricing/ "Email me this quote" | email, employees, monthly_total, billing |
 | `newsletter` | Footer, every page | email |
@@ -57,6 +57,30 @@ function doPost(e) {
 ```
 
 If the sheet variables are missing, leads are still stored and emailed; only the sheet row is skipped. The function log in Netlify (**Logs > Functions**) says so.
+
+### 4. Demo scheduler (Google Calendar + Meet)
+The home page booking shows real open times from the **sales** Google account's calendar and books the demo on it:
+a 30-minute Google Meet event, calendar invites to the lead and `SALES_INBOX` (Google emails the invite, which puts it in the
+lead's calendar), and a confirmation email with the Meet link. Then the lead is stored as usual (`book-demo`,
+with `meet_link` and `scheduled: yes`).
+
+How it fits together:
+- `apps-script/demo-scheduler.gs`: Apps Script web app in the sales account. Hours: weekdays 10:00 to 22:00 IST, 30-minute slots,
+  10 weekdays ahead, at least 4 hours' notice. Change the constants at the top of the script.
+- `netlify/functions/demo-slots.mjs` and `demo-book.mjs`: the site calls these; they call the script with the secret.
+- On submit the slot is checked again. If it was just taken, the visitor is asked to pick another time.
+- If the scheduler is not set up or does not answer, the widget offers the same hours and the lead is stored with
+  `scheduled: no`, so sales confirms by hand.
+
+Setup, signed in to the **sales** Google account:
+1. Go to script.google.com and click **New project**. Name it `ActyvateHR demo scheduler`.
+2. Replace the code with `apps-script/demo-scheduler.gs`. Set `SECRET` to a new long random string and `SALES_INBOX` to the sales inbox.
+3. In the editor, click **Services +**, choose **Google Calendar API**, and click **Add**.
+4. Click **Deploy > New deployment > Web app**. Execute as **Me**, Who has access **Anyone**. Deploy, authorize, and copy the `/exec` URL.
+5. In Netlify, add `SCHEDULER_URL` (the URL) and `SCHEDULER_SECRET` (the same string), scope Functions, then redeploy.
+6. Book a test demo on the live site with your own email. Check the invite, the Meet link, the sales calendar and the sheet row.
+
+After editing the script, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same.
 
 ## Adding a field or a form
 1. Add the field name to the right form in `NetlifyForms.astro`. Netlify drops fields it hasn't seen.
