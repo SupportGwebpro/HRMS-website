@@ -8,8 +8,10 @@ const fail = () => { root.classList.add('no-gl'); root.classList.remove('gl-read
 function start(build) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.getElementById('gl');
+  // phones: no MSAA and a lower pixel ratio, the main GPU costs on a small screen
+  const coarse = matchMedia('(pointer:coarse)').matches;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return fail(); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !coarse, alpha: true, powerPreference: coarse ? 'default' : 'high-performance' }); } catch (e) { return fail(); }
   if (!renderer.getContext()) return fail();
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail(); });
   renderer.setClearColor(0x000000, 0); renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -34,7 +36,10 @@ function start(build) {
   const v3 = new THREE.Vector3();
 
   let W = 1, H = 1, visW = 1;
-  function resize() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); visW = VIS_H * camera.aspect; }
+  // chip sizes are read once per resize, not every frame (reading them after style writes forced a reflow per frame)
+  let chipSize = [];
+  const sizeChips = () => { chipSize = chips.map(c => [c.offsetWidth, c.offsetHeight]); };
+  function resize() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.25 : 1.75)); sizeChips(); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); visW = VIS_H * camera.aspect; }
   resize(); addEventListener('resize', resize);
 
   let px = 0, py = 0, tx = 0, ty = 0;
@@ -107,7 +112,7 @@ function start(build) {
         const want = z > 0 ? chipsFront : chipsBack;
         if (c.parentNode !== want) want.appendChild(c);
         const zn = z / (cur.s * rz), depth = Math.max(0, Math.min(1, (zn + 1) / 2));
-        const cw = c.offsetWidth, chh = c.offsetHeight, cx = Math.min(W - cw - 12, Math.max(12, sx - cw / 2));
+        const [cw, chh] = chipSize[i], cx = Math.min(W - cw - 12, Math.max(12, sx - cw / 2));
         c.style.transform = `translate3d(${cx.toFixed(1)}px,${(sy - chh / 2).toFixed(1)}px,0) scale(${(0.88 + 0.12 * depth).toFixed(3)})`;
         c.style.opacity = smooth(-0.55, 0.15, zn).toFixed(3);
       });

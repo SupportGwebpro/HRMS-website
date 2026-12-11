@@ -8,16 +8,18 @@ import TextBlurReveal from '@/components/islands/TextBlurReveal';
     <div class="wrap sec">
       <div class="pain">
         <div class="pain__head rv">
-          <h2 class="h2" id="why-h"><TextBlurReveal client:idle text="Where HR loses hours." /></h2>
+          <h2 class="h2" id="why-h"><TextBlurReveal client:visible={{ rootMargin: '300px' }} text="Where HR loses hours." /></h2>
           <p class="lead">Every scattered spreadsheet, manual resume screen and disjointed app quietly drains your team. Handling attendance, leave, reviews and payroll by hand isn't just frustrating. It's expensive.</p>
         </div>
-        <SpotlightGroup client:idle as="ul" className="pain__list" item="li">
+        <SpotlightGroup client:visible={{ rootMargin: '300px' }} item="li">
+          <ul class="pain__list">
           <li class="rv"><h3>The resume black hole</h3><p>Days lost cross-posting jobs and digging through hundreds of unqualified applications.</p></li>
           <li class="rv" style="--d:.07s"><h3>Slow, biased evaluations</h3><p>Gut feel, generic interviews and scattered notes that delay every hiring decision.</p></li>
           <li class="rv"><h3>The annual review scramble</h3><p>Months of emails to dig through just to remember what each person achieved.</p></li>
           <li class="rv" style="--d:.07s"><h3>The attendance trap</h3><p>Tracking activity by hand and personally emailing staff about every discrepancy.</p></li>
           <li class="rv"><h3>The payroll disconnect</h3><p>Reconciling fragmented attendance data to work out pay cuts, bonuses and payouts, every cycle.</p></li>
           <li class="rv" style="--d:.07s"><h3>The endless FAQ loop</h3><p>Hours a week spent as a human rulebook for policies, leave balances and routine requests.</p></li>
+          </ul>
         </SpotlightGroup>
       </div>
     </div>

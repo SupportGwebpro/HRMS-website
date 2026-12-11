@@ -362,7 +362,7 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .record__eyebrow{padding:8px 16px 8px 12px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(15,36,64,.06)}
 .record__eyebrow::before{background:var(--accent);box-shadow:0 0 0 4px rgba(0,163,249,.16)}
 .record__text{text-wrap:balance;max-width:21ch}
-.js .record__text .w{opacity:1;color:rgba(18,50,91,.2);transition:color .4s var(--ease-s)}
+.js .record__text .w{opacity:1;color:rgba(18,50,91,.55);transition:color .4s var(--ease-s)}
 .js .record__text .w.on{color:var(--ink)}
 .flow{position:relative;gap:clamp(6px,1.4vw,14px);margin-top:36px;--fp:0}
 .flow::before,.flow::after{content:"";position:absolute;left:24px;right:24px;top:50%;height:2px;border-radius:2px;background:var(--tone-2);z-index:-1}

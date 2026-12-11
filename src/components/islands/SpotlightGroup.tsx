@@ -2,7 +2,7 @@
 // React island for a whole list of cards. The list markup stays static (passed in as children); the
 // island only listens to the pointer and moves a brand-blue glow on a spring over the card under it.
 // The glow itself is CSS (.spot in styles/motion.css) driven by --sx, --sy and --spot-a.
-//   <SpotlightGroup client:idle as="ul" className="pain__list" item="li"> ...cards... </SpotlightGroup>
+//   <SpotlightGroup client:visible item="li"><ul class="pain__list">...cards...</ul></SpotlightGroup>
 import { createElement, useRef, type PointerEvent, type ReactNode } from 'react';
 import { animate, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from 'motion/react';
 

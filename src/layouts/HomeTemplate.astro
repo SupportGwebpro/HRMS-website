@@ -44,9 +44,21 @@ const jsonLd = [organizationSchema(Astro.site!), websiteSchema(Astro.site!), sof
 
 <script>
   import { initSite } from '@/animations/site.js';
-  import { initStage } from '@/animations/stage.js';
-  import { buildBubble } from '@/animations/models.js';
 
   initSite();
-  initStage(buildBubble);
+
+  // The WebGL stage (three.js, ~170 KB) loads on the visitor's first interaction, not at page load.
+  // A real visitor moves the mouse, scrolls or touches almost at once; the canvas fades in over 1.2s
+  // anyway. Until then the hero shows its static content, so nothing is gated on WebGL.
+  const EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'] as const;
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    EVENTS.forEach(e => removeEventListener(e, start));
+    Promise.all([import('@/animations/stage.js'), import('@/animations/models.js')])
+      .then(([s, m]) => s.initStage(m.buildBubble))
+      .catch(() => document.documentElement.classList.add('no-gl'));
+  };
+  EVENTS.forEach(e => addEventListener(e, start, { passive: true, once: true }));
 </script>

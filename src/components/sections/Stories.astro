@@ -9,27 +9,27 @@ import TextBlurReveal from '@/components/islands/TextBlurReveal';
     <div class="wrap sec">
       <div class="stories">
         <div class="stories__side rv">
-          <h2 class="h2" id="st-h"><TextBlurReveal client:idle text="The voice of our customers." /></h2>
+          <h2 class="h2" id="st-h"><TextBlurReveal client:visible={{ rootMargin: '300px' }} text="The voice of our customers." /></h2>
           <p class="lead">Don't take our word for it. See what separates leading organisations from those still running HR on spreadsheets.</p>
           <a class="btn btn--ink" href="#book">Build my AI rollout plan</a>
         </div>
-        <SpotlightGroup client:idle className="story-cards" id="storyCards" item=".story">
+        <SpotlightGroup client:visible={{ rootMargin: '300px' }} className="story-cards" id="storyCards" item=".story">
           <figure class="story" style="margin:0">
             <span class="story__tag">Sample · Manufacturing · 640 people</span>
             <blockquote>“Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and payroll just matches.”</blockquote>
-            <div class="story__stats"><div><strong class="num"><NumberTicker client:idle value="−62%" /></strong><span>payroll corrections</span></div><div><strong class="num"><NumberTicker client:idle value="3 wks" /></strong><span>to go live</span></div><div><strong class="num"><NumberTicker client:idle value="4" /></strong><span>tools retired</span></div></div>
+            <div class="story__stats"><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="−62%" /></strong><span>payroll corrections</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="3 wks" /></strong><span>to go live</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="4" /></strong><span>tools retired</span></div></div>
             <figcaption class="who"><span class="ava" aria-hidden="true">MK</span><div><strong>Meera Kulkarni</strong><span>Head of HR, Nashik Precision (sample)</span></div></figcaption>
           </figure>
           <figure class="story" style="margin:0">
             <span class="story__tag">Sample · IT services · 180 people</span>
             <blockquote>“Our review cycle went from six weeks of chasing to nine days. Managers walked in with the notes already there.”</blockquote>
-            <div class="story__stats"><div><strong class="num"><NumberTicker client:idle value="9 days" /></strong><span>review cycle</span></div><div><strong class="num"><NumberTicker client:idle value="94%" /></strong><span>on-time reviews</span></div><div><strong class="num"><NumberTicker client:idle value="−11 hrs" /></strong><span>per manager</span></div></div>
+            <div class="story__stats"><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="9 days" /></strong><span>review cycle</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="94%" /></strong><span>on-time reviews</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="−11 hrs" /></strong><span>per manager</span></div></div>
             <figcaption class="who"><span class="ava" aria-hidden="true">DL</span><div><strong>Daniel Lavoie</strong><span>COO, Northbay Systems (sample)</span></div></figcaption>
           </figure>
           <figure class="story" style="margin:0">
             <span class="story__tag">Sample · Retail · 1,150 people</span>
             <blockquote>“I can answer the board's headcount question from my phone, in the meeting, without calling anyone.”</blockquote>
-            <div class="story__stats"><div><strong class="num"><NumberTicker client:idle value="12 → 1" /></strong><span>monthly reports</span></div><div><strong class="num"><NumberTicker client:idle value="−38%" /></strong><span>time to hire</span></div><div><strong class="num"><NumberTicker client:idle value="31" /></strong><span>stores live</span></div></div>
+            <div class="story__stats"><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="12 → 1" /></strong><span>monthly reports</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="−38%" /></strong><span>time to hire</span></div><div><strong class="num"><NumberTicker client:visible={{ rootMargin: '300px' }} value="31" /></strong><span>stores live</span></div></div>
             <figcaption class="who"><span class="ava" aria-hidden="true">AS</span><div><strong>Anita Sharma</strong><span>Founder, Sharma Living (sample)</span></div></figcaption>
           </figure>
           <div class="story-hold" aria-hidden="true"></div>

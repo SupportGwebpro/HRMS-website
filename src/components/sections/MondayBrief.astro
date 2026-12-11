@@ -7,7 +7,7 @@ import TextBlurReveal from '@/components/islands/TextBlurReveal';
     <div class="wrap sec">
       <div class="brief">
         <div class="rv">
-          <h2 class="h2" id="brief-h"><TextBlurReveal client:idle text="Skip the dashboards. Read your Monday brief." /></h2>
+          <h2 class="h2" id="brief-h"><TextBlurReveal client:visible={{ rootMargin: '300px' }} text="Skip the dashboards. Read your Monday brief." /></h2>
           <p class="lead">A personal playbook built from live data: shortlists, pending assessments, attendance alerts, activity trends, due reviews and payroll adjustments, cut to what your role needs.</p>
           <div class="roles" role="tablist" aria-label="Choose a role">
             <button class="role" role="tab" aria-selected="true" aria-controls="paper" data-r="0"><span class="ring-dot" aria-hidden="true"></span><span><strong>Owner</strong><small>Cost, headcount, risk</small></span></button>
