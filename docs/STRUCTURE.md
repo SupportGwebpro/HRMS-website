@@ -22,7 +22,8 @@ hrms-website/
 │   │   ├── sections/          Page sections: Hero, Features, Testimonials, FAQ, CTA
 │   │   ├── common/            Small reusable pieces: Button, Card, Badge, Input
 │   │   ├── islands/           React islands (21st.dev components), hydrated with client:idle
-│   │   └── seo/               Seo.astro — meta tags, social tags, structured data
+│   │   ├── seo/               Seo.astro — meta tags, social tags, structured data
+│   │   └── tracking/          GTM + Consent Mode, cookie banner, hidden Netlify form copies
 │   ├── content/               Blog posts and feature write-ups (Markdown)
 │   ├── animations/            Scroll and entrance animations (Motion)
 │   ├── images/                Photos, screenshots, illustrations (auto-optimized)
@@ -31,9 +32,13 @@ hrms-website/
 │   ├── helpers/               Plain TypeScript helper functions, no UI
 │   │   └── structured-data.ts Google structured data (JSON-LD) builders
 │   ├── settings/
-│   │   └── site.ts            Brand name, tagline, description, social links
+│   │   ├── site.ts            Brand name, tagline, description, social links
+│   │   └── page-meta.ts       Meta title + description for every page (edit here)
 │   └── styles/
 │       └── global.css         Tailwind and design tokens (colors, fonts, spacing)
+├── netlify/functions/        submission-created.mjs: form leads to Google Sheet
+├── scripts/                  check-seo.mjs (runs after build), og-image.mjs
+├── netlify.toml              Netlify build settings (headers: public/_headers)
 ├── astro.config.mjs           Astro settings: site URL, plugins
 ├── tsconfig.json              TypeScript settings and the @/ shortcut
 ├── README.md                  How to run the project

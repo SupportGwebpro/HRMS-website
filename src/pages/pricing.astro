@@ -171,6 +171,7 @@ const faq: [string, string][] = [
 </InnerPage>
 
 <script>
+  import { submitLead, EMAIL_RE } from '@/helpers/lead';
   // Pricing: currency switch (hero + calculator stay in sync) and the plan calculator.
   import modules from '@/content/data/modules.json';
   import presets from '@/content/data/presets.json';
@@ -237,23 +238,30 @@ const faq: [string, string][] = [
   }
   calc();
 
-  // "Email me this quote": reveal a one-field form (sample site: nothing is sent)
+  // "Email me this quote": reveal a one-field form, sent as Netlify form "quote"
   const qBtn = $<HTMLButtonElement>('#cQuote'), qForm = $<HTMLFormElement>('#cQuoteF');
   qBtn.addEventListener('click', () => {
     qForm.hidden = !qForm.hidden;
     qBtn.setAttribute('aria-expanded', String(!qForm.hidden));
     if (!qForm.hidden) $<HTMLInputElement>('#cMail').focus();
   });
-  qForm.addEventListener('submit', e => {
+  qForm.addEventListener('submit', async e => {
     e.preventDefault();
     const mail = $<HTMLInputElement>('#cMail'), msg = $('#cMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) {
+    if (!EMAIL_RE.test(mail.value.trim())) {
       mail.setAttribute('aria-invalid', 'true');
       msg.textContent = 'Use a valid work email.';
       mail.focus();
       return;
     }
     mail.removeAttribute('aria-invalid');
-    msg.textContent = `Thanks. A quote for ${num(st.emps)} employees (${$('#cTotal').textContent} a month) is on its way. This is a sample site, so nothing is sent yet.`;
+    const total = $('#cTotal').textContent ?? '';
+    try {
+      await submitLead('quote', { email: mail.value.trim(), employees: String(st.emps), monthly_total: total, billing: st.annual ? 'annual' : 'monthly' },
+        { employees: st.emps, currency: st.cur });
+      msg.textContent = `Thanks. A quote for ${num(st.emps)} employees (${total} a month) is on its way.`;
+    } catch {
+      msg.textContent = 'That did not go through. Try again in a moment.';
+    }
   });
 </script>

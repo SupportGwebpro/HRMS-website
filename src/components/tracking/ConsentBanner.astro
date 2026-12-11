@@ -1,0 +1,94 @@
+---
+// Cookie consent banner wired to Google Consent Mode v2 (defaults set in TrackingHead.astro).
+// Shows until the visitor chooses; the choice is saved in localStorage as
+// ahr-consent = { analytics, marketing, at } and pushed to GTM as the `consent_update` event.
+// Any element with [data-consent-open] (footer "Cookie settings") opens it again.
+// Browsers sending Global Privacy Control start with marketing switched off.
+const gtmId = import.meta.env.PUBLIC_GTM_ID;
+---
+
+{gtmId && (
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+)}
+
+<section class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-h" aria-describedby="cc-p" hidden>
+  <h2 class="cc__h" id="cc-h">Cookies, your call</h2>
+  <p class="cc__p" id="cc-p">We use analytics to see which pages help and ad cookies to measure our campaigns. Nothing loads until you choose. <a href="/cookies/">Cookie policy</a></p>
+  <div class="cc__opts" id="cc-opts" hidden>
+    <label class="cc__opt"><input type="checkbox" checked disabled /> <span><strong>Essential</strong> Keeps the site and your choices working.</span></label>
+    <label class="cc__opt"><input type="checkbox" id="cc-a" /> <span><strong>Analytics</strong> Anonymous page and form statistics (Google Analytics).</span></label>
+    <label class="cc__opt"><input type="checkbox" id="cc-m" /> <span><strong>Marketing</strong> Ad measurement and remarketing (Google Ads, LinkedIn, Meta).</span></label>
+  </div>
+  <div class="cc__btns">
+    <button class="btn btn--ink" type="button" data-cc="all">Accept all</button>
+    <button class="btn cc__ghost" type="button" data-cc="none">Reject all</button>
+    <button class="btn cc__ghost" type="button" data-cc="custom" id="cc-custom" aria-expanded="false" aria-controls="cc-opts">Choose</button>
+  </div>
+</section>
+
+<script>
+  const KEY = 'ahr-consent';
+  const box = document.getElementById('cc') as HTMLElement;
+  const opts = document.getElementById('cc-opts') as HTMLElement;
+  const custom = document.getElementById('cc-custom') as HTMLButtonElement;
+  const a = document.getElementById('cc-a') as HTMLInputElement;
+  const m = document.getElementById('cc-m') as HTMLInputElement;
+  type Choice = { analytics: boolean; marketing: boolean };
+  const w = window as unknown as { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+
+  const saved = (): Choice | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+
+  function apply(c: Choice) {
+    const g = (on: boolean) => (on ? 'granted' : 'denied');
+    w.gtag('consent', 'update', {
+      analytics_storage: g(c.analytics), ad_storage: g(c.marketing), ad_user_data: g(c.marketing), ad_personalization: g(c.marketing),
+    });
+    try { localStorage.setItem(KEY, JSON.stringify({ ...c, at: new Date().toISOString() })); } catch {}
+    w.dataLayer.push({ event: 'consent_update', consent_analytics: c.analytics, consent_marketing: c.marketing });
+    box.hidden = true;
+  }
+
+  function open(expanded = false) {
+    const c = saved();
+    a.checked = c?.analytics ?? false;
+    m.checked = c?.marketing ?? false;
+    opts.hidden = !expanded; custom.setAttribute('aria-expanded', String(expanded));
+    custom.textContent = expanded ? 'Save choices' : 'Choose';
+    box.hidden = false;
+  }
+
+  box.addEventListener('click', (e) => {
+    const k = (e.target as Element).closest<HTMLElement>('[data-cc]')?.dataset.cc;
+    if (k === 'all') apply({ analytics: true, marketing: true });
+    else if (k === 'none') apply({ analytics: false, marketing: false });
+    else if (k === 'custom') {
+      if (opts.hidden) { open(true); if (!saved() && !(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl) { a.checked = true; } a.focus(); }
+      else apply({ analytics: a.checked, marketing: m.checked });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('[data-consent-open]')) { e.preventDefault(); open(true); a.focus(); }
+  });
+  if (!saved()) open();
+</script>
+
+<style>
+  .cc{position:fixed;z-index:90;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);width:min(420px,calc(100vw - 24px));
+    padding:20px 20px 18px;border-radius:18px;background:#fff;color:var(--ink,#12325B);
+    border:1px solid rgba(18,50,91,.12);box-shadow:0 24px 60px -20px rgba(18,50,91,.35),0 2px 8px rgba(18,50,91,.08)}
+  .cc[hidden]{display:none}
+  .cc__h{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .cc__p{margin:0;font-size:14px;line-height:1.5;color:rgba(18,50,91,.78)}
+  .cc__p a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .cc__opts{display:grid;gap:10px;margin:14px 0 2px}
+  .cc__opts[hidden]{display:none}
+  .cc__opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:rgba(18,50,91,.78);cursor:pointer}
+  .cc__opt strong{display:block;color:var(--ink,#12325B);font-size:14px}
+  .cc__opt input{margin-top:3px;width:18px;height:18px;accent-color:#00A3F9;flex:none}
+  .cc__btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .cc__btns .btn{min-height:44px;padding:0 16px;font-size:14px}
+  .cc__ghost{background:transparent;color:var(--ink,#12325B);border:1px solid rgba(18,50,91,.2)}
+  .cc__ghost:hover{border-color:rgba(18,50,91,.45)}
+  @media (prefers-reduced-motion:no-preference){.cc:not([hidden]){animation:ccIn .35s cubic-bezier(.22,1,.36,1) both}}
+  @keyframes ccIn{from{opacity:0;transform:translateY(12px)}}
+</style>

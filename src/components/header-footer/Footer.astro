@@ -44,6 +44,7 @@ const cols = NAV.filter(m => m.groups).map(m => ({ label: m.label, items: m.grou
       <nav aria-label="Legal">
         <a href="/pricing/">Pricing</a>
         {LEGAL_LINKS.map(l => <a href={l.href}>{l.label}</a>)}
+        <button class="ft-cookie" type="button" data-consent-open>Cookie settings</button>
       </nav>
       <a class="ft-top-btn" href="#top" aria-label="Back to top"><Icon name="pi-arrow-up" size={16} /></a>
     </div>

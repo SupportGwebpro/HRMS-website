@@ -1,3 +1,5 @@
+import { submitLead, EMAIL_RE } from '@/helpers/lead';
+
 // Header menus (every page): desktop mega menu, mobile drawer, plus the footer newsletter form.
 export function initNav() {
   const root = document.documentElement;
@@ -39,12 +41,17 @@ export function initNav() {
   });
   $$('.mega a').forEach(a => a.addEventListener('click', () => close()));
 
-  // footer newsletter (preview: nothing is sent until an email service is connected)
+  // footer newsletter: Netlify form "newsletter" (helpers/lead.ts)
   const news = $('#news');
-  news?.addEventListener('submit', e => {
+  news?.addEventListener('submit', async e => {
     e.preventDefault();
-    const em = $('#newsE');
-    $('#newsMsg').textContent = em.value && em.checkValidity() ? 'Thanks. Check your inbox to confirm.' : 'Enter a valid work email, like you@company.com.';
+    const em = $('#newsE'), msg = $('#newsMsg'), btn = news.querySelector('button');
+    const email = em.value.trim();
+    if (!EMAIL_RE.test(email)) { msg.textContent = 'Enter a valid work email, like you@company.com.'; em.focus(); return; }
+    btn.disabled = true;
+    try { await submitLead('newsletter', { email }); msg.textContent = 'Thanks. Check your inbox to confirm.'; news.reset(); }
+    catch { msg.textContent = 'That did not go through. Try again in a moment.'; }
+    btn.disabled = false;
   });
 
   // stagger items inside grids so a row reveals left to right

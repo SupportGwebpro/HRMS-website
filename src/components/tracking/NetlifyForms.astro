@@ -1,0 +1,22 @@
+---
+// Hidden copies of every lead form, so Netlify detects them at deploy time.
+// The visible forms are built or handled by JavaScript; helpers/lead.ts posts to these names.
+// Netlify keeps only fields declared here: add a field here before sending it.
+const ATTR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'li_fat_id', 'first_referrer', 'landing_page', 'page'];
+const FORMS: Record<string, string[]> = {
+  'book-demo': ['name', 'email', 'company', 'company_size', 'region', 'modules', 'slot'],
+  contact: ['name', 'email', 'phone', 'company', 'services', 'message'],
+  quote: ['email', 'employees', 'monthly_total', 'billing'],
+  newsletter: ['email'],
+};
+---
+
+<div hidden aria-hidden="true">
+  {Object.entries(FORMS).map(([name, fields]) => (
+    <form name={name} data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value={name} />
+      <input name="bot-field" tabindex="-1" />
+      {[...fields, ...ATTR].map((f) => <input name={f} tabindex="-1" />)}
+    </form>
+  ))}
+</div>

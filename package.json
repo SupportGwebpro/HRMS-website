@@ -7,14 +7,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/check-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",

@@ -7,5 +7,9 @@ export const SITE = {
   locale: 'en_US',
   defaultOgImage: '/og-default.png',
   twitter: '', // e.g. '@actyvatehr'
-  sameAs: [] as string[], // LinkedIn, X, YouTube profile URLs
+  sameAs: [] as string[], // LinkedIn, X, YouTube profile URLs: helps AI engines tie mentions to this brand
+  // Shown in Organization structured data. Leave empty until real values exist.
+  salesEmail: '', // e.g. 'sales@actyvatehr.com'
+  phone: '', // e.g. '+91-80-0000-0000'
+  areaServed: ['IN', 'US', 'CA'],
 };

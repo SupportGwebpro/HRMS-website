@@ -1,6 +1,9 @@
 ---
 import '@/styles/global.css';
 import Seo from '@/components/seo/Seo.astro';
+import TrackingHead from '@/components/tracking/TrackingHead.astro';
+import ConsentBanner from '@/components/tracking/ConsentBanner.astro';
+import NetlifyForms from '@/components/tracking/NetlifyForms.astro';
 
 import type { ComponentProps } from 'astro/types';
 type Props = ComponentProps<typeof Seo>;
@@ -12,13 +15,19 @@ const props = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <TrackingHead />
     <script is:inline>document.documentElement.classList.add("js")</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#12325B" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <Seo {...props} />
     <link rel="alternate" type="application/rss+xml" title="ActyvateHR blog" href="/rss.xml" />
   </head>
   <body>
     <slot />
+    <ConsentBanner />
+    {Astro.url.pathname === '/' && <NetlifyForms />}{/* Netlify reads form definitions from one page */}
   </body>
 </html>

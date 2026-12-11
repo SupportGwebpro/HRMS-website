@@ -15,9 +15,9 @@ import Integrations from '@/components/sections/Integrations.astro';
 import BookDemo from '@/components/sections/BookDemo.astro';
 import Faq from '@/components/sections/Faq.astro';
 import Closing from '@/components/sections/Closing.astro';
-import { organizationSchema, softwareApplicationSchema } from '@/helpers/structured-data';
+import { organizationSchema, softwareApplicationSchema, websiteSchema } from '@/helpers/structured-data';
 
-const jsonLd = [organizationSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
+const jsonLd = [organizationSchema(Astro.site!), websiteSchema(Astro.site!), softwareApplicationSchema(Astro.site!)];
 ---
 
 <SiteLayout

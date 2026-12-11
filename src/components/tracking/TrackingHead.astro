@@ -1,0 +1,46 @@
+---
+// Google Consent Mode v2 defaults + Google Tag Manager. Goes first in <head> (PageLayout).
+// Every tag (GA4, Google Ads, LinkedIn Insight, Meta Pixel) lives inside the GTM container,
+// so the only ID in code is PUBLIC_GTM_ID. Set it in Netlify > Site configuration > Environment variables.
+// Storage starts denied for everyone; ConsentBanner.astro updates it when the visitor chooses.
+// Setup guide for the container: docs/ANALYTICS.md
+const gtmId = import.meta.env.PUBLIC_GTM_ID;
+---
+
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+    wait_for_update: 500,
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+  // first touch of this visit: campaign parameters + referrer, attached to lead forms (helpers/lead.ts)
+  try {
+    if (!sessionStorage.getItem('ahr-attribution')) {
+      var q = new URLSearchParams(location.search), t = { landing_page: location.pathname, first_referrer: document.referrer };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'li_fat_id'].forEach(function (k) { if (q.get(k)) t[k] = q.get(k).slice(0, 200); });
+      sessionStorage.setItem('ahr-attribution', JSON.stringify(t));
+    }
+  } catch (e) {}
+  // returning visitor: apply the saved choice before any tag fires
+  try {
+    var c = JSON.parse(localStorage.getItem('ahr-consent') || 'null');
+    if (c) {
+      var a = c.analytics ? 'granted' : 'denied', m = c.marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+    }
+  } catch (e) {}
+</script>
+{gtmId && (
+  <script is:inline define:vars={{ gtmId }}>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', gtmId);
+  </script>
+)}

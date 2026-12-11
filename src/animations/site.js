@@ -1,3 +1,5 @@
+import { submitLead } from '@/helpers/lead';
+
 // Page interactions, ported from the design file.
 export function initSite() {
   const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -176,8 +178,7 @@ export function initSite() {
   const ia = $('#intAll'), ig = $('#intGrid');
   ia.addEventListener('click', () => { const o = ig.hidden; ig.hidden = !o; ia.setAttribute('aria-expanded', o); ia.textContent = o ? 'Hide the full list' : 'See all 16 integrations'; });
 
-  // ---------- Booking (three steps; wire BOOKING_ENDPOINT before launch) ----------
-  const BOOKING_ENDPOINT = ''; // e.g. your scheduler or form API. Empty = preview mode.
+  // ---------- Booking (three steps; sends Netlify form "book-demo", see helpers/lead.ts) ----------
   const MODS = ['Screening', 'Assessments', 'Attendance', 'Reviews', 'Payroll', 'ActyvateHR AI'];
   const st = { step: 1, mods: ['Screening', 'Attendance'], day: 0, slot: null, data: {} };
   const bm = $('#bookMount');
@@ -219,17 +220,19 @@ export function initSite() {
       if (!$('#bkE').checkValidity() || !f.e) return bad('#bkE', 'Enter a work email, like you@company.com.');
       if (!f.c) return bad('#bkC', 'Add your company name.');
       if (!f.h) return bad('#bkH', 'Choose your company size so we can price the go-live plan.');
-      let sent = false;
-      if (BOOKING_ENDPOINT) { try { const r = await fetch(BOOKING_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, modules: st.mods, start: st.slot.toISOString() }) }); sent = r.ok; } catch (_) { sent = false; } if (!sent) return bad('#bkN', 'We could not book that slot. Try again, or pick another time.'); }
-      s3(sent);
+      const btn = $('#bkForm button[type=submit]'); btn.disabled = true;
+      try {
+        await submitLead('book-demo', { name: f.n, email: f.e, company: f.c, company_size: f.h, region: f.r, modules: st.mods.join(', '), slot: st.slot.toISOString() },
+          { company_size: f.h, region: f.r, modules_count: st.mods.length });
+      } catch (_) { btn.disabled = false; return bad('#bkN', 'We could not send that. Check your connection and try again.'); }
+      s3();
     };
   }
-  function s3(sent) {
+  function s3() {
     st.step = 3; const f = st.data;
-    bm.innerHTML = `${steps()}<div class="bk-done"><div class="big"><span class="ring-dot" aria-hidden="true"></span></div><h3>You're booked, ${esc(f.n.split(' ')[0])}.</h3><p>A calendar invite with the agenda goes to ${esc(f.e)}.</p>
+    bm.innerHTML = `${steps()}<div class="bk-done"><div class="big"><span class="ring-dot" aria-hidden="true"></span></div><h3>You're booked, ${esc(f.n.split(' ')[0])}.</h3><p>We will confirm the time and send the agenda to ${esc(f.e)} within one business day.</p>
       <div class="bk-sum"><div><span>When</span><b>${esc(whenTxt())}</b></div><div><span>Modules</span><b>${esc(st.mods.join(', '))}</b></div><div><span>Company</span><b>${esc(f.c)} · ${esc(f.h)}</b></div></div>
-      <div class="bk-row" style="margin-top:20px"><button class="btn btn--tone" type="button" id="bkAgain">Change the time</button></div>
-      ${sent ? '' : '<p class="bk-dev">Preview mode: nothing was sent. Set BOOKING_ENDPOINT in the page script to send real invites.</p>'}</div>`;
+      <div class="bk-row" style="margin-top:20px"><button class="btn btn--tone" type="button" id="bkAgain">Change the time</button></div></div>`;
     $('#bkAgain').onclick = () => s1();
     $('.bk-done h3', bm).setAttribute('tabindex', '-1'); $('.bk-done h3', bm).focus();
   }

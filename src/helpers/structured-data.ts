@@ -2,13 +2,33 @@
 import { SITE } from '@/settings/site';
 
 export function organizationSchema(site: URL) {
+  const contact = SITE.salesEmail || SITE.phone
+    ? [{ '@type': 'ContactPoint', contactType: 'sales', areaServed: SITE.areaServed, availableLanguage: ['en'],
+        ...(SITE.salesEmail && { email: SITE.salesEmail }), ...(SITE.phone && { telephone: SITE.phone }) }]
+    : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': new URL('/#organization', site).href,
     name: SITE.name,
     url: site.href,
-    logo: new URL('/favicon.svg', site).href,
-    sameAs: SITE.sameAs,
+    logo: { '@type': 'ImageObject', url: new URL('/logo.png', site).href, width: 512, height: 512 },
+    description: SITE.description,
+    areaServed: SITE.areaServed,
+    ...(SITE.sameAs.length && { sameAs: SITE.sameAs }),
+    ...(contact && { contactPoint: contact }),
+  };
+}
+
+export function websiteSchema(site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL('/#website', site).href,
+    name: SITE.name,
+    url: site.href,
+    inLanguage: 'en',
+    publisher: { '@id': new URL('/#organization', site).href },
   };
 }
 
@@ -22,6 +42,8 @@ export function softwareApplicationSchema(site: URL) {
     operatingSystem: 'Web',
     description: SITE.description,
     url: site.href,
+    publisher: { '@id': new URL('/#organization', site).href },
+    featureList: ['AI candidate screening', 'Skills assessments', 'Attendance and leave', 'Performance reviews', 'Payroll preparation', 'Growth paths'],
   };
 }
 

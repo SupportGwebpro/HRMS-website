@@ -104,6 +104,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 </InnerPage>
 
 <script>
+  import { submitLead } from '@/helpers/lead';
   const NOTES: Record<string, string> = {
     Screening: 'We will show AI call interviews and shortlists pulled from your job boards.',
     Assessments: 'We will walk through role-based skill tests that score every candidate the same way.',
@@ -165,7 +166,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   });
   q('[data-back]').addEventListener('click', () => show(1));
 
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     if (p2.hidden) return q<HTMLButtonElement>('[data-next]').click();
     const nm = (v: string) => v.length > 0 && v.length <= 120;
@@ -177,6 +178,18 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     ];
     const bad = ['name', 'email', 'phone', 'company'][oks.indexOf(false)];
     if (bad) return (f.elements.namedItem(bad) as HTMLInputElement).focus();
+    const send = f.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (send) send.disabled = true;
+    try {
+      await submitLead('contact',
+        { name: val('name'), email: val('email'), phone: val('phone'), company: val('company'), services: picked().join(', '), message: val('message') },
+        { services_count: picked().length });
+    } catch {
+      if (send) send.disabled = false;
+      note.textContent = 'That did not go through. Check your connection and try again, or email us directly.';
+      return;
+    }
+    if (send) send.disabled = false;
     const done = q('[data-done]');
     q('[data-done-h]').textContent = `Thanks, ${val('name').split(' ')[0]}. We will be in touch.`;
     q('[data-done-p]').textContent = `We reply within one business day at ${val('email')} about ${picked().join(', ')}.`;

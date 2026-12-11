@@ -1,0 +1,16 @@
+# Netlify build and deploy settings. Security and cache headers: public/_headers
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+
+# Old or mistyped paths can be redirected here, e.g.:
+# [[redirects]]
+#   from = "/old-page/"
+#   to = "/new-page/"
+#   status = 301
