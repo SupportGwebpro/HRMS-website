@@ -9,7 +9,6 @@
 .js .ft-news{transition-delay:.04s}
 .js .ft-cols .ft-rv{transition-delay:min(calc(.06s + var(--i,0) * .03s),.15s)}
 .js .ft-bar{transition-delay:.15s}
-.js .foot__mark span{transition:opacity .4s var(--ease),transform .5s var(--ease);transition-delay:min(calc(.05s + var(--i) * .02s),.25s)}
 
 /* ---------- Text Blur Reveal (21st: wensity/text-blur-reveal) ---------- */
 @keyframes blurIn{
