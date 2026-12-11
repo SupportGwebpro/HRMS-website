@@ -8,6 +8,7 @@ import '@fontsource/albert-sans/600.css';
 import '@fontsource/geist-mono/500.css';
 import '@/styles/design.css';
 import '@/styles/site.css';
+import '@/styles/motion.css';
 import Header from '@/components/header-footer/Header.astro';
 import Footer from '@/components/header-footer/Footer.astro';
 
@@ -26,5 +27,7 @@ const props = Astro.props;
 
 <script>
   import { initNav } from '@/animations/nav.js';
+  import { initMotion } from '@/animations/motion.js';
+  initMotion();
   initNav();
 </script>

@@ -1,5 +1,15 @@
-/* Home page motion, ported from 21st.dev components to plain CSS (see animations/home-motion.js).
+/* Site-wide motion, ported from 21st.dev components to plain CSS (see animations/motion.js).
+   Loaded on every page by SiteLayout.astro, after design.css and site.css so the timing overrides win.
    Brand palette only: navy #12325B, blue #00A3F9, sky #A9DDFB. Reduced motion shows everything static. */
+
+/* ---------- Scroll reveal timing: every text reveal finishes within .75s ---------- */
+.js .rv{transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:min(calc(var(--d,0s) * .5),.15s)}
+.js .card.rv.in{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.js .ft-rv{transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.js .ft-news{transition-delay:.04s}
+.js .ft-cols .ft-rv{transition-delay:min(calc(.06s + var(--i,0) * .03s),.15s)}
+.js .ft-bar{transition-delay:.15s}
+.js .foot__mark span{transition:opacity .4s var(--ease),transform .5s var(--ease);transition-delay:min(calc(.05s + var(--i) * .02s),.25s)}
 
 /* ---------- Text Blur Reveal (21st: wensity/text-blur-reveal) ---------- */
 @keyframes blurIn{
@@ -8,8 +18,9 @@
   100%{opacity:1;filter:blur(0);transform:none}
 }
 .js [data-blur] .bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(-.45em)}
+/* .45s per word, stagger capped at .3s, so a heading of any length is fully in by .75s */
 .js [data-blur].in .bw,
-.loaded [data-blur="load"] .bw{animation:blurIn .7s cubic-bezier(0,0,.58,1) calc(var(--bd,0s) + var(--i) * 70ms) both}
+.loaded [data-blur="load"] .bw{animation:blurIn .45s cubic-bezier(0,0,.58,1) calc(var(--bd,0s) + min(var(--i) * 40ms,.3s)) both}
 /* the hero headline swaps its line-mask slide for the blur reveal */
 .js .h1[data-blur] .l{overflow:visible}
 .js .h1[data-blur] .l>span{transform:none;transition:none}
@@ -33,11 +44,10 @@
 @media (prefers-reduced-motion:reduce) and (max-width:700px){.proof__group{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 
 /* ---------- Spotlight Card (21st: infiniterraetincelle/spotlight-card) ---------- */
-@property --spot-a{syntax:'<number>';inherits:false;initial-value:0}
+/* position (--sx/--sy) and strength (--spot-a, 0-1) are driven by a spring in motion.js;
+   only background-image is set, so each card keeps its own background colour and transitions */
 :root.js .spot{
-  background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(0,163,249,calc(.16 * var(--spot-a))),rgba(169,221,251,calc(.12 * var(--spot-a))) 40%,transparent 68%);
-  transition:--spot-a .28s cubic-bezier(.22,1,.36,1),transform .6s var(--ease)}
-:root.js .spot.spot--on{--spot-a:1}
+  background-image:radial-gradient(340px circle at var(--sx,50%) var(--sy,50%),rgba(0,163,249,calc(.16 * var(--spot-a,0))),rgba(169,221,251,calc(.12 * var(--spot-a,0))) 40%,transparent 68%)}
 :root.js .pain__list li.spot{border-radius:0 0 18px 18px}
 
 /* ---------- Shimmer Button (21st: dillionverma/shimmer-button) ---------- */
@@ -53,6 +63,9 @@
 .btn--shimmer::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
   background:linear-gradient(105deg,transparent 40%,rgba(169,221,251,.22) 50%,transparent 60%) no-repeat;background-size:250% 100%;
   animation:shimSweep 4.2s ease-in-out infinite}
+/* on the sky (rose) button the edge light runs navy to blue so it stays visible */
+.btn--rose.btn--shimmer .shim{background:conic-gradient(from var(--shim-a),transparent 0 62%,rgba(18,50,91,.55) 80%,#00A3F9 90%,transparent 100%)}
+.btn--rose.btn--shimmer::before{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%)}
 @media (prefers-reduced-motion:reduce){
   .btn--shimmer .shim,.btn--shimmer::before{animation:none;display:none}
 }
