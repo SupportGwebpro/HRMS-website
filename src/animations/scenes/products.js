@@ -5,7 +5,7 @@
 // left, so every scene keeps its focal action in the upper / right part of the composition.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BLUE, NAVY, SKY, WHITE, gloss, glass, metal, group, extrude, poly, starShape, pulseRing, plinth, clamp01, ease, easeBack, spring, UP, V, link } from './kit.js';
+import { BLUE, NAVY, SKY, WHITE, gloss, glass, metal, group, extrude, poly, starShape, pulseRing, plinth, clamp01, ease, easeBack, spring, UP, V, link, chip } from './kit.js';
 
 // ---------- private helpers: cached geometry, shared materials ----------
 const PI = Math.PI, TAU = Math.PI * 2;
@@ -61,106 +61,88 @@ const firePulse = (m, k, grow = 1, peak = 0.55) => {
 };
 const flat = m => ((m.rotation.x = -PI / 2), m);
 
-// hiring: candidates drop into a glass funnel and most are filtered out at the stage rims; one comes out of the spout and flies up onto the offer card
+// hiring: one candidate profile; skill chips orbit, then snap onto the profile one by one
+// while the match ring fills to 92 percent; the header turns blue and a check confirms the match
 function funnel() {
-  const P = 9, OFF = 6.2;
-  const mGlass = glass(SKY, { opacity: 0.36 }), mNavy = gloss(NAVY), mPerson = gloss(WHITE), mHero = gloss(WHITE);
-  const mCard = gloss(WHITE), mLine = gloss(SKY), mBlue = gloss(BLUE), mHead = gloss(SKY), mSlot = gloss(SKY);
-  // funnel profile (radius, height), wide at the top
-  const prof = [[0.13, -0.55], [0.15, -0.2], [0.42, 0.2], [0.95, 0.75], [1.0, 0.8]];
-  const rf = y => {
-    for (let i = 1; i < prof.length; i++) {
-      const [r0, y0] = prof[i - 1], [r1, y1] = prof[i];
-      if (y <= y1) return r0 + (r1 - r0) * clamp01((y - y0) / (y1 - y0));
-    }
-    return prof[prof.length - 1][0];
-  };
-  const shell = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 72), mGlass);
-  // stage rims: applied, screened, interviewed, hired
-  const levels = [0.8, 0.45, 0.12, -0.55];
-  const rims = levels.map((y, i) => {
-    const m = gloss(NAVY), r = ring(Math.round(rf(y) * 1000) / 1000, i ? 0.016 : 0.03, m);
-    r.rotation.x = PI / 2;
-    r.position.y = y;
-    shell.add(r);
+  const P = 9, OFF = 6.0, CS = 1.3; // CS: profile card scale
+  const mCard = gloss(WHITE), mNavy = gloss(NAVY), mLine = gloss(SKY), mBlue = gloss(BLUE), mTrack = gloss(SKY, { roughness: 0.5 });
+  const mBand = gloss(SKY), mSlot = gloss(SKY, { transparent: true, opacity: 0.45 });
+
+  // profile card
+  const card = group(rbox(1.5, 1.0, 0.07, mCard, 0.08));
+  const band = rbox(1.5, 0.16, 0.076, mBand, 0.08);
+  band.position.y = 0.42;
+  const head = face(0.15, 0.03, mNavy);
+  head.position.set(-0.52, 0.17, 0.045);
+  const n1 = rbox(0.5, 0.06, 0.02, mNavy, 0.03), n2 = rbox(0.36, 0.05, 0.02, mLine, 0.025);
+  n1.position.set(-0.07, 0.22, 0.045);
+  n2.position.set(-0.14, 0.11, 0.045);
+  card.add(band, head, n1, n2);
+  // six chip slots in two columns
+  const SLOTS = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) SLOTS.push(V(-0.5 + c * 0.42, -0.04 - r * 0.2, 0.05));
+  SLOTS.forEach(p => {
+    const s = rbox(0.39, 0.17, 0.01, mSlot, 0.085);
+    s.position.copy(p).add(V(0, 0, -0.012));
+    card.add(s);
+  });
+  // match ring: 36 ticks that light up to 92 percent, white centre with a check
+  const RC = V(0.42, -0.2, 0.05), N = 36;
+  const ticks = [...Array(N)].map((_, i) => {
+    const a = PI / 2 - (i / N) * TAU, m = rbox(0.03, 0.08, 0.02, mTrack, 0.012);
+    m.position.set(RC.x + Math.cos(a) * 0.27, RC.y + Math.sin(a) * 0.27, RC.z);
+    m.rotation.z = a - PI / 2;
+    card.add(m);
     return m;
   });
-  const fun = group(shell);
-  fun.position.set(-0.45, 0.3, 0);
-  const FX = -0.45, FY = 0.3;
+  const centre = face(0.19, 0.03, mCard);
+  centre.position.copy(RC).add(V(0, 0, 0.01));
+  const tick = check(mBlue);
+  tick.position.copy(RC).add(V(0.01, 0, 0.04));
+  card.add(centre, tick);
+  const halo = pulse(0.95, 0.98);
+  halo.position.z = -0.05;
 
-  // candidates in the stream: drop time, angle, the rim where they are filtered out
-  const stream = [[0.2, 0.0, 0.45], [1.0, 1.3, 0.12], [1.8, 2.6, 0.45], [2.4, 3.9, 0.12], [4.2, 5.2, 0.45], [5.2, 0.7, 0.12]].map(([d, a, lv]) => ({ d, a, lv, m: avatar(mPerson, 0.45) }));
-  const hero = avatar(mHero, 0.45);
-  // a spiral position inside the funnel, in scene space
-  const inFunnel = (obj, y, a) => {
-    // above the rim they drop in near the middle, then widen onto the funnel wall
-    const r = y > 0.8 ? 0.66 - 0.36 * clamp01((y - 0.8) / 0.45) : Math.max(0, rf(y) - 0.12) * 0.75;
-    obj.position.set(FX + Math.sin(a) * r, FY + y - 0.02, Math.cos(a) * r);
+  // skill chips: orbit the card, then fly to their slot
+  const chips = SLOTS.map((p, i) => {
+    const c = chip(0.55, i % 3 ? BLUE : NAVY);
+    return { c, slot: p.clone().multiplyScalar(CS), go: 0.6 + i * 0.55 };
+  });
+  const from = new THREE.Vector3(), mid = new THREE.Vector3();
+  const orbit = (i, u, out) => {
+    const a = (i / 6) * TAU + u * 0.45;
+    return out.set(Math.cos(a) * 1.4, Math.sin(a) * 0.8, 0.35 + Math.sin(a + 1) * 0.15);
   };
-  // y while falling in (accelerating) then spiralling down, for a candidate that started at d
-  const fall = (u, d, toY, dur) => {
-    const k = seg(u, d, d + 0.5);
-    return k < 1 ? 1.25 - 0.45 * k * k : 0.8 - (0.8 - toY) * ease(seg(u, d + 0.5, d + 0.5 + dur));
-  };
 
-  // offer card: blue header band, avatar slot, lines, check badge
-  const card = group(rbox(0.95, 0.65, 0.06, mCard, 0.06));
-  const band = rbox(0.95, 0.15, 0.065, mHead, 0.06);
-  band.position.y = 0.25;
-  const slot = face(0.13, 0.02, mSlot);
-  slot.position.set(-0.27, -0.06, 0.035);
-  const l1 = rbox(0.38, 0.055, 0.02, mNavy, 0.027), l2 = rbox(0.3, 0.055, 0.02, mLine, 0.027), l3 = rbox(0.22, 0.055, 0.02, mLine, 0.027);
-  l1.position.set(0.15, 0.04, 0.04);
-  l2.position.set(0.11, -0.07, 0.04);
-  l3.position.set(0.07, -0.18, 0.04);
-  const tick = check(mCard);
-  tick.scale.setScalar(0.65);
-  tick.position.z = 0.03;
-  const badge = group(face(0.12, 0.05, mBlue), tick);
-  badge.position.set(0.44, 0.3, 0.07);
-  card.add(band, slot, l1, l2, l3, badge);
-  card.position.set(0.85, 0.5, 0.35);
-  card.rotation.y = -0.25;
-  card.updateMatrixWorld(true);
-  const slotWorld = new THREE.Vector3(-0.27, -0.06 - 0.12, 0.08).applyMatrix4(card.matrixWorld);
-  const spout = new THREE.Vector3(FX, FY - 0.82, 0);
-  const ctrl = new THREE.Vector3(0.55, -0.75, 0.4);
-
-  // a compact base right under the spout, so the funnel stands on it instead of floating
-  const base = plinth(0.95, -0.74);
-  base.position.x = FX;
-  const g = group(base, fun, ...stream.map(s => s.m), hero, card);
-  g.rotation.x = 0.16;
+  card.scale.setScalar(CS);
+  const g = group(halo, card, ...chips.map(x => x.c));
+  g.rotation.x = 0.12;
   return {
     object: g,
     tick(t) {
       const u = (t + OFF) % P, reset = ease(seg(u, 8.2, 8.8));
-      stream.forEach(({ d, a, lv, m }) => {
-        const dur = ((0.8 - lv) / 1.35) * 1.6, y = fall(u, d, lv, dur);
-        inFunnel(m, y, a + u * 1.8);
-        m.scale.setScalar(S(easeBack(seg(u, d, d + 0.3)) * (1 - ease(seg(u, d + 0.5 + dur, d + 0.8 + dur)))));
+      chips.forEach(({ c, slot, go }, i) => {
+        const k = seg(u, go, go + 0.55), e = ease(k);
+        orbit(i, Math.min(u, go), from);
+        if (k <= 0) c.position.copy(orbit(i, u, from));
+        else {
+          // a short arc toward the viewer, then onto the slot
+          mid.copy(from).lerp(slot, 0.5).add(V(0, 0.15, 0.5));
+          c.position.set(0, 0, 0).addScaledVector(from, (1 - e) ** 2).addScaledVector(mid, 2 * (1 - e) * e).addScaledVector(slot, e * e);
+          c.position.z += 0.02;
+        }
+        c.rotation.y = (1 - e) * Math.sin(u * 1.2 + i) * 0.4;
+        const snap = 1 + 0.12 * Math.sin(PI * seg(u, go + 0.5, go + 0.75));
+        c.scale.setScalar(S(CS * (0.7 + 0.08 * (1 - e)) * snap * easeBack(seg(u, i * 0.07, 0.35 + i * 0.07)) * (1 - reset)));
       });
-      // the hire
-      const hs = seg(u, 4.8, 5.2), fly = seg(u, 5.2, 6.3);
-      if (fly > 0) {
-        const k = ease(fly);
-        hero.position.set(0, 0, 0).addScaledVector(spout, (1 - k) ** 2).addScaledVector(ctrl, 2 * (1 - k) * k).addScaledVector(slotWorld, k * k);
-      } else if (hs > 0) {
-        hero.position.set(FX, FY - 0.57 - 0.25 * ease(hs), 0);
-      } else {
-        inFunnel(hero, fall(u, 3.0, -0.55, 1.3), 2.0 + u * 1.8);
-      }
-      hero.scale.setScalar(S(easeBack(seg(u, 3.0, 3.3)) * (1 - 0.1 * ease(fly)) * (1 - reset)));
-      mHero.color.lerpColors(C.white, C.blue, ease(seg(u, 4.8, 5.3)));
-      // rims flash as the hire passes each stage
-      const pass = [3.5, 4.0, 4.4, 4.8];
-      rims.forEach((m, i) => m.color.lerpColors(C.navy, C.blue, Math.sin(PI * seg(u, pass[i] - 0.1, pass[i] + 0.5))));
-      // the card lights up when the hire lands
-      mHead.color.lerpColors(C.sky, C.blue, ease(seg(u, 6.2, 6.6)) * (1 - reset));
-      badge.scale.setScalar(S(easeBack(seg(u, 6.4, 6.9)) * (1 - reset)));
-      badge.rotation.y = (1 - ease(seg(u, 6.4, 6.9))) * 1.4;
-      g.rotation.y = Math.sin(t * 0.35) * 0.12;
+      // ring fills as the chips land, then drains on reset
+      const p = 0.92 * outQ(seg(u, 0.8, 4.1)) * (1 - reset);
+      ticks.forEach((m, i) => (m.material = i < Math.round(p * N) ? mBlue : mTrack));
+      const done = ease(seg(u, 4.2, 4.7)) * (1 - reset);
+      mBand.color.lerpColors(C.sky, C.blue, done);
+      tick.scale.setScalar(S(easeBack(seg(u, 4.3, 4.75)) * (1 - reset)));
+      firePulse(halo, seg(u, 4.35, 5.5), 0.62, 0.45);
+      g.rotation.y = Math.sin(t * 0.35) * 0.14;
     },
   };
 }
