@@ -1,17 +1,20 @@
 ---
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import stories from '@/content/data/stories.json';
+const hero = { title: 'Customer results', tag: 'Sample', items: stories.slice(0, 3).map(s => ({ ic: s.co.split(' ').map(w => w[0]).join('').slice(0, 2), t: s.co, s: `${s.ind} · ${s.reg}`, tag: s.metrics[0][0] })), foot: 'Companies and figures are sample data' };
 ---
 
-<InnerPage art="trophy"
+<InnerPage art={false}
   title="Customers"
   description="How teams in manufacturing, IT services, retail and healthcare folded hiring, attendance and reviews into ActyvateHR."
   eyebrow="Customers"
-  heading="Teams that folded five tools into one."
+  heading="From five HR tools to one record."
   lead="Stories from rollouts across manufacturing, IT services, retail, healthcare, logistics and hospitality. Companies, people and figures on this page are sample data."
   crumbs={[{ label: 'Customers' }]}
   cta={{ heading: 'Want results like these?', text: 'We will show you how a team your size rolled out.' }}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <div class="grid grid--3" style="margin-top:0">

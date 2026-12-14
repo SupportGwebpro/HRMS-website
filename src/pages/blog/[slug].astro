@@ -1,6 +1,7 @@
 ---
 // Blog posts. Copy: src/content/data/posts.json (body blocks: p, h, ul, ol, q).
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import posts from '@/content/data/posts.json';
 import { articleSchema, pagePath } from '@/helpers/structured-data';
 
@@ -12,9 +13,10 @@ const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', mont
 const more = posts.filter(x => x.slug !== p.slug).slice(0, 3);
 type Block = [string, string | string[]];
 const ART: Record<string, string> = { "five-logins-cost": "merge", "leave-policy-checklist": "calendar", "structured-interviews": "scorecard", "review-cycle-nine-days": "stars", "career-paths-retention": "stairs", "ai-in-hr-guardrails": "chat" };
+const hero = { title: 'In this article', tag: `${p.read} min read`, items: (p.body as any[]).filter(b => b[0] === 'h').slice(0, 4).map((b, i) => ({ ic: String(i + 1), t: b[1] })) };
 ---
 
-<InnerPage art={ART[p.slug] ?? "pages"}
+<InnerPage art={false}
   title={p.title}
   description={p.sum.slice(0, 158)}
   eyebrow={`${p.kind} · ${date} · ${p.read} min read`}
@@ -23,6 +25,7 @@ const ART: Record<string, string> = { "five-logins-cost": "merge", "leave-policy
   crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Blog', href: '/resources#blog' }, { label: p.title }]}
   jsonLd={[articleSchema(Astro.site!, { title: p.title, description: p.sum, date: p.date, path: pagePath(Astro.url) })]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet">
     <div class="wrap sec-sm">
       <article class="prose">

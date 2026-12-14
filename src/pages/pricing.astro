@@ -1,6 +1,7 @@
 ---
 // Pricing: per active employee per month, built from modules. Sample prices: src/content/data/modules.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import modules from '@/content/data/modules.json';
 import presets from '@/content/data/presets.json';
 import { faqSchema } from '@/helpers/structured-data';
@@ -20,17 +21,19 @@ const faq: [string, string][] = [
   ['Are inactive employees billed?', 'No. You pay only for active employees each month.'],
   ['Is implementation included?', 'Implementation is included with annual plans for teams up to 500 employees.'],
 ];
+const hero = { title: 'Monthly estimate', tag: 'Per employee', cap: 'Plans', items: plans.map(p => ({ ic: 'pi-coins', t: p.name, s: blurb[p.name], tag: `₹${p.prices.INR}` })), foot: 'Inactive employees never billed', btn: 'Get a quote' };
 ---
 
-<InnerPage art="picker"
+<InnerPage art={false}
   title="Pricing"
   description="ActyvateHR pricing: pay per active employee per month for the modules you use. Start with core HR and add hiring, assessments, reviews and the AI assistant."
   eyebrow="Pricing"
-  heading="Pay for the modules you use. Nothing else."
-  lead="Priced per active employee per month. Start with core HR and add modules as you grow. Inactive employees are never billed. Sample pricing for this concept."
+  heading="Simple per-employee pricing that grows with you."
+  lead="Pay only for active employees and the modules you switch on. Start with one module and add the rest when you need them. Prices shown are indicative; you get a written quote after the demo."
   crumbs={[{ label: 'Pricing' }]}
   jsonLd={[faqSchema(faq)]}
 >
+  <HeroCard slot="aside" {...hero} />
   <div slot="hero-actions" class="seg" role="group" aria-label="Currency">
     {(Object.keys(CUR) as Cur[]).map((c, i) => <button type="button" data-cur={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>
@@ -74,7 +77,7 @@ const faq: [string, string][] = [
 
   <section class="sheet" id="calculator">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">Build your plan</h2>
+      <h2 class="sec-title rv">Estimate your monthly cost</h2>
       <div class="calc" data-calc>
         <div class="bk calc__mods rv">
           <div class="calc__hd">
@@ -127,13 +130,13 @@ const faq: [string, string][] = [
           </form>
         </div>
       </div>
-      <p class="card-note" style="margin-top:16px">Teams of 500 or more get 10 percent off. Above 1,000 employees we prepare a custom quote. Sample pricing for this concept.</p>
+      <p class="card-note" style="margin-top:16px">Teams of 500 or more get 10 percent off. Above 1,000 employees we prepare a custom quote. Prices shown are indicative.</p>
     </div>
   </section>
 
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">Every module, priced on its own</h2>
+      <h2 class="sec-title rv">Pick only the modules you need</h2>
       <table class="cmp rv">
         <thead><tr><th>Module</th><th>What it covers</th><th>Per employee / month</th></tr></thead>
         <tbody>
@@ -160,7 +163,7 @@ const faq: [string, string][] = [
 
   <section class="sheet">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">Pricing questions</h2>
+      <h2 class="sec-title rv">Pricing questions, answered</h2>
       <div class="faq faq--one" style="margin-top:32px">
         <div class="faq__list">
           {faq.map(([q, a]) => <details><summary>{q}<span class="ring-dot" aria-hidden="true" /></summary><p>{a}</p></details>)}

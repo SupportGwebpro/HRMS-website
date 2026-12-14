@@ -1,6 +1,7 @@
 ---
 // One page per solution (by role, size, industry). Copy: src/content/data/solutions.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import solutions from '@/content/data/solutions.json';
 import products from '@/content/data/products.json';
 import stories from '@/content/data/stories.json';
@@ -13,9 +14,10 @@ const { s } = Astro.props as { s: Solution };
 const mods = products.filter(p => s.mods.includes(p.id));
 const story = stories.find(x => x.id === s.story);
 const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "department-heads": "tree", "small-teams": "teamGrid", "mid-size": "blocks", enterprise: "towers", manufacturing: "gears", "it-services": "rack", retail: "bag", healthcare: "cross" };
+const hero = { title: `For ${s.name.toLowerCase()}`, tag: s.group, cap: 'Problems we fix', items: s.pains.map((p: any) => ({ ic: 'pi-check', t: p[0], tag: 'Fixed' })), foot: `${s.stat[0]} ${s.stat[1]}` };
 ---
 
-<InnerPage art={ART[Astro.params.id!] ?? "orbit"}
+<InnerPage art={false}
   title={`ActyvateHR for ${s.name.toLowerCase()}`}
   description={s.lede.slice(0, 158)}
   eyebrow={`${s.group} · ${s.name}`}
@@ -23,11 +25,9 @@ const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "
   lead={s.lede}
   crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: s.name }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <div slot="hero-actions" class="hero__ctas">
     <a class="btn btn--ink btn--lg" href="/book-demo">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-  </div>
-  <div slot="aside" class="stats" style="--n:1;margin-top:0">
-    <div><strong class="num">{s.stat[0]}</strong><span>{s.stat[1]}</span></div>
   </div>
 
   <section class="sheet sheet--tone">

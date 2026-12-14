@@ -1,22 +1,25 @@
 ---
 // Resources hub: blog, guides, webinars, templates. Copy: src/content/data/{posts,guides,webinars,templates}.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import posts from '@/content/data/posts.json';
 import guides from '@/content/data/guides.json';
 import webinars from '@/content/data/webinars.json';
 import templates from '@/content/data/templates.json';
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const hero = { title: 'Latest reads', tag: 'Free', items: posts.slice(0, 3).map(p => ({ ic: 'pi-article', t: p.title, s: `${p.kind} · ${p.read} min read` })) };
 ---
 
-<InnerPage art="books"
+<InnerPage art={false}
   title="Resources"
   description="Articles, guides, webinars and templates for HR teams in India, the US and Canada."
   eyebrow="Resources"
-  heading="Learn, plan and run HR better."
-  lead="Articles, guides, webinars and templates for HR teams in India, the US and Canada."
+  heading="Practical HR guides for India, the US and Canada."
+  lead="Articles, guides, webinars and templates that help your HR team work faster and stay compliant."
   crumbs={[{ label: 'Resources' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone" id="blog">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Blog</h2>

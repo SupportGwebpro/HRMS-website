@@ -558,3 +558,8 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .fchart .days .low i::after{background:#00A3F9}
 .fchart .days .low b,.fchart .days .low span{color:#0a8fe0}
 @media (prefers-reduced-motion:reduce){.fchart .days i::after{transition:none}}
+
+/* Static hero card on inner pages (HeroCard.astro) */
+.hcard .sl__list small{white-space:normal}
+.hcard .sl__ava{font-size:12px}
+.hcard__quote{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}

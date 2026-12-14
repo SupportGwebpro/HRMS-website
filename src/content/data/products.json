@@ -607,8 +607,8 @@
    17,
    72
   ],
-  "h": "Show every person where they can go next.",
-  "lede": "Career paths, skill gaps and learning plans live on the same record, so growth conversations start with facts.",
+  "h": "Keep good people by showing them where to grow.",
+  "lede": "Career paths, skill gaps and learning plans sit on each person's record, so every growth talk starts with facts, not memory.",
   "pts": [
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-path\"/></svg>",
@@ -668,8 +668,8 @@
    15,
    44
   ],
-  "h": "Ask in plain words. Approve the next step.",
-  "lede": "The assistant reads across every module, answers within each person's access and drafts actions that wait for a human to approve.",
+  "h": "Stop answering the same HR questions every day.",
+  "lede": "ActyvateHR AI answers in plain words from every module, shows each person only what they may see, and drafts actions that wait for your approval.",
   "pts": [
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-magnifying-glass\"/></svg>",

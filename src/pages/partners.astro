@@ -1,5 +1,6 @@
 ---
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 
 const ways: [string, string][] = [
   ['Implementation partners', 'HR consultants who set up ActyvateHR for their clients and stay on as their HR advisor.'],
@@ -11,9 +12,10 @@ const gets: [string, string][] = [
   ['A named partner manager', 'One person to plan rollouts and joint pitches with.'],
   ['Co-marketing', 'Listing on our site, joint webinars and case studies.'],
 ];
+const hero = { title: 'Partner program', tag: 'Open', items: [...ways, ...gets.slice(0, 2)].map(w => ({ ic: 'pi-handshake', t: w[0], s: w[1] })) };
 ---
 
-<InnerPage art="rings"
+<InnerPage art={false}
   title="Partner program"
   description="Partner with ActyvateHR: for HR consultants, accountants and advisors in India, the US and Canada."
   eyebrow="Partner program"
@@ -22,6 +24,7 @@ const gets: [string, string][] = [
   crumbs={[{ label: 'Services', href: '/services' }, { label: 'Partner program' }]}
   cta={{ heading: 'Apply to partner.', text: 'Tell us about your practice and the clients you serve.' }}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Three ways to partner</h2>

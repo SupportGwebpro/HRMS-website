@@ -1,6 +1,7 @@
 ---
 // HR compliance guide per region. Copy: src/content/data/compliance.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import compliance from '@/content/data/compliance.json';
 
 type Region = (typeof compliance)[keyof typeof compliance];
@@ -8,9 +9,10 @@ export function getStaticPaths() {
   return Object.entries(compliance as Record<string, Region>).map(([id, c]) => ({ params: { id }, props: { c } }));
 }
 const { c } = Astro.props as { c: Region };
+const hero = { title: 'Compliance calendar', tag: c.code, items: (c.cal as [string, string][]).slice(0, 4).map(x => ({ ic: 'pi-calendar-check', t: x[1], s: x[0] })), foot: 'Reminders before every due date' };
 ---
 
-<InnerPage art={`globe-${Astro.params.id}`}
+<InnerPage art={false}`}
   title={c.title}
   description={c.lede.slice(0, 158)}
   eyebrow={`Region · ${c.code}`}
@@ -18,6 +20,7 @@ const { c } = Astro.props as { c: Region };
   lead={c.lede}
   crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: c.title }]}
 >
+  <HeroCard slot="aside" {...hero} />
   {
     c.sec.map(([title, items], i) => (
       <section class={i % 2 ? 'sheet' : 'sheet sheet--tone'}>

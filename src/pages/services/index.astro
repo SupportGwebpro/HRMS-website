@@ -1,16 +1,19 @@
 ---
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import services from '@/content/data/services.json';
+const hero = { title: 'Rollout services', tag: `${Object.keys(services).length} services`, items: Object.values(services).map((x: any) => ({ ic: 'pi-check-circle', t: x.name, s: x.title })) };
 ---
 
-<InnerPage art="roadmap"
+<InnerPage art={false}
   title="Services"
   description="Implementation, data migration, training and premium support from the ActyvateHR team. Most teams go live in 3 to 4 weeks."
   eyebrow="Services"
-  heading="We set it up with you."
-  lead="A named specialist, a written plan and clean data on day one. Most teams under 500 people go live inside a month."
+  heading="Go live without the rollout headache."
+  lead="A named specialist, a written rollout plan and your data moved for you. Most teams under 500 people go live within a month."
   crumbs={[{ label: 'Services' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <div class="grid grid--3 grid--feature" style="margin-top:0">

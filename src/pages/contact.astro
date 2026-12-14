@@ -2,21 +2,24 @@
 // Contact: two-step enquiry form (services first, then details) and the sales, support and security routes.
 // Sample site: the form validates and confirms, but nothing is sent yet.
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import Icon from '@/components/common/Icon.astro';
 import regions from '@/content/data/regions.json';
 
 const SERVICES = ['Screening', 'Assessments', 'Performance', 'Attendance', 'Support', 'Other'];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pick a topic', s: SERVICES.slice(0, 4).join(', ') }, { ic: '2', t: 'Add your details', s: 'Name, work email and team size' }, { ic: 'pi-envelope-simple', t: 'The right team replies', s: 'Sales, support or security' }] };
 ---
 
-<InnerPage art="mail"
+<InnerPage art={false}
   title="Contact"
   description="Talk to ActyvateHR sales, support or security. Tell us what you need and we reply within one business day."
   eyebrow="Say hello"
-  heading="Get in touch."
-  lead="Explore how ActyvateHR can unify your HR, discuss partnerships, or ask a general question. Looking for support instead? Visit the help center."
+  heading="Talk to a person about your HR setup."
+  lead="Ask about a module, pricing or a partnership, and the right team will reply. Need help with the product? Visit the help center."
   crumbs={[{ label: 'Company' }, { label: 'Contact' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <div slot="hero-actions" class="hero__ctas">
     <a class="btn btn--ink btn--lg" href="#enquiry">Send us a message<span class="arr" set:html={arrow} /></a>
     <a class="btn btn--tone" href="/help">Help center</a>

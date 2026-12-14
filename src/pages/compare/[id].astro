@@ -1,6 +1,7 @@
 ---
 // ActyvateHR vs X comparison pages. Copy: src/content/data/compare.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import compare from '@/content/data/compare.json';
 
 type Cmp = (typeof compare)[keyof typeof compare];
@@ -10,9 +11,11 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Cmp };
 const other = c.title.replace(/^ActyvateHR vs /, '');
 const mark = (m: string) => ({ y: 'Yes', n: 'No', p: 'Partly' })[m] ?? m;
+const hero = { title: c.title, tag: 'At a glance', cap: 'ActyvateHR on the right', items: (c.rows as any[]).slice(0, 4).map(r => ({ ic: r[1] === 'y' ? 'pi-check' : 'pi-minus', t: r[0], s: `${other[0].toUpperCase() + other.slice(1)}: ${mark(r[3])}`, tag: mark(r[1]) })) };
 ---
 
-<InnerPage art="scale" title={c.title} description={c.lede.slice(0, 158)} eyebrow="Compare" heading={c.title} lead={c.lede} crumbs={[{ label: c.title }]}>
+<InnerPage art={false} title={c.title} description={c.lede.slice(0, 158)} eyebrow="Compare" heading={c.title} lead={c.lede} crumbs={[{ label: c.title }]}>
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Side by side</h2>

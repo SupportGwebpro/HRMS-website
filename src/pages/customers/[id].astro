@@ -1,6 +1,7 @@
 ---
 // Customer story pages (sample data until real stories are approved). Copy: src/content/data/stories.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import stories from '@/content/data/stories.json';
 import products from '@/content/data/products.json';
 
@@ -11,9 +12,10 @@ const { s } = Astro.props;
 // hero scene per industry
 const ART: Record<string, string> = { Manufacturing: "gears", "IT services": "rack", Retail: "bag", Healthcare: "cross", Logistics: "truck", Hospitality: "bell" };
 const mods = products.filter(p => s.mods.includes(p.id));
+const hero = { title: s.co, tag: s.ind, quote: s.quote, items: s.metrics.map(m => ({ ic: 'pi-chart-line-up', t: m[0], s: m[1] })), foot: 'Sample data' };
 ---
 
-<InnerPage art={ART[s.ind] ?? "trophy"}
+<InnerPage art={false}
   title={`${s.co} customer story`}
   description={`${s.quote}`.slice(0, 158)}
   eyebrow={`${s.ind} · ${s.reg} · ${s.people} people`}
@@ -21,6 +23,7 @@ const mods = products.filter(p => s.mods.includes(p.id));
   lead={`“${s.quote}” ${s.who}, ${s.role}`}
   crumbs={[{ label: 'Customers', href: '/customers' }, { label: s.co }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <div class="stats rv" style={`--n:${s.metrics.length};margin-top:0`}>

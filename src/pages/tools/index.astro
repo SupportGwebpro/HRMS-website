@@ -1,12 +1,14 @@
 ---
 // Free tools hub. Tool list: src/content/data/tools.json. Each tool page: src/pages/tools/[id].astro
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import tools from '@/content/data/tools.json';
 
 const list = tools as [string, string, string, string, string][];
+const hero = { title: 'Free HR tools', tag: 'No sign-up', items: tools.map((x: any) => ({ ic: 'pi-wrench', t: x[1], s: x[4] })) };
 ---
 
-<InnerPage art="lens"
+<InnerPage art={false}
   title="Free HR tools"
   description="Free HR tools for teams in India, the US and Canada: public holiday calendar, leave policy builder, salary breakdown calculator and offer letter generator. No sign-up."
   eyebrow="Free tools"
@@ -14,6 +16,7 @@ const list = tools as [string, string, string, string, string][];
   lead="Practical tools for HR teams in India, the US and Canada. Use them as often as you like. Everything runs in your browser and nothing you type is sent to us."
   crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Free tools' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Pick a tool</h2>

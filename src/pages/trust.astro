@@ -1,5 +1,6 @@
 ---
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 
 const programs: [string, string, string][] = [
   ['SOC 2 Type II', 'Roadmap target', 'Independent audit of security controls, planned for the production launch.'],
@@ -15,9 +16,10 @@ const practices: [string, string][] = [
   ['Access control', 'Role-based permissions, single sign-on and audit logs for every change.'],
   ['Human approval', 'AI suggestions are never sent to employees without a person approving them.'],
 ];
+const hero = { title: 'How we protect data', tag: 'Security', items: practices.map(p => ({ ic: 'pi-shield-check', t: p[0], s: p[1] })) };
 ---
 
-<InnerPage art="shield"
+<InnerPage art={false}
   title="Trust and security"
   description="How ActyvateHR protects people data: data residency, encryption, access control, and our compliance roadmap for SOC 2, ISO 27001, DPDP, GDPR and PIPEDA."
   eyebrow="Trust center"
@@ -25,6 +27,7 @@ const practices: [string, string][] = [
   lead="Employee data is the most sensitive data a company holds. Here is how ActyvateHR handles it, and where we are on certifications."
   crumbs={[{ label: 'Company' }, { label: 'Trust and security' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">Security practices</h2>

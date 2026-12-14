@@ -1,6 +1,7 @@
 ---
 // One page per service. Copy: src/content/data/services.json
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import services from '@/content/data/services.json';
 import { faqSchema } from '@/helpers/structured-data';
 
@@ -12,9 +13,10 @@ const { s, id } = Astro.props as { s: Service; id: string };
 const others = Object.entries(services).filter(([k]) => k !== id);
 const faq = s.faq as [string, string][];
 const ART: Record<string, string> = { implementation: "rocket", "data-migration": "migrate", training: "cap", "premium-support": "buoy" };
+const hero = { title: 'Your plan', tag: s.name, items: (s.steps as [string, string][]).map(st => ({ ic: st[0].replace(/^Week\s*/i, 'W').slice(0, 3), t: st[1], s: st[0] })), btn: 'Talk to us' };
 ---
 
-<InnerPage art={ART[id] ?? "mark"}
+<InnerPage art={false}
   title={s.name}
   description={s.lede.slice(0, 158)}
   eyebrow={`Services · ${s.name}`}
@@ -23,6 +25,7 @@ const ART: Record<string, string> = { implementation: "rocket", "data-migration"
   crumbs={[{ label: 'Services', href: '/services' }, { label: s.name }]}
   jsonLd={faq.length ? [faqSchema(faq)] : []}
 >
+  <HeroCard slot="aside" {...hero} />
   <div slot="hero-actions" class="hero__ctas">
     <a class="btn btn--ink btn--lg" href="/book-demo">Plan my rollout<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
   </div>

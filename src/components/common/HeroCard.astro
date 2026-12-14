@@ -1,0 +1,46 @@
+---
+// Static product-style card for an inner page hero (InnerPage slot "aside", with art={false}).
+// Built from the page's own data, so the hero shows what the page is about instead of a 3D scene.
+// Same visual language as the product page previews (.vis / .sl in site.css).
+import Icon from '@/components/common/Icon.astro';
+
+export interface Item {
+  ic?: string;   // initials ("RK") or an icon id ("pi-check")
+  t: string;     // main line
+  s?: string;    // small second line
+  tag?: string;  // pill on the right
+}
+interface Props {
+  title: string;
+  tag?: string;
+  cap?: string;
+  items: Item[];
+  foot?: string;
+  btn?: string;
+  quote?: string;
+}
+const { title, tag, cap, items, foot, btn, quote } = Astro.props;
+---
+
+<div class="vis hcard" data-ui>
+  <div class="sl">
+    <div class="row"><b>{title}</b>{tag && <span class="tag">{tag}</span>}</div>
+    {quote && <blockquote class="hcard__quote">“{quote}”</blockquote>}
+    {cap && <p class="sl__cap">{cap}</p>}
+    <ol class="sl__list">
+      {items.map(it => (
+        <li>
+          {it.ic && <span class="sl__ava">{it.ic.startsWith('pi-') ? <Icon name={it.ic} size={16} /> : it.ic}</span>}
+          <div><b>{it.t}</b>{it.s && <small>{it.s}</small>}</div>
+          {it.tag && <span class="tag">{it.tag}</span>}
+        </li>
+      ))}
+    </ol>
+    {(foot || btn) && (
+      <div class="sl__foot">
+        {foot && <span><Icon name="pi-check-circle-fill" size={16} />{foot}</span>}
+        {btn && <span class="sl__btn">{btn}</span>}
+      </div>
+    )}
+  </div>
+</div>

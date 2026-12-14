@@ -1,20 +1,23 @@
 ---
 import InnerPage from '@/layouts/InnerPage.astro';
+import HeroCard from '@/components/common/HeroCard.astro';
 import solutions from '@/content/data/solutions.json';
 import compliance from '@/content/data/compliance.json';
 
 const entries = Object.entries(solutions);
 const groups = [...new Set(entries.map(([, s]) => s.group))];
+const hero = { title: 'Find your fit', tag: `${Object.keys(solutions).length} guides`, items: [...new Set(Object.values(solutions).map((x: any) => x.group))].map(g => ({ ic: 'pi-users-three', t: g, s: Object.values(solutions).filter((x: any) => x.group === g).map((x: any) => x.name).join(', ') })) };
 ---
 
-<InnerPage art="compass"
+<InnerPage art={false}
   title="Solutions"
   description="ActyvateHR for business owners, HR managers and department heads, for teams of every size, in manufacturing, IT services, retail and healthcare."
   eyebrow="Solutions"
-  heading="Built for the way your company runs."
-  lead="Pick your role, size or industry to see how teams like yours use ActyvateHR."
+  heading="See how ActyvateHR fits your team."
+  lead="Pick your role, company size or industry to see the problems we fix for teams like yours."
   crumbs={[{ label: 'Solutions' }]}
 >
+  <HeroCard slot="aside" {...hero} />
   {
     groups.map((g, gi) => (
       <section class={gi % 2 ? 'sheet' : 'sheet sheet--tone'}>
