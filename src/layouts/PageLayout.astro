@@ -18,7 +18,9 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <TrackingHead />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    {/* "js" enables entrance styles; "loaded" starts the hero entrance as soon as the HTML is parsed
+       (fonts get up to 250 ms), so the hero text never waits for the JS bundles to download. */}
+    <script is:inline>(function(d){d.classList.add("js");var done=0,go=function(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("loaded")})})};document.addEventListener("DOMContentLoaded",function(){(document.fonts?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,250)})]):Promise.resolve()).then(go)});setTimeout(go,1200)})(document.documentElement)</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#12325B" />
