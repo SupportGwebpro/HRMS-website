@@ -1,7 +1,8 @@
 [
  {
   "id": "hiring",
-  "name": "Hiring",
+  "slug": "ai-screening-candidate",
+  "name": "AI Screening Candidate",
   "m": "Hire",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
   "c": "c1",
@@ -61,7 +62,8 @@
  },
  {
   "id": "assessments",
-  "name": "Assessments",
+  "slug": "ai-candidate-assessment",
+  "name": "AI Candidate Assessment",
   "m": "Assess",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
   "c": "c2",
@@ -121,6 +123,7 @@
  },
  {
   "id": "attendance",
+  "slug": "attendance-and-leave",
   "name": "Attendance and leave",
   "m": "Attend",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
@@ -181,7 +184,8 @@
  },
  {
   "id": "reviews",
-  "name": "Performance reviews",
+  "slug": "performance-management-system",
+  "name": "Performance Management System",
   "m": "Review",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
   "c": "c4",
@@ -241,6 +245,7 @@
  },
  {
   "id": "growth",
+  "slug": "growth-paths",
   "name": "Growth paths",
   "m": "Grow",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plant\"/></svg>",
@@ -301,6 +306,7 @@
  },
  {
   "id": "assistant",
+  "slug": "ai-assistant",
   "name": "AI assistant",
   "m": "Assistant",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",

@@ -33,7 +33,7 @@ const mods = products.filter(p => s.mods.includes(p.id));
       <div class="split__side">
         <span class="mono eyebrow">Modules used</span>
         <div class="grid" style="margin-top:20px">
-          {mods.map(p => <a class="row-link" href={`/product/${p.id}/`}><b>{p.name}</b><span>→</span></a>)}
+          {mods.map(p => <a class="row-link" href={`/${p.slug}/`}><b>{p.name}</b><span>→</span></a>)}
         </div>
         <p class="card-note" style="margin-top:20px">Company, people and figures are sample data.</p>
       </div>

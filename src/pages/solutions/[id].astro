@@ -62,7 +62,7 @@ const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "
       <div class="grid grid--3">
         {
           mods.map(p => (
-            <a class="pcard rv" href={`/product/${p.id}/`}>
+            <a class="pcard rv" href={`/${p.slug}/`}>
               <span class="tile-ic" set:html={p.ic} />
               <h3>{p.name}</h3>
               <p>{p.h}</p>

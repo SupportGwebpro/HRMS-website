@@ -1,7 +1,7 @@
 // Product pages and the products overview.
 // Scene contract and shared helpers: ./kit.js
 // Each scene runs a short cause-and-effect loop. Loops are phase-shifted (OFF) so the still frame
-// at t = 1.2 (reduced motion) lands on the payoff. On /product/[id]/ pages a card covers the lower
+// at t = 1.2 (reduced motion) lands on the payoff. On product pages a card covers the lower
 // left, so every scene keeps its focal action in the upper / right part of the composition.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';

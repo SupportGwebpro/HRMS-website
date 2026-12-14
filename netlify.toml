@@ -19,3 +19,39 @@
 #   from = "/old-page/"
 #   to = "/new-page/"
 #   status = 301
+
+# Product pages moved from /product/<id>/ to the top level (Dec 2026); /product/ itself was removed.
+[[redirects]]
+  from = "/product/hiring/"
+  to = "/ai-screening-candidate/"
+  status = 301
+
+[[redirects]]
+  from = "/product/assessments/"
+  to = "/ai-candidate-assessment/"
+  status = 301
+
+[[redirects]]
+  from = "/product/attendance/"
+  to = "/attendance-and-leave/"
+  status = 301
+
+[[redirects]]
+  from = "/product/reviews/"
+  to = "/performance-management-system/"
+  status = 301
+
+[[redirects]]
+  from = "/product/growth/"
+  to = "/growth-paths/"
+  status = 301
+
+[[redirects]]
+  from = "/product/assistant/"
+  to = "/ai-assistant/"
+  status = 301
+
+[[redirects]]
+  from = "/product/"
+  to = "/"
+  status = 301

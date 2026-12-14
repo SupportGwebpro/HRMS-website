@@ -34,13 +34,9 @@ const solutionGroup = (group: string): NavItem[] =>
       return { label: m ? m[1] : s.name, desc: m ? `${m[2]} people` : undefined, href: `/solutions/${id}/`, icon: id === 'owners' ? 'pi-briefcase' : iconId(s.ic) }; // owners and mid-size share an icon in the data
     });
 
-// Products shown in the menu, in order, with menu labels. Other modules keep their pages but are not linked here.
-const MENU_PRODUCTS: Record<string, string> = {
-  hiring: 'AI Screening Candidate',
-  assessments: 'AI Candidate Assessment',
-  attendance: 'Attendance and leave',
-  reviews: 'Performance Management System',
-};
+// Products shown in the menu, in order. Other modules keep their pages but are not linked here.
+// Names and URL slugs live in src/content/data/products.json.
+const MENU_PRODUCTS = ['hiring', 'assessments', 'attendance', 'reviews'];
 
 export const NAV: NavMenu[] = [
   {
@@ -49,9 +45,9 @@ export const NAV: NavMenu[] = [
     groups: [
       {
         heading: 'The platform',
-        items: Object.entries(MENU_PRODUCTS).map(([id, label]) => {
+        items: MENU_PRODUCTS.map(id => {
           const p = products.find(x => x.id === id)!;
-          return { label, href: `/product/${p.id}/`, desc: p.h, icon: iconId(p.ic) };
+          return { label: p.name, href: `/${p.slug}/`, desc: p.h, icon: iconId(p.ic) };
         }),
       },
     ],

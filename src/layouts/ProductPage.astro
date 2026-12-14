@@ -1,13 +1,14 @@
 ---
-// One page per product module. Copy lives in src/content/data/products.json.
+// Product module page. Each product has a top-level page in src/pages (e.g. ai-screening-candidate.astro)
+// that renders this with its id. Copy and URL slug live in src/content/data/products.json.
 import InnerPage from '@/layouts/InnerPage.astro';
 import products from '@/content/data/products.json';
 import stories from '@/content/data/stories.json';
 
-export function getStaticPaths() {
-  return products.map(p => ({ params: { id: p.id }, props: { p } }));
+interface Props {
+  id: string;
 }
-const { p } = Astro.props;
+const p = products.find(x => x.id === Astro.props.id)!;
 const others = products.filter(x => x.id !== p.id);
 const story = stories.find(s => s.mods.includes(p.id));
 const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard", attendance: "clock", reviews: "stars", growth: "stairs", assistant: "chat" };
@@ -19,7 +20,7 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
   eyebrow={`Product · ${p.name}`}
   heading={p.h}
   lead={p.lede}
-  crumbs={[{ label: 'Products', href: '/product/' }, { label: p.name }]}
+  crumbs={[{ label: p.name }]}
 >
   <div slot="hero-actions" class="hero__ctas">
     <a class="btn btn--ink btn--lg" href="/book-demo/">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
@@ -100,7 +101,7 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
       <div class="grid grid--3">
         {
           others.map(o => (
-            <a class="pcard rv" href={`/product/${o.id}/`}>
+            <a class="pcard rv" href={`/${o.slug}/`}>
               <span class="tile-ic" set:html={o.ic} />
               <h3>{o.name}</h3>
               <p>{o.h}</p>

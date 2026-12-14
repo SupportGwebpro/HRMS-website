@@ -133,32 +133,28 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Privacy notice | ActyvateHR",
     description: "Privacy notice for the ActyvateHR website.",
   },
-  "/product/": {
-    title: "Products | ActyvateHR",
-    description: "Hiring, assessments, attendance and leave, performance reviews, growth paths and an AI assistant, all on one employee record.",
-  },
-  "/product/assessments/": {
-    title: "Assessments software | ActyvateHR",
+  "/ai-candidate-assessment/": {
+    title: "AI Candidate Assessment software | ActyvateHR",
     description: "Fair skill checks, scored the same way for everyone. Role-based tests and structured interviews give every candidate and employee the same chance, and the sco",
   },
-  "/product/assistant/": {
+  "/ai-assistant/": {
     title: "AI assistant software | ActyvateHR",
     description: "Ask in plain words. Approve the next step. The assistant reads across every module, answers within each person's access and drafts actions that wait for a hum",
   },
-  "/product/attendance/": {
+  "/attendance-and-leave/": {
     title: "Attendance and leave software | ActyvateHR",
     description: "Shifts, leave and holidays that payroll can trust. Check in from a phone, apply leave in seconds and send clean attendance data to payroll in India, the US or",
   },
-  "/product/growth/": {
+  "/growth-paths/": {
     title: "Growth paths software | ActyvateHR",
     description: "Show every person where they can go next. Career paths, skill gaps and learning plans live on the same record, so growth conversations start with facts.",
   },
-  "/product/hiring/": {
-    title: "Hiring software | ActyvateHR",
+  "/ai-screening-candidate/": {
+    title: "AI Screening Candidate software | ActyvateHR",
     description: "Hire the right person, then hand them a ready record. Post a role once, screen candidates together and turn an accepted offer into an employee record without ",
   },
-  "/product/reviews/": {
-    title: "Performance reviews software | ActyvateHR",
+  "/performance-management-system/": {
+    title: "Performance Management System software | ActyvateHR",
     description: "Reviews that arrive already written. Goals, check-ins and peer notes collect through the quarter, so managers open the cycle with the evidence in front of the",
   },
   "/resources/": {
