@@ -69,7 +69,8 @@ How it fits together:
   10 weekdays ahead, at least 4 hours' notice. Change the constants at the top of the script.
 - `netlify/functions/demo-slots.mjs` and `demo-book.mjs`: the site calls these; they call the script with the secret.
 - Booking log: every booking attempt (booked or conflict) is added to the sheet **ActyvateHR demo bookings** in the sales
-  account's Drive. The script creates it on the first booking; to use an existing sheet, put its ID in `LOG_SHEET_ID`.
+  account's Drive. The script creates it on the first booking. To use an existing sheet, put its ID in `LOG_SHEET_ID`
+  (the part of its URL between `/d/` and `/edit`); rows then go to a **Bookings** tab in that sheet, created if missing.
 - On submit the slot is checked again. If it was just taken, the visitor is asked to pick another time.
 - If the scheduler is not set up or does not answer, the widget offers the same hours and the lead is stored with
   `scheduled: no`, so sales confirms by hand.

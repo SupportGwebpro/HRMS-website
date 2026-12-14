@@ -20,7 +20,7 @@ const DAY_END = 22;                               // last slot ends 22:00
 const SLOT_MIN = 30;                              // meeting length and slot step, minutes
 const DAYS_AHEAD = 10;                            // weekdays offered
 const MIN_NOTICE_H = 4;                           // no slots sooner than this many hours from now
-const LOG_SHEET_ID = '';                          // optional: ID of an existing sheet for the booking log
+const LOG_SHEET_ID = '';                          // optional: ID of an existing sheet; bookings go to its "Bookings" tab
 
 function doPost(e) {
   let body;
@@ -142,7 +142,11 @@ const LOG_HEAD = ['logged_at', 'status', 'slot_ist', 'name', 'email', 'company',
 function logSheet() {
   const props = PropertiesService.getScriptProperties();
   const id = LOG_SHEET_ID || props.getProperty('LOG_SHEET_ID');
-  if (id) return SpreadsheetApp.openById(id).getSheets()[0];
+  if (id) {
+    // existing sheet: write to its "Bookings" tab, created if missing, so other tabs stay untouched
+    const ss = SpreadsheetApp.openById(id);
+    return ss.getSheetByName('Bookings') || ss.insertSheet('Bookings');
+  }
   const ss = SpreadsheetApp.create('ActyvateHR demo bookings');
   props.setProperty('LOG_SHEET_ID', ss.getId());
   const sh = ss.getSheets()[0];
