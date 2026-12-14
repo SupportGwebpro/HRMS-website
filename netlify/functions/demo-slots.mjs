@@ -1,6 +1,6 @@
 // GET /.netlify/functions/demo-slots
 // Open demo times from the sales calendar, via the demo scheduler Apps Script (apps-script/demo-scheduler.gs).
-// Called by the booking widget (src/animations/site.js). The script URL and secret stay server-side.
+// Called by the booking widget (src/animations/booking.js). The script URL and secret stay server-side.
 //
 // Environment variables (scope: Functions): SCHEDULER_URL (Apps Script web app, ends in /exec), SCHEDULER_SECRET.
 // Without them it answers 503 and the widget falls back to manual confirmation.

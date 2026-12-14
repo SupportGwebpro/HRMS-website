@@ -55,7 +55,7 @@ export const NAV: NavMenu[] = [
         }),
       },
     ],
-    feature: { heading: 'Talk to ActyvateHR', text: 'The voice guide explains every module and answers out loud.', cta: 'Book a demo', href: '/#book' },
+    feature: { heading: 'Talk to ActyvateHR', text: 'The voice guide explains every module and answers out loud.', cta: 'Book a demo', href: '/book-demo/' },
   },
   {
     key: 'solutions',

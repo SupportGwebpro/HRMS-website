@@ -1,7 +1,7 @@
 // POST /.netlify/functions/demo-book
 // Books a demo on the sales calendar via the demo scheduler Apps Script (apps-script/demo-scheduler.gs):
 // a Google Meet event, calendar invites to the lead and the sales inbox, and a confirmation email.
-// Called by the booking widget (src/animations/site.js) before it sends the Netlify form "book-demo".
+// Called by the booking widget (src/animations/booking.js) before it sends the Netlify form "book-demo".
 //
 // Responses: 200 {ok, meet, start} | 409 {conflict} slot no longer free | 400 bad input | 503 not configured | 502 error.
 // Environment variables (scope: Functions): SCHEDULER_URL, SCHEDULER_SECRET.

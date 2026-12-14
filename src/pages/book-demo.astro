@@ -1,0 +1,22 @@
+---
+// Book a demo: the booking widget on its own page, visible without scrolling. Every "Book a demo" button links here.
+// The home page keeps the same section at the bottom (components/sections/BookDemo.astro).
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import BookDemo from '@/components/sections/BookDemo.astro';
+import { breadcrumbSchema } from '@/helpers/structured-data';
+
+const trail = [{ label: 'Home', href: '/' }, { label: 'Book a demo' }];
+---
+
+<SiteLayout
+  title="Book a 30-minute demo"
+  description="Book a 30-minute ActyvateHR demo. Pick the modules, choose a time that suits you, and we send the meeting link and a calendar invite."
+  jsonLd={[breadcrumbSchema(Astro.site!, trail, Astro.url.pathname)]}
+>
+  <main id="top" class="page">
+    <div class="wrap book-page__crumb">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a demo</span></nav>
+    </div>
+    <BookDemo heading="Book a 30-minute demo." standalone />
+  </main>
+</SiteLayout>

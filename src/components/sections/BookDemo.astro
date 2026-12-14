@@ -1,13 +1,20 @@
 ---
 import TextBlurReveal from '@/components/islands/TextBlurReveal';
-// Ported from the design file. Edit copy here.
+// Demo booking: agenda plus the three-step widget (src/animations/booking.js).
+// Used at the bottom of the home page and on /book-demo/. Edit copy here.
+interface Props {
+  heading?: string;
+  standalone?: boolean; // on /book-demo/ the heading is the page h1 and the section is not a stacked sheet
+}
+const { heading = 'Want to switch? Book a demo.', standalone = false } = Astro.props;
+const H = standalone ? 'h1' : 'h2';
 ---
 
-  <section class="sheet" id="book" aria-labelledby="bk-h">
-    <div class="wrap sec">
+  <section class={standalone ? 'book-page' : 'sheet'} id="book" aria-labelledby="bk-h">
+    <div class={standalone ? 'wrap sec-sm' : 'wrap sec'}>
       <div class="book">
         <div class="rv">
-          <h2 class="h2" id="bk-h"><TextBlurReveal client:visible={{ rootMargin: '300px' }} text="Want to switch? Book a demo." /></h2>
+          <H class="h2" id="bk-h"><TextBlurReveal client:visible={{ rootMargin: '300px' }} text={heading} /></H>
           <p class="lead">Thirty minutes with your setup, your policies and your headcount. You leave with a go-live plan and a written price.</p>
           <ol class="agenda">
             <li><time>0–5 min</time><div><strong>Your setup today</strong><span>The tools, the gaps, the reports you rebuild.</span></div></li>
@@ -19,3 +26,9 @@ import TextBlurReveal from '@/components/islands/TextBlurReveal';
       </div>
     </div>
   </section>
+
+<script>
+  import { initBooking } from '@/animations/booking.js';
+  const bm = document.getElementById('bookMount');
+  if (bm) initBooking(bm);
+</script>

@@ -60,6 +60,11 @@
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
 .crumb a{text-decoration:none;transition:color .2s}.crumb a:hover{color:var(--ink)}
 .crumb span[aria-hidden]{opacity:.45}
+.book-page__crumb{padding-top:clamp(28px,4vw,48px)}
+.book-page{position:relative;z-index:5}
+.book-page .sec-sm{padding-top:clamp(20px,3vw,36px)}
+/* phones and tablets: heading, then the form, then the agenda */
+@media (max-width:900px){.book-page .book>div:first-child{display:contents}.book-page .book .agenda{order:2;margin-top:0}.book-page .book{row-gap:24px}.book-page .book .lead{margin-top:0}}
 .crumb [aria-current]{color:var(--ink);font-weight:500}
 .page-hero .eyebrow{margin-top:28px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--tone);color:var(--ink);
   box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(15,36,64,.25)}
