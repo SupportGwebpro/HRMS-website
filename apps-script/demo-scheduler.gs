@@ -3,6 +3,8 @@
 // Runs as the SALES Google account. That account's primary calendar is the source of truth:
 // open times are read from it, and each booking creates an event on it with a Google Meet link,
 // invites the lead, SALES_INBOX and MANAGER_EMAIL, and emails the lead a confirmation with the link.
+// Every booking attempt is logged to the sheet "ActyvateHR demo bookings" in this account's Drive
+// (created on the first booking; set LOG_SHEET_ID to use an existing sheet instead).
 //
 // Called only by the site's Netlify functions (netlify/functions/demo-slots.mjs and demo-book.mjs),
 // never by browsers. Setup steps: docs/FORMS.md, section "Demo scheduler".
@@ -18,6 +20,7 @@ const DAY_END = 22;                               // last slot ends 22:00
 const SLOT_MIN = 30;                              // meeting length and slot step, minutes
 const DAYS_AHEAD = 10;                            // weekdays offered
 const MIN_NOTICE_H = 4;                           // no slots sooner than this many hours from now
+const LOG_SHEET_ID = '';                          // optional: ID of an existing sheet for the booking log
 
 function doPost(e) {
   let body;
@@ -71,13 +74,13 @@ function book(l) {
   const email = String(l.email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { error: 'email' };
   const start = new Date(l.slot);
-  if (isNaN(start) || !allSlots().some(s => s.getTime() === start.getTime())) return { conflict: true };
+  if (isNaN(start) || !allSlots().some(s => s.getTime() === start.getTime())) { logBooking(l, 'conflict: not an open slot'); return { conflict: true }; }
   const end = new Date(start.getTime() + SLOT_MIN * 60e3);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000); // two visitors booking at once cannot both get the same slot
   try {
-    if (overlaps(start, busy(start, end))) return { conflict: true };
+    if (overlaps(start, busy(start, end))) { logBooking(l, 'conflict: slot taken'); return { conflict: true }; }
     const name = clip(l.name, 80), company = clip(l.company, 120);
     // lead, sales and manager; the organizer (this account) is on the event already. Duplicates are skipped.
     const attendees = [{ email, displayName: name || undefined }];
@@ -100,6 +103,7 @@ function book(l) {
     }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' }); // sendUpdates: Google emails the invite, which adds it to the lead's calendar
     const meet = ev.hangoutLink || ((ev.conferenceData && ev.conferenceData.entryPoints) || []).map(p => p.uri).find(u => /meet\.google/.test(u)) || '';
     confirm(email, name, start, meet, validTz(l.tz));
+    logBooking(l, 'booked', meet, ev.id);
     return { ok: true, meet, start: start.toISOString(), event: ev.id };
   } finally {
     lock.releaseLock();
@@ -131,3 +135,36 @@ function validTz(tz) {
 }
 const clip = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- Booking log ----------
+const LOG_HEAD = ['logged_at', 'status', 'slot_ist', 'name', 'email', 'company', 'company_size', 'region', 'modules', 'lead_tz', 'meet_link', 'event_id'];
+
+function logSheet() {
+  const props = PropertiesService.getScriptProperties();
+  const id = LOG_SHEET_ID || props.getProperty('LOG_SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id).getSheets()[0];
+  const ss = SpreadsheetApp.create('ActyvateHR demo bookings');
+  props.setProperty('LOG_SHEET_ID', ss.getId());
+  const sh = ss.getSheets()[0];
+  sh.setName('Bookings');
+  sh.appendRow(LOG_HEAD);
+  sh.setFrozenRows(1);
+  return sh;
+}
+
+// Never lets a logging problem stop a booking.
+function logBooking(l, status, meet, eventId) {
+  try {
+    const sh = logSheet();
+    if (sh.getLastRow() === 0) sh.appendRow(LOG_HEAD);
+    const slot = new Date(l.slot);
+    sh.appendRow([
+      new Date(), status,
+      isNaN(slot) ? String(l.slot || '') : Utilities.formatDate(slot, TZ, 'yyyy-MM-dd HH:mm'),
+      clip(l.name, 80), clip(l.email, 120), clip(l.company, 120), clip(l.company_size, 40),
+      clip(l.region, 60), clip(l.modules, 200), clip(l.tz, 60), meet || '', eventId || '',
+    ]);
+  } catch (e) {
+    console.error('booking log failed: ' + e);
+  }
+}

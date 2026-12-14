@@ -68,6 +68,8 @@ How it fits together:
 - `apps-script/demo-scheduler.gs`: Apps Script web app in the sales account. Hours: weekdays 10:00 to 22:00 IST, 30-minute slots,
   10 weekdays ahead, at least 4 hours' notice. Change the constants at the top of the script.
 - `netlify/functions/demo-slots.mjs` and `demo-book.mjs`: the site calls these; they call the script with the secret.
+- Booking log: every booking attempt (booked or conflict) is added to the sheet **ActyvateHR demo bookings** in the sales
+  account's Drive. The script creates it on the first booking; to use an existing sheet, put its ID in `LOG_SHEET_ID`.
 - On submit the slot is checked again. If it was just taken, the visitor is asked to pick another time.
 - If the scheduler is not set up or does not answer, the widget offers the same hours and the lead is stored with
   `scheduled: no`, so sales confirms by hand.
@@ -80,7 +82,7 @@ Setup, signed in to the **sales** Google account:
 5. In Netlify, add `SCHEDULER_URL` (the URL) and `SCHEDULER_SECRET` (the same string), scope Functions, then redeploy.
 6. Book a test demo on the live site with your own email. Check the invite, the Meet link, the sales calendar and the sheet row.
 
-After editing the script, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same.
+After editing the script, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same. If Google asks to authorize again (for example after the booking log added Sheets access), approve it.
 
 ## Adding a field or a form
 1. Add the field name to the right form in `NetlifyForms.astro`. Netlify drops fields it hasn't seen.
