@@ -291,7 +291,7 @@ function merge() {
   const mWhite = gloss(WHITE), mSky = gloss(SKY), mNavy = gloss(NAVY), mBlue = gloss(BLUE);
   const tileMat = [mWhite, mSky, mNavy, mSky, mWhite];
   const dotGeo = new THREE.SphereGeometry(0.026, 16, 16);
-  // five separate tools, each with its own icon: people, leave calendar, payroll coin, attendance clock, reviews chart
+  // five separate tools, each with its own icon: people, leave calendar, coin, attendance clock, reviews chart
   const icons = [
     () => {
       const p = avatar(0.045, NAVY);

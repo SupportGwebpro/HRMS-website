@@ -50,32 +50,32 @@
  [
   "quickbooks",
   "QuickBooks",
-  "Accounting and payroll",
-  "Send approved expenses and payroll journals."
+  "Accounting",
+  "Send approved expenses and cost centres."
  ],
  [
   "xero",
   "Xero",
-  "Accounting and payroll",
-  "Payroll journals and employee cost centres."
+  "Accounting",
+  "Employee cost centres and month-end exports."
  ],
  [
   "tally",
   "Tally",
-  "Accounting and payroll",
-  "Payroll-ready exports for Tally users in India."
+  "Accounting",
+  "Month-end attendance exports for Tally users in India."
  ],
  [
   "zoho-books",
   "Zoho Books",
-  "Accounting and payroll",
-  "Sync cost centres and payroll journals."
+  "Accounting",
+  "Sync employee cost centres."
  ],
  [
   "adp",
   "ADP",
-  "Accounting and payroll",
-  "Attendance and leave exports for ADP payroll."
+  "Accounting",
+  "Attendance and leave exports for ADP."
  ],
  [
   "linkedin-jobs",

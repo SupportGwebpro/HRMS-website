@@ -11,7 +11,7 @@ export type PageMeta = { title?: string; description?: string };
 export const PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "ActyvateHR — The complete AI HRMS",
-    description: "ActyvateHR is the AI HRMS that screens candidates, scores assessments, tracks attendance, drafts reviews and prepares payroll. Your team approves every step.",
+    description: "ActyvateHR is the AI HRMS that screens candidates, scores assessments, tracks attendance and leave, and drafts 360° reviews. Your team approves every step.",
   },
   "/about": {
     title: "About us | ActyvateHR",
@@ -31,7 +31,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/blog/five-logins-cost": {
     title: "What five HR logins really cost a 200-person company | ActyvateHR",
-    description: "A plain look at the hours lost when hiring, attendance, reviews and payroll live in separate tools.",
+    description: "A plain look at the hours lost when hiring, attendance, leave and reviews live in separate tools.",
   },
   "/blog/leave-policy-checklist": {
     title: "A leave policy checklist for teams in India, the US and Canada | ActyvateHR",
@@ -51,7 +51,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/changelog": {
     title: "Product updates | ActyvateHR",
-    description: "What is new in ActyvateHR: every improvement to hiring, attendance, reviews, payroll exports and the AI assistant, as it ships.",
+    description: "What is new in ActyvateHR: every improvement to hiring, assessments, attendance, reviews and the AI assistant, as it ships.",
   },
   "/compare/legacy-hrms": {
     title: "ActyvateHR vs a legacy HRMS | ActyvateHR",
@@ -62,15 +62,15 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "Spreadsheets are free and flexible until they become the HR system. Here is where they break and what changes when you switch.",
   },
   "/compliance/canada": {
-    title: "HR and payroll compliance in Canada | ActyvateHR",
+    title: "HR compliance in Canada | ActyvateHR",
     description: "Federal source deductions plus provincial employment standards that differ by location.",
   },
   "/compliance/india": {
-    title: "HR and payroll compliance in India | ActyvateHR",
+    title: "HR compliance in India | ActyvateHR",
     description: "The recurring statutory items Indian employers track, and how ActyvateHR keeps them on schedule.",
   },
   "/compliance/united-states": {
-    title: "HR and payroll compliance in the United States | ActyvateHR",
+    title: "HR compliance in the United States | ActyvateHR",
     description: "Federal basics every US employer tracks, plus the state rules that change by location.",
   },
   "/contact": {
@@ -83,7 +83,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/customers": {
     title: "Customers | ActyvateHR",
-    description: "How teams in manufacturing, IT services, retail and healthcare folded hiring, attendance, reviews and payroll prep into ActyvateHR.",
+    description: "How teams in manufacturing, IT services, retail and healthcare folded hiring, attendance and reviews into ActyvateHR.",
   },
   "/customers/kestrel-health": {
     title: "Kestrel Health customer story | ActyvateHR",
@@ -95,7 +95,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/customers/nashik-precision": {
     title: "Nashik Precision customer story | ActyvateHR",
-    description: "Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and payroll just matches.",
+    description: "Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and attendance just matches.",
   },
   "/customers/northbay-systems": {
     title: "Northbay Systems customer story | ActyvateHR",
@@ -107,11 +107,11 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/customers/velora-logistics": {
     title: "Velora Logistics customer story | ActyvateHR",
-    description: "Drivers check in from the depot app and overtime is visible the same day, not after payroll closes.",
+    description: "Drivers check in from the depot app and overtime is visible the same day, not after the month closes.",
   },
   "/help": {
     title: "Help center | ActyvateHR",
-    description: "Answers to common questions about setting up and using ActyvateHR: importing employees, leave, attendance, reviews and payroll exports.",
+    description: "Answers to common questions about setting up and using ActyvateHR: importing employees, leave, attendance, reviews and exports.",
   },
   "/integrations": {
     title: "Integrations | ActyvateHR",
@@ -119,7 +119,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/partners": {
     title: "Partner program | ActyvateHR",
-    description: "Partner with ActyvateHR: for HR consultants, payroll firms and advisors in India, the US and Canada.",
+    description: "Partner with ActyvateHR: for HR consultants, accountants and advisors in India, the US and Canada.",
   },
   "/press": {
     title: "Press | ActyvateHR",
@@ -143,7 +143,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/attendance-and-leave": {
     title: "Attendance and Leave Management Software India | ActyvateHR",
-    description: "Mobile and biometric check-in, geo-fencing, leave rules by state and an HR Copilot that chases gaps, so payroll gets clean attendance every month.",
+    description: "Mobile and biometric check-in, geo-fencing, leave rules by state and an HR Copilot that chases gaps, so every month closes with clean attendance.",
   },
   "/growth-paths": {
     title: "Growth paths software | ActyvateHR",
@@ -163,7 +163,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/services": {
     title: "Services | ActyvateHR",
-    description: "Implementation, data migration, payroll setup, training and premium support from the ActyvateHR team. Most teams go live in 3 to 4 weeks.",
+    description: "Implementation, data migration, training and premium support from the ActyvateHR team. Most teams go live in 3 to 4 weeks.",
   },
   "/services/data-migration": {
     title: "Data migration | ActyvateHR",
@@ -172,10 +172,6 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/services/implementation": {
     title: "Implementation | ActyvateHR",
     description: "A named implementation specialist configures ActyvateHR with your policies, workflows and roles, then goes live with you.",
-  },
-  "/services/payroll-setup": {
-    title: "Payroll setup | ActyvateHR",
-    description: "We configure statutory fields, pay components and exports for India, the United States and Canada so your payroll provider receives clean data.",
   },
   "/services/premium-support": {
     title: "Premium support | ActyvateHR",
@@ -211,7 +207,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/solutions/manufacturing": {
     title: "ActyvateHR for manufacturing | ActyvateHR",
-    description: "Plant attendance, shift swaps and certifications tracked per person, ready for payroll.",
+    description: "Plant attendance, shift swaps and certifications tracked per person, ready for month-end.",
   },
   "/solutions/mid-size": {
     title: "ActyvateHR for mid-size (100 to 1,000) | ActyvateHR",
@@ -251,7 +247,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/tools/salary": {
     title: "Salary breakdown calculator | ActyvateHR",
-    description: "Free salary breakdown calculator: split an Indian CTC into basic, HRA, PF and in-hand pay, or see US payroll taxes and Canadian pay per period. An estimate, not tax advice.",
+    description: "Free salary breakdown calculator: split an Indian CTC into basic, HRA, PF and in-hand pay, or see US tax withholding and Canadian pay per period. An estimate, not tax advice.",
   },
   "/trust": {
     title: "Trust and security | ActyvateHR",

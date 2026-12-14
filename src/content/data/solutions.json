@@ -212,7 +212,7 @@
    ],
    [
     "Tools stop talking",
-    "Payroll, hiring and reviews drift apart as the company grows."
+    "Hiring, attendance and reviews drift apart as the company grows."
    ]
   ],
   "helps": [
@@ -229,7 +229,7 @@
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-plugs-connected\"/></svg>",
     "Integrations",
-    "Sync with payroll, accounting and chat tools."
+    "Sync with accounting, calendar and chat tools."
    ]
   ],
   "mods": [
@@ -302,11 +302,11 @@
   "c": "c1",
   "title": "Shifts, overtime and safety records on one floor plan.",
   "name": "Manufacturing",
-  "lede": "Plant attendance, shift swaps and certifications tracked per person, ready for payroll.",
+  "lede": "Plant attendance, shift swaps and certifications tracked per person, ready for month-end.",
   "pains": [
    [
     "Shift swaps on chat apps",
-    "Swaps agreed in messages never reach payroll."
+    "Swaps agreed in messages never reach the record."
    ],
    [
     "Overtime surprises",
@@ -326,7 +326,7 @@
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrows-left-right\"/></svg>",
     "Approved swaps",
-    "Supervisors approve swaps and payroll matches."
+    "Supervisors approve swaps and the record matches."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-certificate\"/></svg>",
@@ -341,7 +341,7 @@
   ],
   "stat": [
    "-62%",
-   "payroll corrections (sample)"
+   "attendance corrections (sample)"
   ],
   "story": "nashik-precision"
  },

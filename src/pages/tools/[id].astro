@@ -37,7 +37,7 @@ const meta: Record<string, { art: string; seo: string; eyebrow: string; heading:
   },
   salary: {
     art: 'coins',
-    seo: 'Free salary breakdown calculator: split an Indian CTC into basic, HRA, PF and in-hand pay, or see US payroll taxes and Canadian pay per period. An estimate, not tax advice.',
+    seo: 'Free salary breakdown calculator: split an Indian CTC into basic, HRA, PF and in-hand pay, or see US tax withholding and Canadian pay per period. An estimate, not tax advice.',
     eyebrow: 'Free tool · Salary',
     heading: 'Salary breakdown calculator',
     lead: 'An estimate of how a salary splits into components and deductions. Not tax advice.',
@@ -67,7 +67,7 @@ const m = meta[id];
   heading={m.heading}
   lead={m.lead}
   crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Free tools', href: '/tools' }, { label: title }]}
-  cta={{ heading: 'Want this built into your HR system?', text: 'ActyvateHR handles leave, attendance, payroll exports and offer letters in one place.' }}
+  cta={{ heading: 'Want this built into your HR system?', text: 'ActyvateHR handles leave, attendance, reviews and offer letters in one place.' }}
 >
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm" data-tool={id}>
@@ -120,7 +120,7 @@ const m = meta[id];
           {id === 'salary' && (
             <form class="tform" id="toolForm" novalidate>
               <div class="tf"><label for="f-country">Country</label>
-                <select id="f-country" name="country"><option value="IN">India (CTC breakdown)</option><option value="US">United States (payroll taxes)</option><option value="CA">Canada (pay per period)</option></select></div>
+                <select id="f-country" name="country"><option value="IN">India (CTC breakdown)</option><option value="US">United States (tax withholding)</option><option value="CA">Canada (pay per period)</option></select></div>
               <div class="tf"><label for="f-amount" id="amtL">Annual CTC (₹)</label><input type="number" id="f-amount" name="amount" value="1200000" min="0" step="1000" inputmode="numeric" /></div>
               <div data-for="IN" class="tform">
                 <div class="row">

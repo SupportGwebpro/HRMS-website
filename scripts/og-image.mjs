@@ -49,7 +49,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <circle cx="1010" cy="150" r="150" fill="none" stroke="#A9DDFB" stroke-opacity=".28" stroke-width="2"/>
   <g transform="translate(${90 - 12 * LOGO_K} ${96 - 22 * LOGO_K}) scale(${LOGO_K})">${logo('#FFFFFF', '#00A3F9')}</g>
   <text x="90" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="700" fill="#FFFFFF">The complete AI HRMS</text>
-  <text x="90" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#A9DDFB">Hiring, attendance, reviews and payroll in one system.</text>
+  <text x="90" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#A9DDFB">Hiring, assessments, attendance and reviews in one system.</text>
   <rect x="90" y="480" width="250" height="64" rx="32" fill="#00A3F9"/>
   <text x="215" y="521" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">Book a demo</text>
 </svg>`;

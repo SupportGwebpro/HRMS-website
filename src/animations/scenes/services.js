@@ -262,7 +262,7 @@ function migrate() {
   };
 }
 
-// Payroll setup: coins stack into tall columns, one per salary component, while each payslip line fills to match.
+// Coins stack into tall columns while each line of the sheet fills to match.
 function coins() {
   const P = 8, OFF = 4.2, D = -0.85; // still frame: chart built, total ticked
   const H = [8, 6, 5, 3], X = [-1.1, -0.52, 0.06, 0.64], Z = 0.32, PITCH = 0.11, TH = 0.1;
@@ -291,7 +291,7 @@ function coins() {
   }
   const last = n - 1;
 
-  // upright payslip behind and to the right of the chart
+  // upright sheet behind and to the right of the chart
   const card = group(box(1.25, 1.55, 0.07, WHITE, 0.07));
   const head = box(0.42, 0.08, 0.02, NAVY, 0.03);
   head.position.set(-0.22, 0.6, 0.045);

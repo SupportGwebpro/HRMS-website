@@ -1,7 +1,7 @@
 {
  "india": {
   "code": "IN",
-  "title": "HR and payroll compliance in India",
+  "title": "HR compliance in India",
   "lede": "The recurring statutory items Indian employers track, and how ActyvateHR keeps them on schedule.",
   "sec": [
    [
@@ -81,11 +81,11 @@
  },
  "united-states": {
   "code": "US",
-  "title": "HR and payroll compliance in the United States",
+  "title": "HR compliance in the United States",
   "lede": "Federal basics every US employer tracks, plus the state rules that change by location.",
   "sec": [
    [
-    "Payroll taxes",
+    "Employment taxes",
     [
      [
       "FICA",
@@ -157,7 +157,7 @@
  },
  "canada": {
   "code": "CA",
-  "title": "HR and payroll compliance in Canada",
+  "title": "HR compliance in Canada",
   "lede": "Federal source deductions plus provincial employment standards that differ by location.",
   "sec": [
    [

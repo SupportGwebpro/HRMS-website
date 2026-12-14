@@ -6,11 +6,11 @@
   "date": "2026-09-18",
   "read": 6,
   "mod": "All",
-  "sum": "A plain look at the hours lost when hiring, attendance, reviews and payroll live in separate tools.",
+  "sum": "A plain look at the hours lost when hiring, attendance, leave and reviews live in separate tools.",
   "body": [
    [
     "p",
-    "Most growing companies do not choose to run HR on five tools. It happens one problem at a time: a hiring tool when recruiting picks up, a biometric system for attendance, a spreadsheet for leave, documents for reviews and a payroll provider that expects clean data every month."
+    "Most growing companies do not choose to run HR on five tools. It happens one problem at a time: a hiring tool when recruiting picks up, a biometric system for attendance, a spreadsheet for leave, documents for reviews and a chat group for every exception."
    ],
    [
     "h",
@@ -25,7 +25,7 @@
     [
      "Rebuilding headcount and overtime reports by hand",
      "Chasing approvals that live in email",
-     "Fixing payroll inputs after the month closes"
+     "Fixing attendance records after the month closes"
     ]
    ],
    [

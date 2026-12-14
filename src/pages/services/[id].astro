@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { s, id } = Astro.props as { s: Service; id: string };
 const others = Object.entries(services).filter(([k]) => k !== id);
 const faq = s.faq as [string, string][];
-const ART: Record<string, string> = { implementation: "rocket", "data-migration": "migrate", "payroll-setup": "coins", training: "cap", "premium-support": "buoy" };
+const ART: Record<string, string> = { implementation: "rocket", "data-migration": "migrate", training: "cap", "premium-support": "buoy" };
 ---
 
 <InnerPage art={ART[id] ?? "mark"}

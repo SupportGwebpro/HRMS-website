@@ -220,7 +220,7 @@ const toolGlyphs = [
     });
     return group(b, tail, ...dots);
   },
-  // payroll: a stack of coins
+  // a stack of coins
   () => group(...[NAVY, NAVY, BLUE].map((c, i) => {
     const coin = cyl(0.09, 0.09, 0.035, c, 32);
     coin.position.y = -0.06 + i * 0.045;
@@ -410,7 +410,7 @@ function scale() {
   };
 }
 
-// Partners: a consultant and a payroll firm linked by two interlocked rings; each referral docks, the rings turn, and it lands on the other side.
+// Partners: a consultant and an advisor linked by two interlocked rings; each referral docks, the rings turn, and it lands on the other side.
 function rings() {
   const H = 4.5, OFFS = 2.4, PY = 0.25;
   const root = group(plinth(1.5));

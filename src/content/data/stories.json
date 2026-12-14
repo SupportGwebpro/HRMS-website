@@ -10,13 +10,13 @@
    "attendance",
    "assessments"
   ],
-  "quote": "Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and payroll just matches.",
+  "quote": "Shift swaps used to live in WhatsApp. Now the floor supervisor approves them on the record and attendance just matches.",
   "who": "Meera Kulkarni",
   "role": "Head of HR",
   "metrics": [
    [
     "-62%",
-    "payroll corrections"
+    "attendance corrections"
    ],
    [
     "3 wks",
@@ -27,9 +27,9 @@
     "tools retired"
    ]
   ],
-  "challenge": "Three plants ran attendance on biometric exports and spreadsheets. Shift swaps were agreed in chat groups, so payroll corrections took two days every month.",
+  "challenge": "Three plants ran attendance on biometric exports and spreadsheets. Shift swaps were agreed in chat groups, so attendance corrections took two days every month.",
   "solution": "Attendance and leave went live plant by plant. Supervisors approve swaps on mobile, and certification renewals for safety courses are tracked on each record.",
-  "results": "Payroll corrections fell by 62 percent in the first quarter, and the HR team stopped rebuilding the monthly overtime report by hand."
+  "results": "Attendance corrections fell by 62 percent in the first quarter, and the HR team stopped rebuilding the monthly overtime report by hand."
  },
  {
   "id": "northbay-systems",
@@ -141,7 +141,7 @@
    "attendance",
    "hiring"
   ],
-  "quote": "Drivers check in from the depot app and overtime is visible the same day, not after payroll closes.",
+  "quote": "Drivers check in from the depot app and overtime is visible the same day, not after the month closes.",
   "who": "Marcus Bell",
   "role": "VP Operations",
   "metrics": [
@@ -158,7 +158,7 @@
     "depots live"
    ]
   ],
-  "challenge": "Overtime was only visible after payroll closed, so depots overspent before anyone noticed.",
+  "challenge": "Overtime was only visible after the month closed, so depots overspent before anyone noticed.",
   "solution": "Mobile check-in with geo-fencing at each depot and daily overtime alerts for managers.",
   "results": "Unplanned overtime dropped by 27 percent across six depots."
  },

@@ -61,7 +61,7 @@
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-file-arrow-up\"/></svg>",
     "Supported sources",
-    "Spreadsheets, CSV exports and common HR and payroll tools."
+    "Spreadsheets, CSV exports and common HR tools."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle\"/></svg>",
@@ -100,58 +100,6 @@
    [
     "Do you keep a copy of our old data?",
     "Only for the migration window, then it is deleted and confirmed in writing."
-   ]
-  ]
- },
- "payroll-setup": {
-  "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-money\"/></svg>",
-  "c": "c5",
-  "name": "Payroll setup",
-  "title": "Payroll-ready data from the first month.",
-  "lede": "We configure statutory fields, pay components and exports for India, the United States and Canada so your payroll provider receives clean data.",
-  "inc": [
-   [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-pin\"/></svg>",
-    "Regional fields",
-    "Statutory identifiers and deductions per country, state and province."
-   ],
-   [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-export\"/></svg>",
-    "Export formats",
-    "Files shaped for your payroll provider or accountant."
-   ],
-   [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-blank\"/></svg>",
-    "Cut-off calendar",
-    "Attendance and leave cut-offs aligned with your pay cycle."
-   ]
-  ],
-  "steps": [
-   [
-    "Review",
-    "Current payroll process and provider"
-   ],
-   [
-    "Configure",
-    "Pay components and statutory fields"
-   ],
-   [
-    "Parallel run",
-    "One month side by side"
-   ],
-   [
-    "Switch",
-    "ActyvateHR becomes the source of truth"
-   ]
-  ],
-  "faq": [
-   [
-    "Do you run payroll?",
-    "ActyvateHR prepares payroll-ready data and exports. Payroll processing stays with your provider."
-   ],
-   [
-    "Which regions are supported?",
-    "India, the United States and Canada."
    ]
   ]
  },

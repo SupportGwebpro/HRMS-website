@@ -309,7 +309,7 @@
    85,
    44
   ],
-  "h": "Fix every gap before payroll.",
+  "h": "Fix every gap before month-end.",
   "lede": "Teams check in by phone or on your eSSL and ZKTeco devices, leave follows your rules by state, and HR Copilot follows up on every missed punch.",
   "pts": [
    [
@@ -335,11 +335,11 @@
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-bell-ringing\"/></svg>",
     "HR Copilot follow-ups",
-    "Missed check-outs and gaps trigger an email to the employee before payroll runs."
+    "Missed check-outs and gaps trigger an email to the employee before the month closes."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-export\"/></svg>",
-    "Payroll-ready export",
+    "Month-end export",
     "Approved attendance and leave push to Tally, QuickBooks or ADP every month."
    ]
   ],
@@ -358,13 +358,13 @@
    ],
    [
     "Close and export",
-    "Approve exceptions and send the month to payroll."
+    "Approve exceptions and close the month."
    ]
   ],
   "st": [
    [
     "-62%",
-    "payroll corrections"
+    "attendance corrections"
    ],
    [
     "48 hrs",
@@ -376,7 +376,7 @@
    ]
   ],
   "vis": "<div class=\"sl\"><div class=\"row\"><b>Operations · Today</b><span class=\"tag\">Live</span></div><div class=\"sl__flow\"><div><strong>38</strong><span>team</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>35</strong><span>checked in</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>3</strong><span>need action</span></div></div><p class=\"sl__cap\">Needs action</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">RK</span><div><b>Rahul Kumar</b><small>Late 22 min · Pune plant</small></div><span class=\"tag\">Late</span></li><li><span class=\"sl__ava\">AS</span><div><b>Anita Shah</b><small>No check-out yesterday</small></div><span class=\"tag\">Gap</span></li><li><span class=\"sl__ava\">VP</span><div><b>Vikram Patil</b><small>Leave · 2 days from Monday</small></div><span class=\"tag\">Approve</span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>Copilot emailed 2 people</span><span class=\"sl__btn\">Close the month</span></div></div>",
-  "line": "Every punch on one record, every gap followed up, every month ready for payroll.",
+  "line": "Every punch on one record, every gap followed up, every month closed on time.",
   "pains": [
    [
     "Attendance comes from biometric machines, paper registers and WhatsApp messages.",
@@ -410,7 +410,7 @@
    ],
    "faq": [
     "Attendance and leave FAQs",
-    "What HR and payroll teams ask before the demo."
+    "What HR teams ask before the demo."
    ],
    "rest": [
     "Start with attendance. Grow from there.",
@@ -431,7 +431,7 @@
     "You set a boundary for each site, and every check-in is matched to it. Field attendance shows where people actually were."
    ],
    [
-    "Which payroll tools does it export to?",
+    "Which tools does it export to?",
     "Tally, QuickBooks and ADP. Approved attendance, leave and adjustments go out at month end."
    ],
    [
@@ -441,7 +441,7 @@
   ],
   "still": true,
   "kw": "Attendance and leave management",
-  "defn": "An attendance and leave management system records when people work and when they are away, applies your shift and leave rules, and sends clean data to payroll. ActyvateHR takes check-ins from phones and eSSL or ZKTeco devices, follows leave rules by state and chases gaps before the month closes.",
+  "defn": "An attendance and leave management system records when people work and when they are away, applies your shift and leave rules, and closes every month with clean records. ActyvateHR takes check-ins from phones and eSSL or ZKTeco devices, follows leave rules by state and chases gaps before the month closes.",
   "vs": [
    "Registers and spreadsheets",
    "With ActyvateHR"

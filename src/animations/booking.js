@@ -11,7 +11,7 @@ export function initBooking(bm) {
   // Booking goes to netlify/functions/demo-book, which creates the Google Meet event, invites the lead and
   // emails them the link; then the Netlify form "book-demo" stores the lead (see helpers/lead.ts).
   // If the scheduler is not set up or unreachable, the same hours are offered and sales confirms by hand.
-  const MODS = ['Screening', 'Assessments', 'Attendance', 'Reviews', 'Payroll', 'ActyvateHR AI'];
+  const MODS = ['Screening', 'Assessments', 'Attendance', 'Reviews', 'ActyvateHR AI'];
   const st = { step: 1, mods: ['Screening', 'Attendance'], day: 0, slot: null, data: {}, slots: null, live: false, note: '' };
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   // fallback: weekdays 10:00-22:00 IST in 30-minute slots, at least 4 hours ahead (matches the scheduler defaults)
