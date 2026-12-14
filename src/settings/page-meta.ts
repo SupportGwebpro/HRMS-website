@@ -134,16 +134,16 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "Privacy notice for the ActyvateHR website.",
   },
   "/ai-candidate-assessment": {
-    title: "AI Candidate Assessment software | ActyvateHR",
-    description: "Fair skill checks, scored the same way for everyone. Role-based tests and structured interviews give every candidate and employee the same chance, and the sco",
+    title: "Skills-Based AI Assessment Software in India | ActyvateHR",
+    description: "Resumes look alike? ActyvateHR builds role-based skill tests in minutes, scores every candidate the same way and keeps results on the record.",
   },
   "/ai-assistant": {
     title: "AI assistant software | ActyvateHR",
     description: "Ask in plain words. Approve the next step. The assistant reads across every module, answers within each person's access and drafts actions that wait for a hum",
   },
   "/attendance-and-leave": {
-    title: "Attendance and leave software | ActyvateHR",
-    description: "Shifts, leave and holidays that payroll can trust. Check in from a phone, apply leave in seconds and send clean attendance data to payroll in India, the US or",
+    title: "Attendance and Leave Management Software India | ActyvateHR",
+    description: "Mobile and biometric check-in, geo-fencing, leave rules by state and an HR Copilot that chases gaps, so payroll gets clean attendance every month.",
   },
   "/growth-paths": {
     title: "Growth paths software | ActyvateHR",
@@ -154,8 +154,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "Too many resumes, not enough time? ActyvateHR pulls applicants from Naukri and job boards, ranks them, runs AI call interviews and builds your shortlist.",
   },
   "/performance-management-system": {
-    title: "Performance Management System software | ActyvateHR",
-    description: "Reviews that arrive already written. Goals, check-ins and peer notes collect through the quarter, so managers open the cycle with the evidence in front of the",
+    title: "AI Performance Management System in India | ActyvateHR",
+    description: "AI-drafted KRAs, quarterly check-ins, 360° peer notes and review drafts that managers edit and sign off. Run fair review cycles in days, not weeks.",
   },
   "/resources": {
     title: "Resources | ActyvateHR",

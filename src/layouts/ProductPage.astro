@@ -17,6 +17,20 @@ const still = (p as { still?: boolean }).still === true;
 // Optional per product: pains (problem, fix) pairs and faq (question, answer) pairs.
 const pains = (p as { pains?: [string, string][] }).pains ?? [];
 const faq = (p as { faq?: [string, string][] }).faq ?? [];
+// Section headings and subtexts, per product; defaults keep pages without them unchanged.
+type Sec = [string, string?];
+const secs = (p as { secs?: Record<string, Sec> }).secs ?? {};
+const sec = (k: string, h: string): Sec => secs[k] ?? [h];
+const kw = (p as { kw?: string }).kw;
+const defn = (p as { defn?: string }).defn;
+// mid-sentence form: "AI ..." stays, otherwise lower-case the first letter
+const kwLower = kw && (kw.startsWith('AI') ? kw : kw[0].toLowerCase() + kw.slice(1));
+const [vsA, vsB] = (p as { vs?: [string, string] }).vs ?? ['Today', 'With ActyvateHR'];
+const [painsH, painsSub] = sec('pains', 'Sound familiar?');
+const [doesH, doesSub] = sec('does', 'What it does');
+const [howH, howSub] = sec('how', 'How it works');
+const [faqH, faqSub] = sec('faq', 'Questions before you switch it on');
+const [restH, restSub] = sec('rest', 'The rest of the platform');
 const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard", attendance: "clock", reviews: "stars", growth: "stairs", assistant: "chat" };
 ---
 
@@ -24,7 +38,8 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
   title={`${p.name} software`}
   description={`${p.h} ${p.lede}`.slice(0, 158)}
   eyebrow={`Product · ${p.name}`}
-  heading={p.h}
+  heading={kw ?? p.h}
+  headingSub={kw ? p.h : undefined}
   lead={p.lede}
   crumbs={[{ label: p.name }]}
   jsonLd={faq.length ? [faqSchema(faq)] : []}
@@ -36,15 +51,27 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
   <div slot="aside" class="vis" data-ui set:html={p.vis} />
 
   {
+    kw && defn && (
+      <section class="sheet">
+        <div class="wrap sec-sm defn">
+          <h2 class="sec-title rv">What is {kwLower}?</h2>
+          <p class="lead rv">{defn}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
     pains.length > 0 && (
       <section class="sheet">
         <div class="wrap sec-sm">
-          <h2 class="sec-title rv">Sound familiar?</h2>
+          <h2 class="sec-title rv">{painsH}</h2>
+          {painsSub && <p class="lead rv sec-sub">{painsSub}</p>}
           <ul class="pfix">
             {pains.map(([pain, fix], i) => (
               <li class="rv" style={`--d:${i * 0.06}s`}>
-                <p class="pfix__pain"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-x-circle" /></svg>Today</span>{pain}</p>
-                <p class="pfix__fix"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-check-circle-fill" /></svg>With ActyvateHR</span>{fix}</p>
+                <p class="pfix__pain"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-x-circle" /></svg>{vsA}</span>{pain}</p>
+                <p class="pfix__fix"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-check-circle-fill" /></svg>{vsB}</span>{fix}</p>
               </li>
             ))}
           </ul>
@@ -55,8 +82,9 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
 
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">What it does</h2>
-      <div class="grid grid--3">
+      <h2 class="sec-title rv">{doesH}</h2>
+      {doesSub && <p class="lead rv sec-sub">{doesSub}</p>}
+      <div class="grid grid--3 sec-body">
         {
           p.pts.map(([ic, t, d], i) => (
             <article class="pcard rv" style={`--d:${i * 0.06}s`}>
@@ -73,8 +101,8 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
   <section class="sheet">
     <div class="wrap sec-sm split">
       <div class="split__side">
-        <h2 class="sec-title rv">How it works</h2>
-        <p class="lead rv">{p.line}</p>
+        <h2 class="sec-title rv">{howH}</h2>
+        <p class="lead rv sec-sub">{howSub ?? p.line}</p>
         <div class="stats rv" style={`--n:${p.st.length}`}>
           {p.st.map(([n, l]) => <div><strong class="num">{n}</strong><span>{l}</span></div>)}
         </div>
@@ -126,7 +154,8 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
         <div class="wrap sec-sm">
           <div class="faq">
             <div class="rv">
-              <h2 class="h2">Questions before you switch it on</h2>
+              <h2 class="h2">{faqH}</h2>
+              {faqSub && <p class="lead">{faqSub}</p>}
             </div>
             <div class="faq__list rv">
               {faq.map(([q, a], i) => (
@@ -144,8 +173,9 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
 
   <section class="sheet">
     <div class="wrap sec-sm">
-      <h2 class="sec-title rv">The rest of the platform</h2>
-      <div class="grid grid--3">
+      <h2 class="sec-title rv">{restH}</h2>
+      {restSub && <p class="lead rv sec-sub">{restSub}</p>}
+      <div class="grid grid--3 sec-body">
         {
           others.map(o => (
             <a class="pcard rv" href={`/${o.slug}`}>

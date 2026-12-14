@@ -10,7 +10,7 @@
    17,
    16
   ],
-  "h": "Too many resumes? AI hands you the shortlist.",
+  "h": "Too many resumes? Get the shortlist.",
   "lede": "ActyvateHR pulls applicants from Naukri and your job boards, ranks every resume, runs the first-round AI call and puts the best fits on your calendar.",
   "pts": [
    [
@@ -119,7 +119,35 @@
    ]
   ],
   "still": true,
-  "story": false
+  "story": false,
+  "secs": {
+   "pains": [
+    "Manual screening vs AI screening",
+    "Four jobs that eat a recruiter's week, and what changes when AI takes the first pass."
+   ],
+   "does": [
+    "Screen every applicant. Call only the best.",
+    "Six AI screening features between a job post and a booked interview."
+   ],
+   "how": [
+    "How AI candidate screening works",
+    "Set it up once. Every role after that screens on its own."
+   ],
+   "faq": [
+    "AI candidate screening FAQs",
+    "What recruiters and HR heads ask before the demo."
+   ],
+   "rest": [
+    "Hire, test and onboard on one record",
+    "Screening is one module. Add the next step when you're ready."
+   ]
+  },
+  "kw": "AI candidate screening",
+  "defn": "AI candidate screening uses AI to read every application, score it against the must-haves for a role and run the first-round call, so recruiters only spend time on people who already fit. ActyvateHR pulls applicants from Naukri and your other job boards, ranks every resume and puts the best fits on your calendar.",
+  "vs": [
+   "Manual screening",
+   "With ActyvateHR"
+  ]
  },
  {
   "id": "assessments",
@@ -132,55 +160,143 @@
    83,
    16
   ],
-  "h": "Fair skill checks, scored the same way for everyone.",
-  "lede": "Role-based tests and structured interviews give every candidate and employee the same chance, and the scores stay on their record.",
+  "h": "Test the skill, not the CV.",
+  "lede": "AI builds a skills test for the role in minutes. Every candidate takes the same one, so you know who can do the job before the interview.",
   "pts": [
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
+    "AI-built tests",
+    "Describe the role and AI drafts a test for its skills. Edit any question before it goes out."
+   ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-books\"/></svg>",
     "Ready test library",
     "Start from tests for sales, operations, support and engineering roles, then adjust."
    ],
    [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-list-checks\"/></svg>",
-    "Structured scorecards",
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-device-mobile\"/></svg>",
+    "Any device",
+    "Candidates and employees take the test on phone or laptop."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-scales\"/></svg>",
+    "One scale for everyone",
+    "Same questions, same scoring. The ranking is fair and easy to defend."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-clipboard-text\"/></svg>",
+    "Interview scorecards",
     "Interviewers rate defined skills, so decisions rest on evidence, not memory."
    ],
    [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrows-left-right\"/></svg>",
-    "Scores that travel",
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-identification-card\"/></svg>",
+    "Scores that stay",
     "Results feed reviews and growth plans long after the hiring decision."
    ]
   ],
   "how": [
    [
-    "Choose the skills",
-    "Pick the skills that matter for the role."
+    "Pick the role",
+    "Choose a role or describe it. AI suggests the skills to test."
    ],
    [
-    "Send the check",
-    "Candidates or employees take it on any device."
+    "Review the test",
+    "Check the questions AI drafted, edit them and save the test for next time."
    ],
    [
-    "Compare fairly",
-    "See scores side by side with the same scale."
+    "Send the link",
+    "Shortlisted candidates take the test on any device."
+   ],
+   [
+    "Compare and decide",
+    "See scores side by side and move the best to interview."
    ]
   ],
   "st": [
    [
-    "3x",
-    "more structured interviews"
-   ],
-   [
     "12 min",
     "to build a new test"
+   ],
+   [
+    "3x",
+    "more structured interviews"
    ],
    [
     "100%",
     "scores kept on the record"
    ]
   ],
-  "vis": "<div class=\"row\"><b>Skills check · Ops lead</b><span class=\"tag\">Sample</span></div><div style=\"display:flex;gap:18px;align-items:center\"><div class=\"ring\"><span>86</span></div><div class=\"hbars\" style=\"flex:1\"><div>Process<span><i style=\"--w:90%\"></i></span>9</div><div>Comms<span><i style=\"--w:80%\"></i></span>8</div><div>Planning<span><i style=\"--w:70%\"></i></span>7</div></div></div>",
-  "line": "Here are assessments. Every person gets the same fair skill check, and the score stays on their record."
+  "vis": "<div class=\"sl\"><div class=\"row\"><b>Skills check · Ops lead</b><span class=\"tag\">Same test for all</span></div><div class=\"sl__flow\"><div><strong>28</strong><span>invited</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>24</strong><span>finished</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>5</strong><span>ready to interview</span></div></div><p class=\"sl__cap\">Top scores</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">RK</span><div><b>Rohan Kulkarni</b><small>Process 9 · Planning 9 · Comms 8</small></div><span class=\"sl__score\">91<small>/ 100</small></span></li><li><span class=\"sl__ava\">SD</span><div><b>Sneha Das</b><small>Process 9 · Planning 8 · Comms 8</small></div><span class=\"sl__score\">88<small>/ 100</small></span></li><li><span class=\"sl__ava\">AV</span><div><b>Amit Verma</b><small>Process 8 · Planning 8 · Comms 9</small></div><span class=\"sl__score\">86<small>/ 100</small></span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>Scored on one scale</span><span class=\"sl__btn\">Send to interview</span></div></div>",
+  "line": "Test the skill, compare everyone on one scale, and keep the score on the record.",
+  "pains": [
+   [
+    "Every resume claims Excel, SQL and strong communication.",
+    "AI builds a short test for the skills the role needs. The scores show who can actually do it."
+   ],
+   [
+    "Building a fresh test for each role takes days.",
+    "Describe the role and AI drafts the test in minutes. Edit any question before it goes out."
+   ],
+   [
+    "Interviewers ask different questions and judge on gut feel.",
+    "Structured scorecards. Every interviewer rates the same skills on the same scale."
+   ],
+   [
+    "Test scores sit in a separate tool and get lost after hiring.",
+    "Scores stay on the person's record and feed reviews and growth plans later."
+   ]
+  ],
+  "secs": {
+   "pains": [
+    "Resume-based hiring vs skills-based hiring",
+    "Four ways hiring decisions go wrong, and how a fair skill check fixes them."
+   ],
+   "does": [
+    "Don't guess. Assess.",
+    "Six things that happen between the shortlist and the interview."
+   ],
+   "how": [
+    "How skills-based assessment works",
+    "From an open role to ranked scores in four steps."
+   ],
+   "faq": [
+    "Skills assessment FAQs",
+    "What hiring managers ask before the demo."
+   ],
+   "rest": [
+    "Screen, test and grow on one record",
+    "Pair assessment with screening, then keep every score on the employee record."
+   ]
+  },
+  "faq": [
+   [
+    "What kinds of tests can it build?",
+    "Skills tests for the roles you hire for, such as sales, operations, support and engineering, plus structured interview scorecards."
+   ],
+   [
+    "Can we test current employees too?",
+    "Yes. Run the same skill checks for employees. Scores sit on their record next to reviews and growth plans."
+   ],
+   [
+    "Does AI decide who passes?",
+    "No. AI drafts the test and scores the answers. Your team sets the pass mark and decides who moves on."
+   ],
+   [
+    "Does it work with AI Candidate Screening?",
+    "Yes. Send a test to shortlisted candidates in one click, and the score joins their profile."
+   ],
+   [
+    "How is it priced?",
+    "Per active employee per month, by the modules you choose. You get a written quote after the demo."
+   ]
+  ],
+  "still": true,
+  "kw": "Skills-based AI assessment",
+  "defn": "A skills-based AI assessment is a short online test built around the skills a job needs. AI drafts the questions for the role and scores every answer on the same scale, so you hire on what people can do, not on what their resume says.",
+  "vs": [
+   "Resume-based hiring",
+   "With skills assessment"
+  ]
  },
  {
   "id": "attendance",
@@ -193,37 +309,56 @@
    85,
    44
   ],
-  "h": "Shifts, leave and holidays that payroll can trust.",
-  "lede": "Check in from a phone, apply leave in seconds and send clean attendance data to payroll in India, the US or Canada.",
+  "h": "Fix every gap before payroll.",
+  "lede": "Teams check in by phone or on your eSSL and ZKTeco devices, leave follows your rules by state, and HR Copilot follows up on every missed punch.",
   "pts": [
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-device-mobile\"/></svg>",
     "Mobile check-in",
-    "Shift rules, geo-fencing and late marks handled for office, field and plant teams."
+    "Office, field and plant teams check in by phone, with shift rules and late marks applied."
    ],
    [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-trifold\"/></svg>",
-    "Leave by region",
-    "Policies and holiday calendars set per state or province, all in one company."
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-map-pin\"/></svg>",
+    "Geo-fenced sites",
+    "Check-ins are matched to the boundary you set for each site."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-fingerprint\"/></svg>",
+    "Biometric devices",
+    "Read punches from the eSSL and ZKTeco devices you already own."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+    "Leave by state",
+    "Leave types and holiday calendars per state or province, all in one company."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-bell-ringing\"/></svg>",
+    "HR Copilot follow-ups",
+    "Missed check-outs and gaps trigger an email to the employee before payroll runs."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-export\"/></svg>",
-    "Payroll-ready exports",
-    "Approved attendance and leave flow to your payroll provider every month."
+    "Payroll-ready export",
+    "Approved attendance and leave push to Tally, QuickBooks or ADP every month."
    ]
   ],
   "how": [
    [
-    "Set your policies",
+    "Load your policies",
     "Import shifts, leave types and holiday calendars."
    ],
    [
-    "Teams check in",
-    "People mark attendance and request leave on mobile."
+    "Connect devices and phones",
+    "Link eSSL or ZKTeco devices and invite teams to check in by phone."
    ],
    [
-    "Close the month",
-    "Approve exceptions and export to payroll."
+    "Let Copilot chase gaps",
+    "Missed punches and late marks get followed up on their own."
+   ],
+   [
+    "Close and export",
+    "Approve exceptions and send the month to payroll."
    ]
   ],
   "st": [
@@ -232,16 +367,85 @@
     "payroll corrections"
    ],
    [
-    "98%",
-    "on-time attendance"
+    "48 hrs",
+    "to close attendance gaps"
    ],
    [
     "3 taps",
     "to apply for leave"
    ]
   ],
-  "vis": "<div class=\"row\"><b>October · Operations</b><span class=\"tag\">38 people</span></div><div class=\"cal\"><i></i><i></i><i></i><i class=\"o\"></i><i></i><i class=\"w\"></i><i class=\"w\"></i><i></i><i class=\"h\"></i><i></i><i></i><i></i><i class=\"w\"></i><i class=\"w\"></i><i></i><i></i><i class=\"o\"></i><i class=\"o\"></i><i></i><i class=\"w\"></i></div><div class=\"mini-row\"><span>Present today</span><b>35 of 38</b></div>",
-  "line": "This is attendance and leave. Shifts, holidays and leave by region, ready for payroll every month."
+  "vis": "<div class=\"sl\"><div class=\"row\"><b>Operations · Today</b><span class=\"tag\">Live</span></div><div class=\"sl__flow\"><div><strong>38</strong><span>team</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>35</strong><span>checked in</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>3</strong><span>need action</span></div></div><p class=\"sl__cap\">Needs action</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">RK</span><div><b>Rahul Kumar</b><small>Late 22 min · Pune plant</small></div><span class=\"tag\">Late</span></li><li><span class=\"sl__ava\">AS</span><div><b>Anita Shah</b><small>No check-out yesterday</small></div><span class=\"tag\">Gap</span></li><li><span class=\"sl__ava\">VP</span><div><b>Vikram Patil</b><small>Leave · 2 days from Monday</small></div><span class=\"tag\">Approve</span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>Copilot emailed 2 people</span><span class=\"sl__btn\">Close the month</span></div></div>",
+  "line": "Every punch on one record, every gap followed up, every month ready for payroll.",
+  "pains": [
+   [
+    "Attendance comes from biometric machines, paper registers and WhatsApp messages.",
+    "Phone check-ins and eSSL or ZKTeco punches land on one record, live."
+   ],
+   [
+    "Field staff can mark attendance from anywhere.",
+    "Geo-fencing matches every check-in to the site you set. Late marks follow your shift rules."
+   ],
+   [
+    "HR spends the last week of the month chasing missed punches.",
+    "HR Copilot emails people about gaps as they happen, so the month closes clean."
+   ],
+   [
+    "Leave balances live in spreadsheets and nobody trusts them.",
+    "Leave follows your policy and holiday calendar per state. Managers approve in Slack or Teams."
+   ]
+  ],
+  "secs": {
+   "pains": [
+    "Registers and spreadsheets vs one live record",
+    "Four attendance headaches, and what changes when they run on one record."
+   ],
+   "does": [
+    "Every shift, site and leave day. One record.",
+    "Six attendance features that run on their own once your policies are in."
+   ],
+   "how": [
+    "How attendance management works",
+    "From your current policies to a clean monthly export in four steps."
+   ],
+   "faq": [
+    "Attendance and leave FAQs",
+    "What HR and payroll teams ask before the demo."
+   ],
+   "rest": [
+    "Start with attendance. Grow from there.",
+    "Attendance is often the first module. Switch on the rest on the same record."
+   ]
+  },
+  "faq": [
+   [
+    "Which biometric devices does it work with?",
+    "eSSL and ZKTeco devices. Tell us your models in the demo and we will confirm."
+   ],
+   [
+    "Can we set different leave rules by state?",
+    "Yes. Leave types, holidays and rules are set per state or province, and one company can run teams in India, the US and Canada."
+   ],
+   [
+    "How does geo-fencing work?",
+    "You set a boundary for each site, and every check-in is matched to it. Field attendance shows where people actually were."
+   ],
+   [
+    "Which payroll tools does it export to?",
+    "Tally, QuickBooks and ADP. Approved attendance, leave and adjustments go out at month end."
+   ],
+   [
+    "How is it priced?",
+    "Per active employee per month, by the modules you choose. You get a written quote after the demo."
+   ]
+  ],
+  "still": true,
+  "kw": "Attendance and leave management",
+  "defn": "An attendance and leave management system records when people work and when they are away, applies your shift and leave rules, and sends clean data to payroll. ActyvateHR takes check-ins from phones and eSSL or ZKTeco devices, follows leave rules by state and chases gaps before the month closes.",
+  "vs": [
+   "Registers and spreadsheets",
+   "With ActyvateHR"
+  ]
  },
  {
   "id": "reviews",
@@ -254,37 +458,56 @@
    83,
    72
   ],
-  "h": "Reviews that arrive already written.",
-  "lede": "Goals, check-ins and peer notes collect through the quarter, so managers open the cycle with the evidence in front of them.",
+  "h": "No more reviews from memory.",
+  "lede": "Goals, KRAs, check-ins and peer notes collect all quarter. When the cycle opens, AI turns them into a 360° draft each manager edits and signs off.",
   "pts": [
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-target\"/></svg>",
-    "Goals and check-ins",
-    "Set goals together and log short check-ins that roll up into the review."
+    "AI-drafted KRAs",
+    "Get KRAs suggested for each role. Edit them and agree them with the employee."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chats-circle\"/></svg>",
-    "Peer notes",
-    "Collect feedback from colleagues without chasing anyone by email."
+    "Quick check-ins",
+    "Short check-ins through the quarter roll up into the review."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-users-three\"/></svg>",
+    "360° peer notes",
+    "Collect feedback from peers, reports and managers without chasing anyone."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-sparkle\"/></svg>",
+    "AI review drafts",
+    "AI turns a quarter of check-ins and notes into a 360° draft the manager edits."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-scales\"/></svg>",
     "Calibration view",
     "Compare ratings across teams to keep outcomes fair."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
+    "Growth on the record",
+    "Outcomes, scores and goals stay on the employee record for the next cycle."
    ]
   ],
   "how": [
    [
-    "Plan the cycle",
-    "Choose who reviews whom and the dates."
+    "Set goals and KRAs",
+    "Choose who reviews whom and agree KRAs for each role."
    ],
    [
-    "Gather evidence",
-    "Goals, notes and scores fill in automatically."
+    "Check in through the quarter",
+    "Managers and employees log short check-ins and notes."
    ],
    [
-    "Decide and share",
-    "Calibrate, sign off and share outcomes."
+    "Open the AI draft",
+    "When the cycle opens, each review starts drafted from the evidence."
+   ],
+   [
+    "Calibrate and share",
+    "Compare across teams, sign off and share outcomes."
    ]
   ],
   "st": [
@@ -301,8 +524,77 @@
     "per manager each cycle"
    ]
   ],
-  "vis": "<div class=\"row\"><b>Q3 review · Priya Raman</b><span class=\"tag\">Sample</span></div><div class=\"stars\"><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star-fill\"/></svg><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-star\"/></svg></div><div class=\"mini-row\"><span>Goals met</span><b>4 of 5</b></div><div class=\"mini-row\"><span>Peer notes</span><b>7 received</b></div>",
-  "line": "Here are performance reviews. Goals and peer notes gather all quarter, so the review is nearly written."
+  "vis": "<div class=\"sl\"><div class=\"row\"><b>Q3 review · Priya Raman</b><span class=\"tag\">Draft ready</span></div><div class=\"sl__flow\"><div><strong>5</strong><span>KRAs</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>12</strong><span>check-ins</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>7</strong><span>peer notes</span></div></div><p class=\"sl__cap\">KRA progress</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">01</span><div><b>Ship onboarding flow</b><small>Product · due Sep 30</small></div><span class=\"sl__score\">100<small>%</small></span></li><li><span class=\"sl__ava\">02</span><div><b>Cut ticket backlog</b><small>Support · 120 to 24</small></div><span class=\"sl__score\">80<small>%</small></span></li><li><span class=\"sl__ava\">03</span><div><b>Mentor two juniors</b><small>Team · 1 of 2 done</small></div><span class=\"sl__score\">60<small>%</small></span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>360° draft written by AI</span><span class=\"sl__btn\">Review draft</span></div></div>",
+  "line": "Evidence all quarter, a draft on day one, a fair outcome at the end.",
+  "pains": [
+   [
+    "Managers write reviews from memory the night before the deadline.",
+    "Check-ins and notes collect all quarter. AI drafts the review from that evidence."
+   ],
+   [
+    "KRAs get copied from last year and don't match the role.",
+    "AI suggests KRAs for each role. Managers adjust them and agree them with the employee."
+   ],
+   [
+    "HR chases peers for 360° feedback over email.",
+    "Peer requests go out on their own. Nobody has to chase anyone."
+   ],
+   [
+    "Ratings swing from team to team.",
+    "The calibration view compares ratings across teams before anything is shared."
+   ]
+  ],
+  "secs": {
+   "pains": [
+    "Review season vs reviews on evidence",
+    "Four reasons review season hurts, and what changes when evidence collects all quarter."
+   ],
+   "does": [
+    "Goals, check-ins, 360° and AI drafts. One system.",
+    "Six performance features from goal setting to sign-off."
+   ],
+   "how": [
+    "How AI performance management works",
+    "From agreeing KRAs to sharing outcomes in four steps."
+   ],
+   "faq": [
+    "Performance management FAQs",
+    "What HR heads and managers ask before the demo."
+   ],
+   "rest": [
+    "Reviews that see the whole record",
+    "Assessment scores, attendance and goals sit on the same employee record."
+   ]
+  },
+  "faq": [
+   [
+    "Does AI write the final review?",
+    "No. AI drafts it from the quarter's check-ins and notes. The manager edits, rates and signs off."
+   ],
+   [
+    "Can we use our own KRAs and rating scale?",
+    "Yes. Bring your own KRAs and scale, or start from the KRAs AI suggests for each role."
+   ],
+   [
+    "How often can we run cycles?",
+    "Quarterly, half-yearly or yearly. You set the dates and who reviews whom."
+   ],
+   [
+    "Does it connect to assessments and attendance?",
+    "Yes. Assessment scores and attendance sit on the same employee record, so the review shows the full picture."
+   ],
+   [
+    "How is it priced?",
+    "Per active employee per month, by the modules you choose. You get a written quote after the demo."
+   ]
+  ],
+  "still": true,
+  "kw": "AI performance management",
+  "defn": "A performance management system sets goals and KRAs, collects check-ins and 360° feedback through the year, and runs fair review cycles. ActyvateHR adds AI: it suggests KRAs for each role and turns a quarter of evidence into a review draft the manager edits and signs off.",
+  "vs": [
+   "Reviews from memory",
+   "With ActyvateHR"
+  ]
  },
  {
   "id": "growth",

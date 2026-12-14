@@ -493,7 +493,9 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 }
 
 /* Product page: problem -> fix pairs */
-.pfix{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pfix{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;gap:12px}
+.sec-sub{max-width:60ch;margin-top:12px}
+.sec-body{margin-top:clamp(28px,3vw,44px)}
 .pfix li{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .pfix p{margin:0;padding:22px 24px;display:grid;align-content:start;gap:10px;line-height:1.5}
 .pfix .mono{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
@@ -531,3 +533,9 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .vis .sl__foot>span:first-child{display:inline-flex;align-items:center;gap:6px}
 .vis .sl__foot .icon{width:16px;height:16px;color:#1a9e5b}
 .vis .sl__btn{padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+
+/* Product pages: keyword title + promise in one h1, and the "What is ..." block */
+.page-hero h1 .h1__sub{display:block;margin-top:.18em;font-size:.56em;line-height:1.12;letter-spacing:-.03em;color:var(--accent)}
+.defn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.defn .lead{margin:0;font-size:clamp(17px,1.4vw,20px)}
+@media (max-width:900px){.defn{grid-template-columns:1fr}}

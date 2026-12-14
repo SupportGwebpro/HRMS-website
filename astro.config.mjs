@@ -48,7 +48,8 @@ export default defineConfig({
   // CSS goes into each page's <style>, so first paint does not wait on a stylesheet request
   // format 'file' writes /page.html, which Netlify serves at /page (no trailing slash)
   build: { inlineStylesheets: 'always', format: 'file' },
-  trailingSlash: 'never',
+  // 'ignore' under `astro dev` so localhost:4321/page/ opens too; builds stay 'never'
+  trailingSlash: process.argv.includes('dev') ? 'ignore' : 'never',
   vite: {
     plugins: [tailwindcss()]
   },
