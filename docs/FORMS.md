@@ -83,7 +83,9 @@ Setup, signed in to the **sales** Google account:
 5. In Netlify, add `SCHEDULER_URL` (the URL) and `SCHEDULER_SECRET` (the same string), scope Functions, then redeploy.
 6. Book a test demo on the live site with your own email. Check the invite, the Meet link, the sales calendar and the sheet row.
 
-After editing the script, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same. If Google asks to authorize again (for example after the booking log added Sheets access), approve it.
+After editing the script, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same. The web app cannot show Google's permission prompt, so after adding a new Google service (the booking log
+needs Sheets), pick `logSheet` in the editor's function list, click **Run** and **Allow** once. Until then bookings
+work but are not logged.
 
 ## Adding a field or a form
 1. Add the field name to the right form in `NetlifyForms.astro`. Netlify drops fields it hasn't seen.
