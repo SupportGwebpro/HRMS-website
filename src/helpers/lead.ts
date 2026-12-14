@@ -7,7 +7,7 @@
 // The GTM event carries no personal data (no name, email or phone), only the form name and safe
 // context, so analytics and ad tags never receive PII.
 
-export type LeadForm = 'book-demo' | 'contact' | 'quote' | 'newsletter';
+export type LeadForm = 'book-demo' | 'contact' | 'quote';
 
 const ATTR_KEY = 'ahr-attribution';
 

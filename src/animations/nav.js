@@ -1,6 +1,5 @@
-import { submitLead, EMAIL_RE } from '@/helpers/lead';
 
-// Header menus (every page): desktop mega menu, mobile drawer, plus the footer newsletter form.
+// Header menus (every page): desktop mega menu and mobile drawer.
 export function initNav() {
   const root = document.documentElement;
   const $ = (s, r = document) => r.querySelector(s);
@@ -41,18 +40,6 @@ export function initNav() {
   });
   $$('.mega a').forEach(a => a.addEventListener('click', () => close()));
 
-  // footer newsletter: Netlify form "newsletter" (helpers/lead.ts)
-  const news = $('#news');
-  news?.addEventListener('submit', async e => {
-    e.preventDefault();
-    const em = $('#newsE'), msg = $('#newsMsg'), btn = news.querySelector('button');
-    const email = em.value.trim();
-    if (!EMAIL_RE.test(email)) { msg.textContent = 'Enter a valid work email, like you@company.com.'; em.focus(); return; }
-    btn.disabled = true;
-    try { await submitLead('newsletter', { email }); msg.textContent = 'Thanks. Check your inbox to confirm.'; news.reset(); }
-    catch { msg.textContent = 'That did not go through. Try again in a moment.'; }
-    btn.disabled = false;
-  });
 
   // stagger items inside grids so a row reveals left to right
   $$('.grid,.pricing,.stats,.steps-v').forEach(g => [...g.children].forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 6) * 0.07}s`)));

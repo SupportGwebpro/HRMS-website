@@ -446,12 +446,6 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
 .foot__top{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,26rem);gap:20px 48px;align-items:center}
 .foot__logo{display:inline-flex}
 .foot__top>p{font-size:15.5px;max-width:26rem;color:var(--on-field-2)}
-.news label{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
-.news form{display:flex;gap:6px;padding:5px 5px 5px 20px;border-radius:999px;background:var(--field-2)}
-.news input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15.5px;color:var(--on-field)}
-.news input::placeholder{color:var(--on-field-2)}
-.news .btn{min-height:42px;padding:0 18px;font-size:14.5px}
-.news small{display:block;margin-top:8px;font-size:13px;color:var(--on-field-2)}
 .foot__links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(242,246,251,.14)}
 .foot__links a{padding:6px 0;text-decoration:none;font-size:15px}
 .foot__links a:hover{color:var(--rose)}

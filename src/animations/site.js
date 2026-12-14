@@ -28,7 +28,8 @@ export function initSite() {
 
   // record stage: progress + word reveal
   const rec = $('.record-stage'), lead = $('[data-words]', rec), flow = $$('.flow li', rec);
-  lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
+  // each <br> in the copy is a deliberate line break: keep it while wrapping the words
+  lead.innerHTML = lead.innerHTML.split(/<br\s*\/?>/i).map(l => l.replace(/<[^>]+>/g, '').trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ')).join(' <br>');
   const ws = $$('.w', lead);
   window.__rec = 0;
   const gBtnEl = $('#guideBtn'), gOpen = () => !$('#guide').hidden;

@@ -6,8 +6,7 @@
 .js .rv{transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:min(calc(var(--d,0s) * .5),.15s)}
 .js .card.rv.in{transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .js .ft-rv{transition:opacity .45s var(--ease),transform .6s var(--ease)}
-.js .ft-news{transition-delay:.04s}
-.js .ft-cols .ft-rv{transition-delay:min(calc(.06s + var(--i,0) * .03s),.15s)}
+.js .ft-col.ft-rv{transition-delay:min(calc(.06s + var(--i,0) * .03s),.15s)}
 .js .ft-bar{transition-delay:.15s}
 
 /* ---------- Text Blur Reveal (21st: wensity/text-blur-reveal) ---------- */
