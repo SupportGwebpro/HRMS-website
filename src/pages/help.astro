@@ -13,7 +13,7 @@ const cats = [...new Set(list.map(h => h[0]))];
   eyebrow="Help center"
   heading="How can we help?"
   lead="Answers to common questions about setting up and using ActyvateHR."
-  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Help center' }]}
+  crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Help center' }]}
   jsonLd={[faqSchema(list.map(([, q, a]) => [q, a]))]}
   cta={{ heading: 'Still stuck?', text: 'Send us a message and we will get back within one working day.' }}
 >

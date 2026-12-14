@@ -16,7 +16,7 @@ const { c } = Astro.props as { c: Region };
   eyebrow={`Region · ${c.code}`}
   heading={c.title}
   lead={c.lede}
-  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: c.title }]}
+  crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: c.title }]}
 >
   {
     c.sec.map(([title, items], i) => (

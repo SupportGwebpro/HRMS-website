@@ -80,3 +80,10 @@ export function articleSchema(site: URL, a: { title: string; description: string
     mainEntityOfPage: new URL(a.path, site).href,
   };
 }
+
+// Public path of the current page. Builds use format 'file', so Astro.url.pathname is "/about.html"
+// (or "/index.html") at build time; the live URL is "/about" (or "/").
+export function pagePath(url: URL) {
+  const p = url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+  return p === '' ? '/' : p;
+}

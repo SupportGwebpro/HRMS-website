@@ -1,32 +1,57 @@
 ---
-// Product module page. Each product has a top-level page in src/pages (e.g. ai-screening-candidate.astro)
+// Product module page. Each product has a top-level page in src/pages (e.g. ai-candidate-screening.astro)
 // that renders this with its id. Copy and URL slug live in src/content/data/products.json.
 import InnerPage from '@/layouts/InnerPage.astro';
 import products from '@/content/data/products.json';
 import stories from '@/content/data/stories.json';
+import { faqSchema } from '@/helpers/structured-data';
 
 interface Props {
   id: string;
 }
 const p = products.find(x => x.id === Astro.props.id)!;
 const others = products.filter(x => x.id !== p.id);
-const story = stories.find(s => s.mods.includes(p.id));
+// story: false hides the customer story; still: true swaps the 3D hero scene for the static visual alone.
+const story = (p as { story?: boolean }).story === false ? undefined : stories.find(s => s.mods.includes(p.id));
+const still = (p as { still?: boolean }).still === true;
+// Optional per product: pains (problem, fix) pairs and faq (question, answer) pairs.
+const pains = (p as { pains?: [string, string][] }).pains ?? [];
+const faq = (p as { faq?: [string, string][] }).faq ?? [];
 const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard", attendance: "clock", reviews: "stars", growth: "stairs", assistant: "chat" };
 ---
 
-<InnerPage art={ART[p.id] ?? "stack"}
+<InnerPage art={still ? false : (ART[p.id] ?? "stack")}
   title={`${p.name} software`}
   description={`${p.h} ${p.lede}`.slice(0, 158)}
   eyebrow={`Product · ${p.name}`}
   heading={p.h}
   lead={p.lede}
   crumbs={[{ label: p.name }]}
+  jsonLd={faq.length ? [faqSchema(faq)] : []}
 >
   <div slot="hero-actions" class="hero__ctas">
-    <a class="btn btn--ink btn--lg" href="/book-demo/">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    <a class="btn btn--ink btn--lg" href="/book-demo">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
     <a class="btn btn--tone" href="/#ask">Try ActyvateHR AI</a>
   </div>
   <div slot="aside" class="vis" data-ui set:html={p.vis} />
+
+  {
+    pains.length > 0 && (
+      <section class="sheet">
+        <div class="wrap sec-sm">
+          <h2 class="sec-title rv">Sound familiar?</h2>
+          <ul class="pfix">
+            {pains.map(([pain, fix], i) => (
+              <li class="rv" style={`--d:${i * 0.06}s`}>
+                <p class="pfix__pain"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-x-circle" /></svg>Today</span>{pain}</p>
+                <p class="pfix__fix"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-check-circle-fill" /></svg>With ActyvateHR</span>{fix}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
@@ -74,7 +99,7 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
                   {story.role}, {story.co}
                 </span>
               </figcaption>
-              <a class="btn btn--rose btn--lg" href={`/customers/${story.id}/`}>
+              <a class="btn btn--rose btn--lg" href={`/customers/${story.id}`}>
                 Read the story
                 <span class="arr">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -95,13 +120,35 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
     )
   }
 
+  {
+    faq.length > 0 && (
+      <section class="sheet sheet--tone">
+        <div class="wrap sec-sm">
+          <div class="faq">
+            <div class="rv">
+              <h2 class="h2">Questions before you switch it on</h2>
+            </div>
+            <div class="faq__list rv">
+              {faq.map(([q, a], i) => (
+                <details open={i === 0}>
+                  <summary>{q}<span class="ring-dot" aria-hidden="true" /></summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="sheet">
     <div class="wrap sec-sm">
       <h2 class="sec-title rv">The rest of the platform</h2>
       <div class="grid grid--3">
         {
           others.map(o => (
-            <a class="pcard rv" href={`/${o.slug}/`}>
+            <a class="pcard rv" href={`/${o.slug}`}>
               <span class="tile-ic" set:html={o.ic} />
               <h3>{o.name}</h3>
               <p>{o.h}</p>

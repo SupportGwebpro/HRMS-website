@@ -9,7 +9,7 @@ export function GET(context: APIContext) {
     title: `${SITE.name} blog`,
     description: 'Articles for HR teams in India, the US and Canada.',
     site: context.site!,
-    items: posts.map(p => ({ title: p.title, description: p.sum, pubDate: new Date(p.date), link: `/blog/${p.slug}/` })),
+    items: posts.map(p => ({ title: p.title, description: p.sum, pubDate: new Date(p.date), link: `/blog/${p.slug}` })),
     trailingSlash: false,
   });
 }

@@ -14,7 +14,7 @@ const pages = [];
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p);
-    else if (name === 'index.html') pages.push(p);
+    else if (name.endsWith('.html') && name !== '404.html') pages.push(p);
   }
 })(DIST);
 
@@ -23,7 +23,7 @@ const seenTitle = new Map(), seenDesc = new Map();
 const issues = [];
 
 for (const file of pages) {
-  const path = ('/' + relative(DIST, file).split(sep).slice(0, -1).join('/') + '/').replace('//', '/');
+  const path = ('/' + relative(DIST, file).split(sep).join('/')).replace(/\.html$/, '').replace(/^\/index$/, '/');
   const html = readFileSync(file, 'utf8');
   const noindex = /<meta name="robots" content="noindex/.test(html);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');

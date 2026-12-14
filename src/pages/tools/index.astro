@@ -12,7 +12,7 @@ const list = tools as [string, string, string, string, string][];
   eyebrow="Free tools"
   heading="Free HR tools. No sign-up."
   lead="Practical tools for HR teams in India, the US and Canada. Use them as often as you like. Everything runs in your browser and nothing you type is sent to us."
-  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Free tools' }]}
+  crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Free tools' }]}
 >
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
@@ -20,7 +20,7 @@ const list = tools as [string, string, string, string, string][];
       <div class="grid grid--2">
         {
           list.map(([id, title, icon, , desc]) => (
-            <a class="pcard rv" href={`/tools/${id}/`}>
+            <a class="pcard rv" href={`/tools/${id}`}>
               <span class="tile-ic" set:html={icon} />
               <h3>{title}</h3>
               <p>{desc}</p>

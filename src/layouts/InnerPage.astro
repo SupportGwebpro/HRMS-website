@@ -3,7 +3,7 @@
 // The hero's right side shows a small 3D scene (prop "art", see src/animations/hero3d.js);
 // optional slot "aside" floats a card over it. art={false} gives a text-only hero.
 import SiteLayout from '@/layouts/SiteLayout.astro';
-import { breadcrumbSchema } from '@/helpers/structured-data';
+import { breadcrumbSchema, pagePath } from '@/helpers/structured-data';
 
 interface Crumb {
   label: string;
@@ -25,7 +25,7 @@ const { title, description, heading, lead, eyebrow, crumbs = [], jsonLd = [], ct
 const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
 const hasAside = Astro.slots.has('aside');
 const ctaBox = cta === false ? null : (cta ?? { heading: 'See ActyvateHR with your own team inside.', text: 'A 30-minute demo, shaped around the modules you care about.' });
-const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jsonLd];
+const schema = [breadcrumbSchema(Astro.site!, trail, pagePath(Astro.url)), ...jsonLd];
 ---
 
 <SiteLayout title={title} description={description} jsonLd={schema} noindex={noindex}>
@@ -50,7 +50,7 @@ const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jso
         </div>
         {
           (art || hasAside) && (
-            <div class="art" data-art={art || undefined}>
+            <div class:list={["art", !art && "art--static"]} data-art={art || undefined}>
               {art && <canvas aria-hidden="true" />}
               {hasAside && (
                 <div class="art__float">
@@ -72,7 +72,7 @@ const schema = [breadcrumbSchema(Astro.site!, trail, Astro.url.pathname), ...jso
               <h2>{ctaBox.heading}</h2>
               <p>{ctaBox.text}</p>
             </div>
-            <a class="btn btn--rose btn--lg" href="/book-demo/">
+            <a class="btn btn--rose btn--lg" href="/book-demo">
               Book a 30-min demo
               <span class="arr">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

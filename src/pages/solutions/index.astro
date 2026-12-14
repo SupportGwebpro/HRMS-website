@@ -24,7 +24,7 @@ const groups = [...new Set(entries.map(([, s]) => s.group))];
             {entries
               .filter(([, s]) => s.group === g)
               .map(([id, s]) => (
-                <a class="pcard rv" href={`/solutions/${id}/`}>
+                <a class="pcard rv" href={`/solutions/${id}`}>
                   <span class="tile-ic" set:html={s.ic} />
                   <h3>{s.name}</h3>
                   <p>{s.title}</p>
@@ -42,7 +42,7 @@ const groups = [...new Set(entries.map(([, s]) => s.group))];
       <div class="grid grid--3">
         {
           Object.entries(compliance).map(([id, c]) => (
-            <a class="pcard rv" href={`/compliance/${id}/`}>
+            <a class="pcard rv" href={`/compliance/${id}`}>
               <span class="tag">{c.code}</span>
               <h3>{c.title}</h3>
               <p>{c.lede}</p>

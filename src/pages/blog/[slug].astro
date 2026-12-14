@@ -2,7 +2,7 @@
 // Blog posts. Copy: src/content/data/posts.json (body blocks: p, h, ul, ol, q).
 import InnerPage from '@/layouts/InnerPage.astro';
 import posts from '@/content/data/posts.json';
-import { articleSchema } from '@/helpers/structured-data';
+import { articleSchema, pagePath } from '@/helpers/structured-data';
 
 export function getStaticPaths() {
   return posts.map(p => ({ params: { slug: p.slug }, props: { p } }));
@@ -20,8 +20,8 @@ const ART: Record<string, string> = { "five-logins-cost": "merge", "leave-policy
   eyebrow={`${p.kind} · ${date} · ${p.read} min read`}
   heading={p.title}
   lead={p.sum}
-  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Blog', href: '/resources/#blog' }, { label: p.title }]}
-  jsonLd={[articleSchema(Astro.site!, { title: p.title, description: p.sum, date: p.date, path: Astro.url.pathname })]}
+  crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Blog', href: '/resources#blog' }, { label: p.title }]}
+  jsonLd={[articleSchema(Astro.site!, { title: p.title, description: p.sum, date: p.date, path: pagePath(Astro.url) })]}
 >
   <section class="sheet">
     <div class="wrap sec-sm">
@@ -50,7 +50,7 @@ const ART: Record<string, string> = { "five-logins-cost": "merge", "leave-policy
       <div class="grid grid--3">
         {
           more.map(x => (
-            <a class="pcard rv" href={`/blog/${x.slug}/`}>
+            <a class="pcard rv" href={`/blog/${x.slug}`}>
               <span class="tag">{x.kind}</span>
               <h3>{x.title}</h3>
               <p>{x.sum}</p>

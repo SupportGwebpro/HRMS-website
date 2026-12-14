@@ -19,7 +19,7 @@ const mods = products.filter(p => s.mods.includes(p.id));
   eyebrow={`${s.ind} · ${s.reg} · ${s.people} people`}
   heading={s.co}
   lead={`“${s.quote}” ${s.who}, ${s.role}`}
-  crumbs={[{ label: 'Customers', href: '/customers/' }, { label: s.co }]}
+  crumbs={[{ label: 'Customers', href: '/customers' }, { label: s.co }]}
 >
   <section class="sheet sheet--tone">
     <div class="wrap sec-sm">
@@ -33,7 +33,7 @@ const mods = products.filter(p => s.mods.includes(p.id));
       <div class="split__side">
         <span class="mono eyebrow">Modules used</span>
         <div class="grid" style="margin-top:20px">
-          {mods.map(p => <a class="row-link" href={`/${p.slug}/`}><b>{p.name}</b><span>→</span></a>)}
+          {mods.map(p => <a class="row-link" href={`/${p.slug}`}><b>{p.name}</b><span>→</span></a>)}
         </div>
         <p class="card-note" style="margin-top:20px">Company, people and figures are sample data.</p>
       </div>

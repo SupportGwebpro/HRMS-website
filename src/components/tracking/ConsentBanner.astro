@@ -4,16 +4,11 @@
 // ahr-consent = { analytics, marketing, at } and pushed to GTM as the `consent_update` event.
 // Any element with [data-consent-open] (footer "Cookie settings") opens it again.
 // Browsers sending Global Privacy Control start with marketing switched off.
-const gtmId = import.meta.env.PUBLIC_GTM_ID;
 ---
-
-{gtmId && (
-  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-)}
 
 <section class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-h" aria-describedby="cc-p" hidden>
   <h2 class="cc__h" id="cc-h">Cookies, your call</h2>
-  <p class="cc__p" id="cc-p">We use analytics to see which pages help and ad cookies to measure our campaigns. Nothing loads until you choose. <a href="/cookies/">Cookie policy</a></p>
+  <p class="cc__p" id="cc-p">We use analytics to see which pages help and ad cookies to measure our campaigns. Nothing loads until you choose. <a href="/cookies">Cookie policy</a></p>
   <div class="cc__opts" id="cc-opts" hidden>
     <label class="cc__opt"><input type="checkbox" checked disabled /> <span><strong>Essential</strong> Keeps the site and your choices working.</span></label>
     <label class="cc__opt"><input type="checkbox" id="cc-a" /> <span><strong>Analytics</strong> Anonymous page and form statistics (Google Analytics).</span></label>

@@ -16,7 +16,7 @@ import services from '@/content/data/services.json';
       <div class="grid grid--3 grid--feature" style="margin-top:0">
         {
           Object.entries(services).map(([id, s]) => (
-            <a class="pcard rv" href={`/services/${id}/`}>
+            <a class="pcard rv" href={`/services/${id}`}>
               <span class="tile-ic" set:html={s.ic} />
               <h3>{s.name}</h3>
               <p>{s.lede}</p>
@@ -24,7 +24,7 @@ import services from '@/content/data/services.json';
             </a>
           ))
         }
-        <a class="pcard rv" href="/partners/">
+        <a class="pcard rv" href="/partners">
           <h3>Partner program</h3>
           <p>For HR consultants and payroll firms who implement ActyvateHR for their clients.</p>
           <span class="more">Become a partner →</span>

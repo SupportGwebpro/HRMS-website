@@ -17,7 +17,7 @@ import stories from '@/content/data/stories.json';
       <div class="grid grid--3" style="margin-top:0">
         {
           stories.map(s => (
-            <a class="pcard rv" href={`/customers/${s.id}/`}>
+            <a class="pcard rv" href={`/customers/${s.id}`}>
               <span class="tag">{s.ind} · {s.reg}</span>
               <h3>“{s.quote}”</h3>
               <p>

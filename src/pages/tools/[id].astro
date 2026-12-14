@@ -66,7 +66,7 @@ const m = meta[id];
   eyebrow={m.eyebrow}
   heading={m.heading}
   lead={m.lead}
-  crumbs={[{ label: 'Resources', href: '/resources/' }, { label: 'Free tools', href: '/tools/' }, { label: title }]}
+  crumbs={[{ label: 'Resources', href: '/resources' }, { label: 'Free tools', href: '/tools' }, { label: title }]}
   cta={{ heading: 'Want this built into your HR system?', text: 'ActyvateHR handles leave, attendance, payroll exports and offer letters in one place.' }}
 >
   <section class="sheet sheet--tone">
@@ -176,7 +176,7 @@ const m = meta[id];
       </div>
 
       <nav class="tabs" aria-label="Free tools">
-        {list.map(([tid, ttitle]) => <a href={`/tools/${tid}/`} aria-current={tid === id ? 'page' : undefined}>{ttitle}</a>)}
+        {list.map(([tid, ttitle]) => <a href={`/tools/${tid}`} aria-current={tid === id ? 'page' : undefined}>{ttitle}</a>)}
       </nav>
     </div>
   </section>

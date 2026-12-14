@@ -21,10 +21,10 @@ const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "
   eyebrow={`${s.group} · ${s.name}`}
   heading={s.title}
   lead={s.lede}
-  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: s.name }]}
+  crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: s.name }]}
 >
   <div slot="hero-actions" class="hero__ctas">
-    <a class="btn btn--ink btn--lg" href="/book-demo/">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    <a class="btn btn--ink btn--lg" href="/book-demo">Book a demo<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
   </div>
   <div slot="aside" class="stats" style="--n:1;margin-top:0">
     <div><strong class="num">{s.stat[0]}</strong><span>{s.stat[1]}</span></div>
@@ -62,7 +62,7 @@ const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "
       <div class="grid grid--3">
         {
           mods.map(p => (
-            <a class="pcard rv" href={`/${p.slug}/`}>
+            <a class="pcard rv" href={`/${p.slug}`}>
               <span class="tile-ic" set:html={p.ic} />
               <h3>{p.name}</h3>
               <p>{p.h}</p>
@@ -73,7 +73,7 @@ const ART: Record<string, string> = { owners: "chart", "hr-managers": "orbit", "
       </div>
       {
         story && (
-          <a class="row-link rv" style="margin-top:28px" href={`/customers/${story.id}/`}>
+          <a class="row-link rv" style="margin-top:28px" href={`/customers/${story.id}`}>
             <span>
               <b>“{story.quote}”</b>
               <br />

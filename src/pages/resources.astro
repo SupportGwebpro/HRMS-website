@@ -23,7 +23,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
       <div class="grid grid--3">
         {
           posts.map(p => (
-            <a class="pcard rv" href={`/blog/${p.slug}/`}>
+            <a class="pcard rv" href={`/blog/${p.slug}`}>
               <span class="tag">{p.kind} · {fmt(p.date)}</span>
               <h3>{p.title}</h3>
               <p>{p.sum}</p>
@@ -45,7 +45,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
               <span class="tag">Guide · {g.pages} pages</span>
               <h3>{g.title}</h3>
               <p>{g.sum}</p>
-              <a class="more" href="/contact/">Request the guide →</a>
+              <a class="more" href="/contact">Request the guide →</a>
             </article>
           ))
         }
@@ -59,7 +59,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numer
       <div class="grid">
         {
           webinars.map(w => (
-            <a class="row-link rv" href="/contact/">
+            <a class="row-link rv" href="/contact">
               <span>
                 <b>{w.title}</b>
                 <br />

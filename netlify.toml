@@ -20,35 +20,41 @@
 #   to = "/new-page/"
 #   status = 301
 
+# AI screening page renamed (Dec 2026).
+[[redirects]]
+  from = "/ai-screening-candidate/"
+  to = "/ai-candidate-screening"
+  status = 301
+
 # Product pages moved from /product/<id>/ to the top level (Dec 2026); /product/ itself was removed.
 [[redirects]]
   from = "/product/hiring/"
-  to = "/ai-screening-candidate/"
+  to = "/ai-candidate-screening"
   status = 301
 
 [[redirects]]
   from = "/product/assessments/"
-  to = "/ai-candidate-assessment/"
+  to = "/ai-candidate-assessment"
   status = 301
 
 [[redirects]]
   from = "/product/attendance/"
-  to = "/attendance-and-leave/"
+  to = "/attendance-and-leave"
   status = 301
 
 [[redirects]]
   from = "/product/reviews/"
-  to = "/performance-management-system/"
+  to = "/performance-management-system"
   status = 301
 
 [[redirects]]
   from = "/product/growth/"
-  to = "/growth-paths/"
+  to = "/growth-paths"
   status = 301
 
 [[redirects]]
   from = "/product/assistant/"
-  to = "/ai-assistant/"
+  to = "/ai-assistant"
   status = 301
 
 [[redirects]]

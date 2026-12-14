@@ -1,8 +1,8 @@
 [
  {
   "id": "hiring",
-  "slug": "ai-screening-candidate",
-  "name": "AI Screening Candidate",
+  "slug": "ai-candidate-screening",
+  "name": "AI Candidate Screening",
   "m": "Hire",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
   "c": "c1",
@@ -10,55 +10,116 @@
    17,
    16
   ],
-  "h": "Hire the right person, then hand them a ready record.",
-  "lede": "Post a role once, screen candidates together and turn an accepted offer into an employee record without typing anything twice.",
+  "h": "Too many resumes? AI hands you the shortlist.",
+  "lede": "ActyvateHR pulls applicants from Naukri and your job boards, ranks every resume, runs the first-round AI call and puts the best fits on your calendar.",
   "pts": [
    [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-megaphone\"/></svg>",
-    "Post once, reach everywhere",
-    "Publish to your careers page and job boards from a single form, with approvals built in."
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-tray-arrow-down\"/></svg>",
+    "Pull from every job board",
+    "Profiles from Naukri and your other job-portal posts flow straight into screening. One list, every source."
    ],
    [
-    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-kanban\"/></svg>",
-    "One shared pipeline",
-    "Recruiters and managers screen, schedule and score candidates on the same board."
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-target\"/></svg>",
+    "Score against your criteria",
+    "Set must-have skills, experience, location and notice period once. AI checks every applicant against them."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-phone\"/></svg>",
+    "AI first-round call",
+    "AI calls shortlisted applicants, asks your screening questions and writes up the answers beside the resume."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-list-checks\"/></svg>",
+    "A shortlist you can act on",
+    "Open the role and see the best fits on top. Move them to an assessment or interview in one click."
+   ],
+   [
+    "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-calendar-check\"/></svg>",
+    "Interviews on your calendar",
+    "Strong candidates land straight on your team's calendar. No back-and-forth to find a slot."
    ],
    [
     "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-identification-card\"/></svg>",
-    "Offer to day one",
-    "An accepted offer becomes a record with documents, manager and start date already set."
+    "Hire without retyping",
+    "When you make the offer, the candidate becomes an employee record. Nothing gets typed twice."
    ]
   ],
   "how": [
    [
-    "Open the role",
-    "Pick a template, set the budget band and send it for approval."
+    "Set what good looks like",
+    "Add the role and your must-haves. Reuse the criteria for the next opening."
    ],
    [
-    "Screen together",
-    "Scorecards keep every interviewer judging the same skills."
+    "Connect your job boards",
+    "Applicants from Naukri and your other boards pull in on their own."
    ],
    [
-    "Offer and onboard",
-    "Send the offer, collect documents and plan the first week."
+    "Let AI screen and call",
+    "AI ranks every resume and runs the first-round call interview."
+   ],
+   [
+    "Pick from the shortlist",
+    "Review the top fits, book interviews and send the offer from the same place."
    ]
   ],
   "st": [
    [
-    "-38%",
-    "time to hire"
+    "10×",
+    "faster screening"
    ],
    [
-    "19 days",
-    "average time to offer"
+    "Round 1",
+    "run by AI call interviews"
    ],
    [
     "1 click",
-    "candidate to employee"
+    "shortlist to employee record"
    ]
   ],
-  "vis": "<div class=\"row\"><b>Data analyst · Pune</b><span class=\"tag\">Open 18 days</span></div><div class=\"funnel\"><div><span>Applied</span><b>312</b></div><div><span>Screened</span><b>96</b></div><div><span>Interviewed</span><b>28</b></div><div><span>Hired</span><b>9</b></div></div>",
-  "line": "This is hiring. Post once, screen together, and every new hire arrives with a ready record."
+  "vis": "<div class=\"sl\"><div class=\"row\"><b>Data analyst · Pune</b><span class=\"tag\">Screened today</span></div><div class=\"sl__flow\"><div><strong>312</strong><span>resumes in</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>42</strong><span>AI calls</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>6</strong><span>worth calling</span></div></div><p class=\"sl__cap\">Top of your shortlist</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">PS</span><div><b>Priya Sharma</b><small>SQL, Python · 4 yrs · Pune</small></div><span class=\"sl__score\">94<small>% match</small></span></li><li><span class=\"sl__ava\">AM</span><div><b>Arjun Mehta</b><small>SQL, Power BI · 5 yrs · Pune</small></div><span class=\"sl__score\">91<small>% match</small></span></li><li><span class=\"sl__ava\">NI</span><div><b>Neha Iyer</b><small>Python, Tableau · 3 yrs · Remote</small></div><span class=\"sl__score\">88<small>% match</small></span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>AI call done for all 6</span><span class=\"sl__btn\">Book interviews</span></div></div>",
+  "line": "You decide what a good hire looks like. AI does the reading and the first call. Your team spends its time on the final few.",
+  "pains": [
+   [
+    "Hundreds of resumes land for one opening, and one recruiter has to read them all.",
+    "AI reads every resume as it arrives and ranks it against the role. Nobody gets missed for applying late."
+   ],
+   [
+    "Applicants sit across Naukri, other job boards, email and referrals.",
+    "Every source flows into one ranked list. No downloading, no copy-paste between tabs."
+   ],
+   [
+    "Your team spends days on screening calls that end in two minutes.",
+    "AI runs the first-round call interview with your questions and writes up the answers. Your team only calls people who already fit."
+   ],
+   [
+    "Two recruiters, two opinions on the same candidate.",
+    "One set of criteria per role. Every candidate is scored the same way, so the shortlist is easy to defend."
+   ]
+  ],
+  "faq": [
+   [
+    "Which job boards does it pull applicants from?",
+    "Naukri and the other job boards you post to. Tell us your sources in the demo and we will show them connected."
+   ],
+   [
+    "Does the AI decide who gets hired?",
+    "No. AI ranks applicants and runs the first-round call. Your team decides who moves forward, and nothing goes to a candidate without a person approving it."
+   ],
+   [
+    "What does the AI call interview ask?",
+    "The screening questions you set for the role, such as notice period, expected CTC, location and core skills. The answers sit next to the resume."
+   ],
+   [
+    "Can we use screening without the rest of ActyvateHR?",
+    "Yes. Switch on screening on its own. Add assessments, attendance or performance later, and every hire is already on the same record."
+   ],
+   [
+    "How is it priced?",
+    "Per active employee per month, by the modules you choose. You get a written quote after the demo."
+   ]
+  ],
+  "still": true,
+  "story": false
  },
  {
   "id": "assessments",
