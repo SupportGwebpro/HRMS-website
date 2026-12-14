@@ -10,7 +10,7 @@
    17,
    16
   ],
-  "h": "Too many resumes? Get the shortlist.",
+  "h": "Too many resumes? AI hands you the shortlist.",
   "lede": "ActyvateHR pulls applicants from Naukri and your job boards, ranks every resume, runs the first-round AI call and puts the best fits on your calendar.",
   "pts": [
    [
@@ -68,12 +68,12 @@
     "faster screening"
    ],
    [
-    "Round 1",
-    "run by AI call interviews"
+    "100%",
+    "of applicants read by AI"
    ],
    [
     "1 click",
-    "shortlist to employee record"
+    "from shortlist to interview"
    ]
   ],
   "vis": "<div class=\"sl\"><div class=\"row\"><b>Data analyst · Pune</b><span class=\"tag\">Screened today</span></div><div class=\"sl__flow\"><div><strong>312</strong><span>resumes in</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div><strong>42</strong><span>AI calls</span></div><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-arrow-right\"/></svg><div class=\"is-hi\"><strong>6</strong><span>worth calling</span></div></div><p class=\"sl__cap\">Top of your shortlist</p><ol class=\"sl__list\"><li><span class=\"sl__ava\">PS</span><div><b>Priya Sharma</b><small>SQL, Python · 4 yrs · Pune</small></div><span class=\"sl__score\">94<small>% match</small></span></li><li><span class=\"sl__ava\">AM</span><div><b>Arjun Mehta</b><small>SQL, Power BI · 5 yrs · Pune</small></div><span class=\"sl__score\">91<small>% match</small></span></li><li><span class=\"sl__ava\">NI</span><div><b>Neha Iyer</b><small>Python, Tableau · 3 yrs · Remote</small></div><span class=\"sl__score\">88<small>% match</small></span></li></ol><div class=\"sl__foot\"><span><svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-check-circle-fill\"/></svg>AI call done for all 6</span><span class=\"sl__btn\">Book interviews</span></div></div>",
@@ -143,7 +143,7 @@
    ]
   },
   "kw": "AI candidate screening",
-  "defn": "AI candidate screening uses AI to read every application, score it against the must-haves for a role and run the first-round call, so recruiters only spend time on people who already fit. ActyvateHR pulls applicants from Naukri and your other job boards, ranks every resume and puts the best fits on your calendar.",
+  "defn": "AI candidate screening uses AI to read every application, score it against the must-haves for a role and run the first-round call, so recruiters only spend time on people who actually fit. ActyvateHR pulls applicants from Naukri and your other job boards, ranks every resume and puts the best fits on your calendar.",
   "vs": [
    "Manual screening",
    "With ActyvateHR"

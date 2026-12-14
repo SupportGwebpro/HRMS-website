@@ -36,7 +36,7 @@ const solutionGroup = (group: string): NavItem[] =>
 
 // Products shown in the menu, in order. Other modules keep their pages but are not linked here.
 // Names and URL slugs live in src/content/data/products.json.
-const MENU_PRODUCTS = ['hiring', 'assessments', 'attendance', 'reviews'];
+export const MENU_PRODUCTS = ['hiring', 'assessments', 'attendance', 'reviews'];
 
 export const NAV: NavMenu[] = [
   {

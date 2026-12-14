@@ -5,12 +5,13 @@ import InnerPage from '@/layouts/InnerPage.astro';
 import products from '@/content/data/products.json';
 import stories from '@/content/data/stories.json';
 import { faqSchema } from '@/helpers/structured-data';
+import { MENU_PRODUCTS } from '@/settings/nav';
 
 interface Props {
   id: string;
 }
 const p = products.find(x => x.id === Astro.props.id)!;
-const others = products.filter(x => x.id !== p.id);
+const others = products.filter(x => x.id !== p.id && MENU_PRODUCTS.includes(x.id));
 // story: false hides the customer story; still: true swaps the 3D hero scene for the static visual alone.
 const story = (p as { story?: boolean }).story === false ? undefined : stories.find(s => s.mods.includes(p.id));
 const still = (p as { still?: boolean }).still === true;
@@ -55,7 +56,10 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
       <section class="sheet">
         <div class="wrap sec-sm defn">
           <h2 class="sec-title rv">What is {kwLower}?</h2>
-          <p class="lead rv">{defn}</p>
+          <div class="defn__card rv">
+            <span class="mono defn__tag">Definition</span>
+            <p>{defn}</p>
+          </div>
         </div>
       </section>
     )
@@ -67,14 +71,24 @@ const ART: Record<string, string> = { hiring: "funnel", assessments: "scorecard"
         <div class="wrap sec-sm">
           <h2 class="sec-title rv">{painsH}</h2>
           {painsSub && <p class="lead rv sec-sub">{painsSub}</p>}
-          <ul class="pfix">
-            {pains.map(([pain, fix], i) => (
-              <li class="rv" style={`--d:${i * 0.06}s`}>
-                <p class="pfix__pain"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-x-circle" /></svg>{vsA}</span>{pain}</p>
-                <p class="pfix__fix"><span class="mono"><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-check-circle-fill" /></svg>{vsB}</span>{fix}</p>
-              </li>
-            ))}
-          </ul>
+          <div class="cmp rv">
+            <div class="cmp__in">
+              <div class="cmp__head" aria-hidden="true">
+                <span />
+                <span class="mono"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-x-circle" /></svg>{vsA}</span>
+                <span class="mono"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><use href="/icons.svg#pi-check-circle-fill" /></svg>{vsB}</span>
+              </div>
+              <ol class="cmp__rows">
+                {pains.map(([pain, fix], i) => (
+                  <li>
+                    <span class="cmp__n mono">{String(i + 1).padStart(2, '0')}</span>
+                    <p class="cmp__pain" data-l={vsA}>{pain}</p>
+                    <p class="cmp__fix" data-l={vsB}>{fix}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
     )

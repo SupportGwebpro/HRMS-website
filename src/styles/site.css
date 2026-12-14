@@ -492,19 +492,33 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
   .ft-bar{border-radius:20px}
 }
 
-/* Product page: problem -> fix pairs */
-.pfix{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;gap:12px}
-.sec-sub{max-width:60ch;margin-top:12px}
-.sec-body{margin-top:clamp(28px,3vw,44px)}
-.pfix li{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.pfix p{margin:0;padding:22px 24px;display:grid;align-content:start;gap:10px;line-height:1.5}
-.pfix .mono{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.pfix .mono .icon{width:18px;height:18px}
-.pfix__pain{background:var(--ground);color:var(--ink-2)}
-.pfix__pain .mono{color:var(--ink-2)}
-.pfix__fix{background:var(--accent-soft);color:var(--ink);font-weight:500}
-.pfix__fix .mono{color:var(--accent)}
-@media (max-width:720px){.pfix li{grid-template-columns:1fr}}
+/* Product page: manual vs ActyvateHR comparison (one table, one header row) */
+.cmp{margin-top:clamp(28px,3vw,44px);padding:6px;border-radius:30px;background:rgba(15,36,64,.035);box-shadow:0 0 0 1px var(--line)}
+.cmp__in{border-radius:24px;overflow:hidden;background:var(--panel);box-shadow:0 1px 2px rgba(15,36,64,.04),0 30px 60px -40px rgba(15,36,64,.25)}
+.cmp__head,.cmp__rows li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr)}
+.cmp__head>span{display:flex;align-items:center;gap:8px;padding:18px 28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.cmp__head>span:last-child{background:var(--accent-soft);color:var(--accent)}
+.cmp__head .icon{width:18px;height:18px}
+.cmp__rows{list-style:none;margin:0;padding:0}
+.cmp__rows li{border-top:1px solid var(--line)}
+.cmp__n{display:flex;align-items:flex-start;justify-content:center;padding:26px 0;font-size:13px;color:var(--ink-2);opacity:.7}
+.cmp__rows p{margin:0;padding:24px 28px;font-size:clamp(16px,1.15vw,17.5px);line-height:1.55}
+.cmp__pain{color:var(--ink-2)}
+.cmp__fix{background:var(--accent-soft);color:var(--ink);font-weight:500}
+@media (max-width:760px){
+  .cmp__head{display:none}
+  .cmp__rows li{grid-template-columns:1fr;border-top:0}
+  .cmp__rows li+li{border-top:1px solid var(--line)}
+  .cmp__n{justify-content:flex-start;padding:20px 20px 0}
+  .cmp__rows p{padding:10px 20px 18px}
+  .cmp__rows p::before{content:attr(data-l);display:block;margin-bottom:6px;font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .cmp__fix::before{color:var(--accent)!important}
+  .cmp__fix{padding-top:16px!important}
+}
+/* Product page: "What is ..." definition card */
+.defn__card{padding:clamp(24px,2.6vw,36px);border-radius:28px;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 30px 60px -44px rgba(15,36,64,.3)}
+.defn__card p{margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--ink)}
+.defn__tag{display:inline-block;margin-bottom:14px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 
 /* Static hero visual (no 3D scene): sits in place, no float or tilt */
 .art.art--static{min-height:0;padding-top:0;display:grid;align-items:center}
@@ -537,5 +551,4 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 /* Product pages: keyword title + promise in one h1, and the "What is ..." block */
 .page-hero h1 .h1__sub{display:block;margin-top:.18em;font-size:.56em;line-height:1.12;letter-spacing:-.03em;color:var(--accent)}
 .defn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:start}
-.defn .lead{margin:0;font-size:clamp(17px,1.4vw,20px)}
 @media (max-width:900px){.defn{grid-template-columns:1fr}}
