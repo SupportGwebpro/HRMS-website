@@ -551,13 +551,12 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .fchart .days{display:grid;grid-template-columns:1fr;gap:9px;height:auto;margin-top:0}
 .fchart .days div{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;align-items:center;gap:12px;height:auto}
 .fchart .days span{order:1;font-size:12px;color:var(--ink-2);line-height:16px}
-.fchart .days i{order:2;position:relative;display:block;width:100%;max-width:none;height:8px;border-radius:2px;background:rgba(18,50,91,.08);transform:none;overflow:hidden;align-self:center}
-.fchart .days i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--h);background:var(--ink);transform-origin:left;transition:transform 1s var(--ease)}
-.js .card:not(.in) .fchart .days i::after{transform:scaleX(.05)}
+.fchart .days i{order:2;display:flex;gap:2px;width:100%;max-width:none;background:none;height:8px;border-radius:2px;overflow:hidden;align-self:center;transform-origin:left;transition:transform 1s var(--ease)}
+.fchart .days s{display:block;flex:0 1 auto;min-width:0;width:var(--w);height:100%}
+.js .card:not(.in) .fchart .days i{transform:scaleX(.05)}
 .fchart .days b{order:3;text-align:right;font-size:12px;font-weight:600;color:var(--ink);line-height:16px}
-.fchart .days .low i::after{background:#00A3F9}
 .fchart .days .low b,.fchart .days .low span{color:#0a8fe0}
-@media (prefers-reduced-motion:reduce){.fchart .days i::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.fchart .days i{transition:none}}
 
 /* Static hero card on inner pages (HeroCard.astro) */
 .hcard .sl__list small{white-space:normal}
