@@ -1,7 +1,6 @@
 // Site menu: drives the header mega menu, the mobile menu and the footer columns.
 import products from '@/content/data/products.json';
 import solutions from '@/content/data/solutions.json';
-import services from '@/content/data/services.json';
 import tools from '@/content/data/tools.json';
 
 export interface NavItem {
@@ -35,6 +34,14 @@ const solutionGroup = (group: string): NavItem[] =>
       return { label: m ? m[1] : s.name, desc: m ? `${m[2]} people` : undefined, href: `/solutions/${id}/`, icon: id === 'owners' ? 'pi-briefcase' : iconId(s.ic) }; // owners and mid-size share an icon in the data
     });
 
+// Products shown in the menu, in order, with menu labels. Other modules keep their pages but are not linked here.
+const MENU_PRODUCTS: Record<string, string> = {
+  hiring: 'AI Screening Candidate',
+  assessments: 'AI Candidate Assessment',
+  attendance: 'Attendance and leave',
+  reviews: 'Performance Management System',
+};
+
 export const NAV: NavMenu[] = [
   {
     key: 'products',
@@ -42,16 +49,10 @@ export const NAV: NavMenu[] = [
     groups: [
       {
         heading: 'The platform',
-        items: products.map(p => ({ label: p.name, href: `/product/${p.id}/`, desc: p.h, icon: iconId(p.ic) })),
-      },
-      {
-        heading: 'Explore',
-        items: [
-          { label: 'Try ActyvateHR AI', href: '/#ask', desc: 'Ask the assistant with sample data', icon: 'pi-sparkle' },
-          { label: 'Integrations', href: '/integrations/', desc: 'Connect the tools you use', icon: 'pi-plugs-connected' },
-          { label: 'ActyvateHR vs spreadsheets', href: '/compare/spreadsheets/', desc: 'What changes when you switch', icon: 'pi-scales' },
-          { label: 'ActyvateHR vs legacy HRMS', href: '/compare/legacy-hrms/', desc: 'Why teams move', icon: 'pi-arrows-left-right' },
-        ],
+        items: Object.entries(MENU_PRODUCTS).map(([id, label]) => {
+          const p = products.find(x => x.id === id)!;
+          return { label, href: `/product/${p.id}/`, desc: p.h, icon: iconId(p.ic) };
+        }),
       },
     ],
     feature: { heading: 'Talk to ActyvateHR', text: 'The voice guide explains every module and answers out loud.', cta: 'Book a demo', href: '/#book' },
@@ -73,21 +74,6 @@ export const NAV: NavMenu[] = [
       { heading: 'By industry', items: solutionGroup('By industry') },
     ],
     feature: { heading: 'See it by role', text: 'Owners, HR and team leads each get their own view of the same record.', cta: 'For HR managers', href: '/solutions/hr-managers/' },
-  },
-  {
-    key: 'services',
-    label: 'Services',
-    groups: [
-      {
-        heading: 'We do it with you',
-        cols: 3,
-        items: [
-          ...Object.entries(services).map(([id, s]) => ({ label: s.name, href: `/services/${id}/`, desc: s.title, icon: iconId(s.ic) })),
-          { label: 'Partner program', href: '/partners/', desc: 'For HR consultants and payroll firms', icon: 'pi-handshake' },
-        ],
-      },
-    ],
-    feature: { heading: 'Live in 3 to 4 weeks', text: 'Most teams under 500 people run their first payroll-ready month inside a month.', cta: 'Plan my rollout', href: '/#book' },
   },
   {
     key: 'resources',
@@ -121,24 +107,21 @@ export const NAV: NavMenu[] = [
     feature: { heading: 'The 2026 HR stack report', text: 'What growing companies use to run people ops, and what they dropped (sample survey).', cta: 'Get the guide', href: '/resources/#guides' },
   },
   { key: 'pricing', label: 'Pricing', href: '/pricing/' },
+  { key: 'integrations', label: 'Integrations', href: '/integrations/' },
   {
-    key: 'company',
-    label: 'Company',
+    key: 'about',
+    label: 'About us',
     groups: [
       {
         heading: 'ActyvateHR',
         items: [
           { label: 'About us', href: '/about/', desc: 'Why we are building ActyvateHR', icon: 'pi-info' },
-          { label: 'Customers', href: '/customers/', desc: 'Stories from teams like yours', icon: 'pi-star' },
           { label: 'Trust and security', href: '/trust/', desc: 'How we protect people data', icon: 'pi-shield-check' },
-          { label: 'Careers', href: '/careers/', desc: 'Join the team', icon: 'pi-briefcase' },
-          { label: 'Press', href: '/press/', desc: 'News and media kit', icon: 'pi-newspaper' },
-          { label: 'Contact', href: '/contact/', desc: 'Talk to sales or support', icon: 'pi-envelope-simple' },
         ],
       },
     ],
-    feature: { heading: 'Customer stories', text: 'How a 640-person plant cut payroll corrections by 62 percent (sample).', cta: 'Read stories', href: '/customers/' },
   },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
 ];
 
 export const LEGAL_LINKS: NavItem[] = [
