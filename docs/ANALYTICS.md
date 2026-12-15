@@ -10,7 +10,7 @@ The code holds a single ID: the **Google Tag Manager** container (`PUBLIC_GTM_ID
 | Event | When | Variables |
 |---|---|---|
 | `consent_update` | Visitor makes or changes a cookie choice | `consent_analytics`, `consent_marketing` (true/false) |
-| `generate_lead` | A lead form was sent successfully | `form_name` (`book-demo`, `contact`, `quote`, `newsletter`), plus `company_size`, `region`, `modules_count`, `services_count`, `employees`, `currency` where relevant |
+| `generate_lead` | A lead form was sent successfully | `form_name` (`book-demo`, `contact`, `quote`), plus `company_size`, `region`, `modules_count`, `services_count`, `employees`, `currency` where relevant |
 
 No name, email or phone ever goes into the dataLayer.
 

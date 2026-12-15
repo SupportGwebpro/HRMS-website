@@ -1,82 +1,68 @@
 ---
 // Contact: two-step enquiry form (services first, then details) and the sales, support and security routes.
-// Sample site: the form validates and confirms, but nothing is sent yet.
+// The form sends through helpers/lead.ts to Netlify Forms (docs/FORMS.md).
 import InnerPage from '@/layouts/InnerPage.astro';
-import HeroCard from '@/components/common/HeroCard.astro';
 import Icon from '@/components/common/Icon.astro';
 import regions from '@/content/data/regions.json';
 
 const SERVICES = ['Screening', 'Assessments', 'Performance', 'Attendance', 'Support', 'Other'];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
-const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pick a topic', s: SERVICES.slice(0, 4).join(', ') }, { ic: '2', t: 'Add your details', s: 'Name, work email and team size' }, { ic: 'pi-envelope-simple', t: 'The right team replies', s: 'Sales, support or security' }] };
 ---
 
 <InnerPage art={false}
   title="Contact"
   description="Talk to ActyvateHR sales, support or security. Tell us what you need and we reply within one business day."
-  eyebrow="Say hello"
-  heading="Talk to a person about your HR setup."
-  lead="Ask about a module, pricing or a partnership, and the right team will reply. Need help with the product? Visit the help center."
-  crumbs={[{ label: 'Company' }, { label: 'Contact' }]}
+  crumbs={[{ label: 'Contact' }]}
 >
-  <HeroCard slot="aside" {...hero} />
-  <div slot="hero-actions" class="hero__ctas">
-    <a class="btn btn--ink btn--lg" href="#enquiry">Send us a message<span class="arr" set:html={arrow} /></a>
-    <a class="btn btn--tone" href="/help">Help center</a>
-  </div>
+  <div slot="hero" class="ct" id="enquiry">
+    <div class="ct__copy">
+      <h1 class="ct__say">How can<br />we help?</h1>
+      <p class="ct__lead">Ask about a module, pricing or a partnership, and the right team will reply. Need help with the product? Visit the <a href="/help">help center</a>.</p>
+    </div>
 
-  <section class="sheet sheet--tone" id="enquiry">
-    <div class="wrap sec-sm ct">
-      <div class="ct__copy">
-        <h2 class="ct__say rv">Say<br />hello</h2>
-        <p class="ct__lead rv">Tell us what you want to fix first. We reply within one business day and route you to someone who knows your region.</p>
-        <p class="card-note rv">Looking for <a href="/help">support</a> instead?</p>
-      </div>
+    <div class="bk ct__form" data-ct>
+      <form novalidate>
+        <div class="ct-steps" aria-hidden="true"><span class="on" data-pill="1"><i>1</i>Services</span><span data-pill="2"><i>2</i>Your details</span></div>
 
-      <div class="bk ct__form rv" data-ct>
-        <form novalidate>
-          <div class="ct-steps" aria-hidden="true"><span class="on" data-pill="1"><i>1</i>Services</span><span data-pill="2"><i>2</i>Your details</span></div>
-
-          <div class="ct-pane" data-pane="1">
-            <fieldset class="ct-svc">
-              <legend>What can we help with? <small>Pick one or more</small></legend>
-              <div class="ct-chips">
-                {SERVICES.map(v => <label><input type="checkbox" name="svc" value={v} /><span>{v}</span></label>)}
-              </div>
-              <p class="ct-err" data-err="svc" hidden>Pick at least one service.</p>
-            </fieldset>
-            <p class="ct-note" data-note aria-live="polite">Pick one or more services and we will tailor the conversation.</p>
-            <div class="field">
-              <label for="ct-msg">Message</label>
-              <textarea id="ct-msg" name="message" rows="5" maxlength="4000" required placeholder="Tell us about your team and what you want to fix first."></textarea>
-              <p class="ct-err" data-err="message" hidden>Add a short message.</p>
+        <div class="ct-pane" data-pane="1">
+          <fieldset class="ct-svc">
+            <legend>Choose a service <small>Pick one or more</small></legend>
+            <div class="ct-chips">
+              {SERVICES.map(v => <label><input type="checkbox" name="svc" value={v} /><span>{v}</span></label>)}
             </div>
-            <button class="btn btn--ink ct-wide" type="button" data-next>Next: your details<span class="arr" set:html={arrow} /></button>
+            <p class="ct-err" data-err="svc" hidden>Pick at least one service.</p>
+          </fieldset>
+          <p class="ct-note" data-note aria-live="polite"></p>
+          <div class="field">
+            <label for="ct-msg">Message</label>
+            <textarea id="ct-msg" name="message" rows="3" maxlength="4000" required placeholder="Tell us about your team and what you want to fix first."></textarea>
+            <p class="ct-err" data-err="message" hidden>Add a short message.</p>
           </div>
-
-          <div class="ct-pane" data-pane="2" hidden>
-            <button type="button" class="ct-back" data-back>← Back to services</button>
-            <div class="two">
-              <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" required maxlength="120" /><p class="ct-err" data-err="name" hidden>Please add your name.</p></div>
-              <div class="field"><label for="ct-email">Business email</label><input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="ct-err" data-err="email" hidden>Use a valid work email.</p></div>
-            </div>
-            <div class="two">
-              <div class="field"><label for="ct-phone">Company phone <small>(optional)</small></label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" /><p class="ct-err" data-err="phone" hidden>Use digits, spaces, + ( ) or -.</p></div>
-              <div class="field"><label for="ct-co">Company name</label><input id="ct-co" name="company" autocomplete="organization" required maxlength="120" /><p class="ct-err" data-err="company" hidden>Please add your company name.</p></div>
-            </div>
-            <button class="btn btn--ink ct-wide" type="submit">Submit request<span class="arr" set:html={arrow} /></button>
-          </div>
-        </form>
-        <div class="ct-done" data-done hidden tabindex="-1">
-          <span class="ring-dot" aria-hidden="true"></span>
-          <h3 data-done-h></h3>
-          <p data-done-p></p>
-          <p class="card-note">This is a sample site, so nothing is sent yet.</p>
-          <button type="button" class="ct-back" data-again>Send another message</button>
+          <button class="btn btn--ink ct-wide" type="button" data-next>Next: your details<span class="arr" set:html={arrow} /></button>
         </div>
+
+        <div class="ct-pane" data-pane="2" hidden>
+          <button type="button" class="ct-back" data-back>← Back to services</button>
+          <div class="two">
+            <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" required maxlength="120" /><p class="ct-err" data-err="name" hidden>Please add your name.</p></div>
+            <div class="field"><label for="ct-email">Business email</label><input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="ct-err" data-err="email" hidden>Use a valid work email.</p></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="ct-phone">Company phone <small>(optional)</small></label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" /><p class="ct-err" data-err="phone" hidden>Use digits, spaces, + ( ) or -.</p></div>
+            <div class="field"><label for="ct-co">Company name</label><input id="ct-co" name="company" autocomplete="organization" required maxlength="120" /><p class="ct-err" data-err="company" hidden>Please add your company name.</p></div>
+          </div>
+          <p class="ct-err ct-err--send" data-err="send" role="alert" hidden>That did not go through. Check your connection and try again.</p>
+          <button class="btn btn--ink ct-wide" type="submit">Submit request<span class="arr" set:html={arrow} /></button>
+        </div>
+      </form>
+      <div class="ct-done" data-done hidden tabindex="-1">
+        <span class="ring-dot" aria-hidden="true"></span>
+        <h3 data-done-h></h3>
+        <p data-done-p></p>
+        <button type="button" class="ct-back" data-again>Send another message</button>
       </div>
     </div>
-  </section>
+  </div>
 
   <section class="sheet">
     <div class="wrap sec-sm">
@@ -139,7 +125,7 @@ const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pic
     if (p.length) check('svc', true);
     const rest = p.filter(v => v !== 'Support');
     note.textContent = !p.length
-      ? 'Pick one or more services and we will tailor the conversation.'
+      ? ''
       : !rest.length
         ? NOTES.Support
         : rest.slice(0, 2).map(v => NOTES[v]).join(' ') + (rest.length > 2 ? ` Plus ${rest.length - 2} more on the call.` : '') + (p.includes('Support') ? ' For product help, the help center is fastest.' : '');
@@ -181,6 +167,7 @@ const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pic
     const bad = ['name', 'email', 'phone', 'company'][oks.indexOf(false)];
     if (bad) return (f.elements.namedItem(bad) as HTMLInputElement).focus();
     const send = f.querySelector<HTMLButtonElement>('button[type=submit]');
+    q('[data-err="send"]').hidden = true;
     if (send) send.disabled = true;
     try {
       await submitLead('contact',
@@ -188,7 +175,7 @@ const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pic
         { services_count: picked().length });
     } catch {
       if (send) send.disabled = false;
-      note.textContent = 'That did not go through. Check your connection and try again, or email us directly.';
+      q('[data-err="send"]').hidden = false;
       return;
     }
     if (send) send.disabled = false;
@@ -202,7 +189,7 @@ const hero = { title: 'Your enquiry', tag: '2 steps', items: [{ ic: '1', t: 'Pic
 
   q('[data-again]').addEventListener('click', () => {
     f.reset();
-    note.textContent = 'Pick one or more services and we will tailor the conversation.';
+    note.textContent = '';
     p2.hidden = true;
     p1.hidden = false;
     box.querySelectorAll<HTMLElement>('[data-pill]').forEach(x => x.classList.toggle('on', x.dataset.pill === '1'));

@@ -1,13 +1,12 @@
 # Lead forms
 
-Four forms send leads. All go through `src/helpers/lead.ts` to **Netlify Forms**.
+Three forms send leads. All go through `src/helpers/lead.ts` to **Netlify Forms**.
 
 | Form name | Where | Fields |
 |---|---|---|
 | `book-demo` | Home page booking (3 steps) | name, email, company, company_size, region, modules, slot, meet_link, scheduled |
 | `contact` | /contact/ | name, email, phone, company, services, message |
 | `quote` | /pricing/ "Email me this quote" | email, employees, monthly_total, billing |
-| `newsletter` | Footer, every page | email |
 
 Every submission also carries: `page`, `landing_page`, `first_referrer`, and `utm_*`, `gclid`, `fbclid`, `li_fat_id` when the visitor arrived from a campaign.
 
@@ -22,7 +21,7 @@ When a form is sent, GTM receives `generate_lead` with `form_name`. Personal dat
 ## One-time setup
 
 ### 1. Turn on form detection
-In Netlify, open **Forms** and click **Enable form detection**, then redeploy. The hidden form copies are in `src/components/tracking/NetlifyForms.astro`, on the home page only. After the deploy, all four form names appear under Forms.
+In Netlify, open **Forms** and click **Enable form detection**, then redeploy. The hidden form copies are in `src/components/tracking/NetlifyForms.astro`, on the home page only. After the deploy, all three form names appear under Forms.
 
 ### 2. Email notifications
 Go to Netlify > **Site configuration > Notifications > Emails and webhooks > Form submission notifications > Add notification > Email notification**. Add one for each form, or one for "Any form", using your sales inbox.
@@ -50,7 +49,9 @@ function doPost(e) {
   if (!headers.length) { headers = ['received_at']; }
   Object.keys(fields).forEach((k) => { if (!headers.includes(k)) headers.push(k); });
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
-  const row = headers.map((h) => (h === 'received_at' ? body.createdAt || new Date().toISOString() : fields[h] ?? ''));
+  // text starting with = + - @ would run as a formula (and breaks phone numbers like +91...), so store it as plain text
+  const safe = (v) => (/^\s*[=+\-@]/.test(String(v)) ? "'" + v : v);
+  const row = headers.map((h) => (h === 'received_at' ? body.createdAt || new Date().toISOString() : safe(fields[h] ?? '')));
   sheet.appendRow(row);
   return ContentService.createTextOutput('ok');
 }

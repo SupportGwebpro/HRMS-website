@@ -2,17 +2,15 @@
 // Layout for every page except home: breadcrumb, page hero, your sections (default slot), closing CTA.
 // The hero's right side shows a small 3D scene (prop "art", see src/animations/hero3d.js);
 // optional slot "aside" floats a card over it. art={false} gives a text-only hero.
+// Slot "hero" replaces the whole hero under the breadcrumb (see contact.astro).
 import SiteLayout from '@/layouts/SiteLayout.astro';
-import { breadcrumbSchema, pagePath } from '@/helpers/structured-data';
+import Breadcrumb from '@/components/common/Breadcrumb.astro';
+import { breadcrumbSchema, pagePath, type Crumb } from '@/helpers/structured-data';
 
-interface Crumb {
-  label: string;
-  href?: string;
-}
 interface Props {
   title: string;
   description: string;
-  heading: string;
+  heading?: string; // the h1; leave out only when slot "hero" brings its own h1
   headingSub?: string; // second, lighter line inside the h1 (e.g. keyword title + promise)
   lead?: string;
   eyebrow?: string;
@@ -24,6 +22,7 @@ interface Props {
 }
 const { title, description, heading, headingSub, lead, eyebrow, crumbs = [], jsonLd = [], cta, noindex, art = 'mark' } = Astro.props;
 const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
+const hasHero = Astro.slots.has('hero');
 const hasAside = Astro.slots.has('aside');
 const ctaBox = cta === false ? null : (cta ?? { heading: 'See ActyvateHR with your own team inside.', text: 'A 30-minute demo, shaped around the modules you care about.' });
 const schema = [breadcrumbSchema(Astro.site!, trail, pagePath(Astro.url)), ...jsonLd];
@@ -32,16 +31,8 @@ const schema = [breadcrumbSchema(Astro.site!, trail, pagePath(Astro.url)), ...js
 <SiteLayout title={title} description={description} jsonLd={schema} noindex={noindex}>
   <main id="top" class="page">
     <section class="page-hero wrap">
-      <nav class="crumb" aria-label="Breadcrumb">
-        {
-          trail.map((c, i) => (
-            <>
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
-            </>
-          ))
-        }
-      </nav>
+      <Breadcrumb trail={trail} />
+      {hasHero ? <slot name="hero" /> : (
       <div class={art || hasAside ? 'page-hero__grid' : 'page-hero__solo'}>
         <div>
           {eyebrow && <span class="mono eyebrow">{eyebrow}</span>}
@@ -62,6 +53,7 @@ const schema = [breadcrumbSchema(Astro.site!, trail, pagePath(Astro.url)), ...js
           )
         }
       </div>
+      )}
     </section>
     <slot />
     {

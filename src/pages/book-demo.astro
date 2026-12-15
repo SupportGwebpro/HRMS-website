@@ -3,6 +3,7 @@
 // The home page keeps the same section at the bottom (components/sections/BookDemo.astro).
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import BookDemo from '@/components/sections/BookDemo.astro';
+import Breadcrumb from '@/components/common/Breadcrumb.astro';
 import { breadcrumbSchema, pagePath } from '@/helpers/structured-data';
 
 const trail = [{ label: 'Home', href: '/' }, { label: 'Book a demo' }];
@@ -15,7 +16,7 @@ const trail = [{ label: 'Home', href: '/' }, { label: 'Book a demo' }];
 >
   <main id="top" class="page">
     <div class="wrap book-page__crumb">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a demo</span></nav>
+      <Breadcrumb trail={trail} />
     </div>
     <BookDemo heading="Book a 30-minute demo." standalone />
   </main>

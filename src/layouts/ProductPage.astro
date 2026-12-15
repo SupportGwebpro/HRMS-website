@@ -40,7 +40,7 @@ const [restH, restSub] = sec('rest', 'The rest of the platform');
   heading={kw ?? p.h}
   headingSub={kw ? p.h : undefined}
   lead={p.lede}
-  crumbs={[{ label: p.name }]}
+  crumbs={[{ label: 'Products', href: '/#platform' }, { label: p.name }]}
   jsonLd={faq.length ? [faqSchema(faq)] : []}
 >
   <div slot="hero-actions" class="hero__ctas">

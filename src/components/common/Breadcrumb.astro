@@ -1,0 +1,16 @@
+---
+// Breadcrumb trail, used by InnerPage.astro and book-demo.astro.
+// Every crumb except the last needs an href; the last one is the current page.
+import type { Crumb } from '@/helpers/structured-data';
+interface Props {
+  trail: Crumb[];
+}
+const { trail } = Astro.props;
+const last = trail.length - 1;
+---
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((c, i) => <li>{i < last ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+  </ol>
+</nav>

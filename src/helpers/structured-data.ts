@@ -47,15 +47,22 @@ export function softwareApplicationSchema(site: URL) {
   };
 }
 
-export function breadcrumbSchema(site: URL, trail: { label: string; href?: string }[], currentPath: string) {
+export interface Crumb {
+  label: string;
+  href?: string; // required for every crumb except the last (the current page)
+}
+
+export function breadcrumbSchema(site: URL, trail: Crumb[], currentPath: string) {
+  // crumbs that only jump to a section (/resources#blog) are not pages of their own, so search engines don't get them
+  const pages = trail.filter((c, i) => i === trail.length - 1 || !c.href?.includes('#'));
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: trail.map((c, i) => ({
+    itemListElement: pages.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: c.label,
-      item: new URL(i === trail.length - 1 ? currentPath : (c.href ?? currentPath), site).href,
+      item: new URL(i === pages.length - 1 ? currentPath : (c.href ?? currentPath), site).href,
     })),
   };
 }

@@ -57,9 +57,13 @@
 .page-hero h1{font-size:clamp(40px,5.4vw,80px);line-height:.98;letter-spacing:-.05em;margin-top:22px;max-width:15ch}
 .page-hero .lead{margin-top:24px;color:var(--ink-2)}
 .page-hero .hero__ctas{margin-top:34px}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
-.crumb a{text-decoration:none;transition:color .2s}.crumb a:hover{color:var(--ink)}
-.crumb span[aria-hidden]{opacity:.45}
+.crumb{font-size:13.5px;line-height:20px;color:var(--ink-2)}
+.crumb ol{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.crumb li{display:flex;align-items:center;flex:none}
+.crumb li:last-child{flex:0 1 auto;min-width:0}
+.crumb li+li::before{content:"/" / "";margin-inline:8px;opacity:.45}
+.crumb li:last-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb a{display:block;padding-block:12px;margin-block:-12px;text-decoration:none;transition:color .2s}.crumb a:hover{color:var(--ink)}
 .book-page__crumb{padding-top:clamp(28px,4vw,48px)}
 .book-page{position:relative;z-index:5}
 .book-page .sec-sm{padding-top:clamp(20px,3vw,36px)}
@@ -315,9 +319,11 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 
 /* contact: two-step enquiry form */
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.ct__say{font-size:clamp(64px,9vw,136px);line-height:.9;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
-.ct__lead{margin-top:24px;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.4;color:var(--ink);max-width:30ch}
-.ct__copy .card-note{margin-top:20px}
+.ct__lead{margin-top:20px;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:var(--ink-2);max-width:44ch}
+.ct__lead a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.page-hero:has(.ct){padding-block:clamp(28px,3vw,44px) clamp(56px,6vw,88px)}
+.page-hero .ct{margin-top:clamp(20px,2vw,28px)}
+.page-hero .ct__say{margin-top:0;font-size:clamp(54px,6.6vw,108px);line-height:.9;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
 .ct-steps{display:flex;gap:8px;margin-bottom:22px}
 .ct-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--tone);font-size:14px;font-weight:500;color:var(--ink-2);transition:background-color .3s var(--ease),color .3s}
 .ct-steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--panel);font:600 12px/1 var(--f-mono);font-style:normal}
@@ -339,6 +345,7 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .field [aria-invalid=true]{border-color:#c0392b}
 .ct-err{margin-top:-2px;color:#b3261e;font-size:13.5px;font-weight:500}
 .ct-svc .ct-err{margin-top:10px}
+.ct-err--send{margin:0 0 12px}
 .ct-wide{width:100%;justify-content:center}
 .ct-back{justify-self:start;margin-bottom:14px;border:0;background:none;padding:4px 0;font-weight:500;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ct-done{display:grid;gap:10px;justify-items:start;outline:0}
@@ -351,6 +358,22 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .ct-lines small{color:var(--ink-2);font-size:13px}
 @media (max-width:900px){.ct{grid-template-columns:1fr}}
 @media (max-width:560px){.ct .two{grid-template-columns:1fr}}
+/* compact enquiry card */
+.ct__form{width:100%;max-width:500px;justify-self:end;padding:24px;border-radius:24px;box-shadow:0 0 0 1px rgba(15,36,64,.08),0 30px 60px -34px rgba(15,36,64,.35)}
+.ct__form .ct-steps{margin-bottom:18px}
+.ct__form .ct-steps span{font-size:13px;padding:4px 12px 4px 4px}
+.ct__form .ct-svc{margin:0 0 14px}
+.ct__form .ct-svc legend,.ct__form .field label{font-size:14px;margin-bottom:0}
+.ct__form .ct-svc legend{margin-bottom:10px}
+.ct__form .ct-chips{gap:8px 6px}
+.ct__form .ct-chips label{min-height:36px;padding:0 13px;font-size:13.5px}
+.ct__form .ct-note{margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:13.5px}
+.ct__form .ct-note:empty{margin:0;padding:0}
+.ct__form .field{gap:6px;margin-bottom:14px}
+.ct__form .field input{height:44px;border-radius:12px;padding:0 14px}
+.ct__form .field textarea{min-height:92px;border-radius:12px;padding:11px 14px}
+@media (min-width:901px){.ct__form .field :is(input,textarea){font-size:15px}}
+@media (max-width:900px){.ct__form{max-width:none;justify-self:stretch}.ct__form .ct-chips label{min-height:44px}}
 
 /* home: "one record" stage. The glow is its own sticky layer under the WebGL canvas (z-index 1) */
 .record__halo{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:0;pointer-events:none;overflow:hidden}
