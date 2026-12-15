@@ -2,6 +2,8 @@
 // Devanagari spelling varies; compare without nukta, and with one nasal mark
 const plain = s => s.normalize('NFC').replace(/\u093C/g, '').replace(/\u0901/g, '\u0902');
 const STOP = new Set('a an the is are was be been do does did can could will would should i we you they it its our your my me us of to in on at for with and or from by as that this these those there what whats which who how when where why tell about explain show give need want please hi hello have has had get use using work works working any some also than then if into support thing things people person employee employees team company actyvatehr actyvate hr hrms software platform tool system'.split(' '));
+// what people add when they write as they talk
+'dont doesnt didnt isnt arent wasnt cant couldnt wont wouldnt shouldnt havent hasnt im ive id youre youve theres thats website site page um uh hmm er okay ok so well just actually basically like know guys right yes yeah sure maybe really'.split(' ').forEach(w => STOP.add(w));
 // the same for Hindi, in both scripts ("price kitna hai")
 'है हैं हो का के की को से में पर और या क्या कैसे कितना कितनी कितने कौन किस किसे किन कब कहाँ क्यों यह ये वह वे इस इसका इसकी इसके इसे उस हम हमें हमारा हमारी हमारे आप आपका आपकी आपके आपको मैं मुझे मेरा मेरी मेरे अपना अपनी अपने कर करना करते करता करती करें कीजिए किया होता होती होते सकता सकती सकते बताओ बताइए बताएँ चाहिए साथ लिए भी तो ही एक कुछ काम कंपनी कर्मचारी कर्मचारियों टीम लोग लोगों गया दो दें था थी लगता लगती लगते लगेगा लगेंगे मिलता मिलती मिलते नमस्ते'.split(' ').forEach(w => STOP.add(plain(w)));
 'kya hai hain ka ki ke ko se mein main aur ya kaise kitna kitni kitne kaun kis kab kahan kyu kyun yeh ye woh hum humein humare hamara hamari aap aapka aapki aapke mujhe mera meri apna apni apne kar karna karte karta karti karen kare kaam hota hoti hote sakta sakti sakte batao bataiye chahiye liye bhi toh lagta lagti lagega milta milti milte namaste'.split(' ').forEach(w => STOP.add(w));
@@ -62,7 +64,7 @@ for (const k in SAME) SAME[k].split(' ').forEach(w => (MAP[w] = k));
 for (const k in HINDI) HINDI[k].split(' ').forEach(w => (MAP[DEVA.test(w) ? stem(plain(w)) : w] = k));
 const common = w => MAP[w] || (DEVA.test(w) && MAP[stem(w)]);
 
-export const words = s => plain(String(s)).toLowerCase().replace(/360[- ]?(degrees?|°)/g, '360').replace(/(single )?sign[- ]?on/g, 'sso').replace(/geo[- ]?fenc\w*/g, 'geofence').replace(/time[- ]off/g, 'leave').replace(/[^a-z0-9\u0900-\u0963\u0966-\u097F ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
+export const words = s => plain(String(s)).toLowerCase().replace(/[’'](t|s|re|ve|ll|d|m)\b/g, (_, e) => (/^(s|ll|d)$/.test(e) ? '' : e)).replace(/360[- ]?(degrees?|°)/g, '360').replace(/(single )?sign[- ]?on/g, 'sso').replace(/geo[- ]?fenc\w*/g, 'geofence').replace(/time[- ]off/g, 'leave').replace(/[^a-z0-9\u0900-\u0963\u0966-\u097F ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
 // each word counts as itself and, where we know one, as its common name
 const terms = w => [...new Set([stem(w), ...(common(w) ? [stem(common(w))] : [])])];
 

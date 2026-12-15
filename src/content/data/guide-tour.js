@@ -21,20 +21,32 @@ export const TOUR = {
   ]
 };
 
-// Short texts the guide adds itself. "none" is spoken too.
+// Short texts the guide adds itself. "none", "hello" and "done" are spoken too. On a call, "hello" replaces the first tour line and "done" follows the last.
 export const TEXT = {
   en: {
     none: "I don't have an answer to that yet. Our team can help.",
     offline: "I couldn't load my answers. Check your connection and ask again.",
     contact: 'Contact us',
     related: 'Related questions',
-    try: 'You could ask'
+    try: 'You could ask',
+    hello: "Hi, thanks for picking up! I'm your ActyvateHR guide. We keep every employee on one AI-powered record. Let me show you around. If you have a question, just type it below.",
+    done: "That's the tour! What would you like to know?",
+    demo: 'Book a demo',
+    speaking: 'Speaking',
+    thinking: 'One moment',
+    idle: 'Type your question below'
   },
   hi: {
     none: 'इसका जवाब अभी मेरे पास नहीं है। हमारी टीम मदद कर सकती है।',
     offline: 'जवाब लोड नहीं हो पाए। अपना इंटरनेट देखिए और फिर से पूछिए।',
     contact: 'संपर्क करें',
     related: 'मिलते-जुलते सवाल',
-    try: 'आप यह पूछ सकते हैं'
+    try: 'आप यह पूछ सकते हैं',
+    hello: 'नमस्ते, कॉल उठाने के लिए धन्यवाद! मैं ActyvateHR गाइड हूँ। यहाँ हर कर्मचारी की जानकारी एक ही AI रिकॉर्ड में रहती है। आइए, दिखाते हैं। कोई सवाल हो, तो नीचे लिखकर पूछ लीजिए।',
+    done: 'टूर पूरा हुआ! अब आप क्या जानना चाहेंगे?',
+    demo: 'डेमो बुक करें',
+    speaking: 'गाइड बोल रही है',
+    thinking: 'एक पल रुकिए',
+    idle: 'अपना सवाल नीचे लिखिए'
   }
 };

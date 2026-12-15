@@ -464,6 +464,8 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
 .guide-btn:not(.show) .bot,.guide-btn:not(.show) .bot__face i{animation-play-state:paused}
 @keyframes bot-bob{50%{transform:translateY(-2px) rotate(-3deg)}}
 @keyframes bot-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+/* the cookie banner steps aside while the guide or its call is open, and comes back when it closes */
+body:has(.guide:not([hidden]),.call[open]) .cc{display:none!important}
 /* guide panel: header, one of three views (home, tour, answer), ask box */
 .guide{--gap:calc(max(20px,env(safe-area-inset-bottom,0px)) + 72px);position:fixed;z-index:91;left:max(20px,env(safe-area-inset-left,0px));bottom:var(--gap);display:flex;flex-direction:column;width:min(392px,calc(100vw - 40px));max-height:calc(100dvh - var(--gap) - 16px);overflow:hidden;border-radius:28px;background:radial-gradient(120% 62% at 50% 0%,#CFEBFD,rgba(230,245,254,.6) 55%,transparent 100%),var(--panel);box-shadow:0 30px 80px rgba(15,36,64,.26),0 0 0 1px var(--line);transform-origin:0 100%;transition:opacity .3s,transform .4s var(--ease)}
 .guide[hidden]{display:flex;opacity:0;transform:scale(.94) translateY(12px);pointer-events:none;visibility:hidden}
@@ -523,6 +525,88 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
 .guide__form button:hover{background:#0877C4}
 .guide__form button:active{transform:scale(.94)}
 .guide__form .icon{width:19px;height:19px}
+/* incoming call: the page blurs behind light frosted glass. data-state: ring, speaking, thinking, idle */
+html:has(.call[open]){overflow:hidden}
+.call{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:max(16px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));overflow-y:auto;background:radial-gradient(max(46vw,330px) 70% at 50% 52%,rgba(242,249,254,.86) 20%,rgba(236,246,253,.5));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:var(--ink);text-align:center}
+.call::backdrop{background:none}
+.call[open]{display:flex;flex-direction:column;align-items:center;animation:call-in .5s var(--ease)}
+@keyframes call-in{from{opacity:0}}
+.call[data-state="ring"] .call--live,.call:not([data-state="ring"]) .call--ring,.call [hidden]{display:none!important}
+.call__top{position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top,0px));right:16px;display:flex;align-items:center;gap:10px}
+.call__x{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,36,64,.08),0 8px 24px rgba(15,36,64,.12);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease)}
+.call__x:hover{transform:scale(1.06)}
+.call__x .icon{width:20px;height:20px}
+.call .lang{background:#fff;box-shadow:0 0 0 1px rgba(15,36,64,.1)}
+.call .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.call__who{margin-top:clamp(4px,3dvh,40px)}
+.call[data-state="ring"] .call__who{margin-top:auto}
+.call[data-state="ring"] .call__pill{margin-bottom:auto}
+/* dotted halo: turns slowly while it rings */
+.call__halo{position:relative;display:grid;place-items:center}
+.call[data-state="ring"] .call__halo{width:clamp(220px,42dvh,380px);aspect-ratio:1;margin:0 auto clamp(14px,3dvh,32px)}
+.call[data-state="ring"] .call__halo::before,.call[data-state="ring"] .call__halo::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px dotted rgba(10,111,208,.34);animation:call-turn 60s linear infinite}
+.call[data-state="ring"] .call__halo::after{inset:9%;border-width:2px;border-color:rgba(0,163,249,.42);animation-direction:reverse}
+@keyframes call-turn{to{rotate:360deg}}
+.call[data-state="ring"] .call__orb{width:46%;height:46%;margin:0}
+.call__kind{display:flex;align-items:center;justify-content:center;gap:9px;color:#33465F}
+.call__kind::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.call__ask{max-width:23em;margin:14px auto 0;font-size:clamp(22px,2.5vw,36px);line-height:1.22;font-weight:600;letter-spacing:-.03em;text-wrap:balance;outline:0}
+.call__pill{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(18px,3.2dvh,30px);padding:10px 14px 10px 30px;border-radius:999px;background:var(--ink);box-shadow:0 22px 50px rgba(15,36,64,.3);color:#BFE6FD;font-size:19px;font-weight:500;white-space:nowrap}
+.call__pill>span:first-child{margin-right:8px}
+.call__pill button,.call__count{flex:none;width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff}
+.call__pill button{cursor:pointer;transition:transform .25s var(--ease)}
+.call__pill button:hover{transform:scale(1.07)}
+.call__pill .icon{width:25px;height:25px}
+.call__yes{background:linear-gradient(160deg,#1C9FEF,#0A6FD0);box-shadow:0 0 0 3px var(--ink),0 0 0 5px #33BBFF}
+.call__yes .icon{animation:call-nudge 2.4s var(--ease-s) infinite}
+.call__no{background:#D92D3A}
+.call__count{position:relative}
+.call__count svg{position:absolute;inset:2px;rotate:-90deg;fill:none;stroke:rgba(255,255,255,.22);stroke-width:3}
+#callArc{stroke:#fff;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset 1s linear}
+.call__count b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.call__orb{width:clamp(96px,19dvh,168px);height:clamp(96px,19dvh,168px);margin-bottom:14px}
+.call__name{font-size:clamp(25px,6vw,34px);line-height:1.15;font-weight:600;letter-spacing:-.03em;outline:0}
+.call__sub{margin-top:8px;font-size:16px;line-height:1.45;color:#33465F;text-wrap:balance}
+#callTime{font-variant-numeric:tabular-nums}
+.call__talk{flex:1;width:min(600px,100%);min-height:0;margin-block:14px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+.call__talk>*{flex:none;max-width:100%}
+.call__you{font-size:16px;line-height:1.4;color:#045A94;overflow-wrap:anywhere}
+.call__says{margin-top:10px;font-size:clamp(18px,2.6dvh,23px);line-height:1.42;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.call__says .w{opacity:.4;transition:opacity .2s}
+.call__says .w.on{opacity:1}
+.call__more{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;color:#045A94;font-size:16px;font-weight:600;text-decoration:none}
+.call__more:hover{text-decoration:underline;text-underline-offset:4px}
+.call__more .icon{width:16px;height:16px}
+.call__go{min-height:44px;margin-top:8px;padding:0 20px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(15,36,64,.16);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.call__go:hover{box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+.call__foot{width:min(440px,100%)}
+.call__form{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 20px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,36,64,.16),0 8px 24px rgba(15,36,64,.08)}
+.call__form:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.call__form input{flex:1;min-width:0;min-height:44px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}
+.call__form input::placeholder{color:#4A5B74}
+.call__form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.call__form .icon{width:18px;height:18px}
+.call__keys{display:flex;justify-content:center;gap:72px;margin-top:20px}
+.call__key{display:grid;justify-items:center;gap:9px;min-width:72px;padding:0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.call__key .icon{width:68px;height:68px;padding:20px;border-radius:50%;color:#fff;box-shadow:0 10px 24px rgba(15,36,64,.18);transition:transform .25s var(--ease),background-color .25s,color .25s}
+.call__key:hover .icon{transform:scale(1.06)}
+.call__key:active .icon{transform:scale(.96)}
+.call__key--no .icon{background:#D92D3A}
+@keyframes call-nudge{0%,40%,100%{rotate:0deg}8%,24%{rotate:-11deg}16%,32%{rotate:11deg}}
+@media (max-height:700px){
+  .call__orb{width:64px;height:64px;margin-bottom:6px}
+  .call__says{margin-top:6px;font-size:17px}
+  .call__sub{margin-top:4px}
+  .call__talk{margin-block:10px}
+  .call__key .icon{width:56px;height:56px;padding:16px}
+  .call__keys{margin-top:14px}
+}
+@media (max-width:480px){
+  .call__pill{gap:9px;padding:8px 10px 8px 20px;font-size:16px}
+  .call__pill>span:first-child{margin-right:2px}
+  .call__pill button,.call__count{width:48px;height:48px}
+}
+@media (prefers-reduced-motion:reduce){.call,.call *,.call__halo::before,.call__halo::after{animation:none!important}}
 /* short screens: a smaller orb, then fewer suggestions, so the home view fits without scrolling */
 @media (max-height:720px){.guide__orb{width:96px;height:96px}.guide__say{min-height:112px;font-size:18px}}
 @media (max-height:690px){.guide__orb{width:72px;height:72px}.guide__home .guide__pills button:nth-child(n+3){display:none}}

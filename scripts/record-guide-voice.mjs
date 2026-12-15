@@ -18,8 +18,8 @@ const tools = process.argv[2];
 if (!tools) throw new Error('Pass the folder that holds kokoro-js.');
 
 const answers = JSON.parse(readFileSync('dist/guide.json', 'utf8'));
-const lines = new Map([...TOUR.en, TEXT.en.none, ...answers.map(e => e.a)].map(t => [t, 'en']));
-[...TOUR.hi, TEXT.hi.none, ...answers.flatMap(e => e.hi ? [e.hi.a] : [])].forEach(t => lines.set(t, 'hi'));
+const lines = new Map([...TOUR.en, TEXT.en.none, TEXT.en.hello, TEXT.en.done, ...answers.map(e => e.a)].map(t => [t, 'en']));
+[...TOUR.hi, TEXT.hi.none, TEXT.hi.hello, TEXT.hi.done, ...answers.flatMap(e => e.hi ? [e.hi.a] : [])].forEach(t => lines.set(t, 'hi'));
 
 if (process.argv[3] === '--hindi-lines') {
   writeFileSync(process.argv[4], JSON.stringify([...lines].filter(([, l]) => l === 'hi').map(([t]) => t)));

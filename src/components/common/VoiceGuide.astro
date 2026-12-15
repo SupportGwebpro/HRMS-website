@@ -9,6 +9,7 @@ const ideas = (['How much does it cost?', 'How does AI Candidate Screening work?
   <header class="guide__hd">
     <button class="guide__ib guide__back" type="button" id="guideBack" aria-label="Back to the start" data-hi-label="शुरुआत पर वापस जाएँ"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-left"/></svg></button>
     <strong id="guideName" tabindex="-1" data-hi="ActyvateHR गाइड">ActyvateHR guide</strong>
+    <button class="guide__ib" type="button" data-call aria-label="Talk to the guide by voice" data-hi-label="गाइड से बोलकर बात करें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-phone"/></svg></button>
     <button class="guide__ib guide__mute" type="button" id="guideMute" aria-pressed="false" aria-label="Mute the voice" data-hi-label="आवाज़ बंद करें"><svg class="icon i-on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-speaker-high"/></svg><svg class="icon i-off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-speaker-slash"/></svg></button>
     <button class="guide__ib" type="button" id="guideX" aria-label="Close the guide" data-hi-label="गाइड बंद करें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-x"/></svg></button>
   </header>
@@ -45,3 +46,44 @@ const ideas = (['How much does it cost?', 'How does AI Candidate Screening work?
     <button type="submit" aria-label="Ask" data-hi-label="पूछें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-up"/></svg></button>
   </form>
 </section>
+
+<!-- The guide calling: src/animations/guide-call.js. Rings once per visit. -->
+<dialog class="call" id="call" data-state="ring" aria-labelledby="callAsk">
+  <div class="call__top">
+    <div class="lang" role="group" aria-label="Guide language" data-hi-label="गाइड की भाषा"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी">हि</button></div>
+    <button type="button" class="call__x" data-end aria-label="Close" data-hi-label="बंद करें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-x"/></svg></button>
+  </div>
+
+  <div class="call__who">
+    <div class="call__halo"><canvas class="guide__orb call__orb" id="callOrb" aria-hidden="true"></canvas></div>
+    <p class="call__kind mono call--ring" data-hi="ActyvateHR · आपका गाइड">ActyvateHR · Your AI guide</p>
+    <h2 class="call__ask call--ring" id="callAsk" tabindex="-1" autofocus data-hi="नमस्ते! ActyvateHR आपकी टीम के लिए क्या करता है, इसका एक छोटा टूर सुनेंगे?">Hi there. Want a quick spoken tour of what ActyvateHR does for your team?</h2>
+    <p class="call__name call--live" data-hi="ActyvateHR गाइड">ActyvateHR guide</p>
+    <p class="call__sub call--live"><span id="callTime">0:00</span> · <span id="callStatus" role="status"></span></p>
+  </div>
+
+  <div class="call__talk call--live">
+    <p class="call__you" id="callYou"></p>
+    <p class="call__says" id="callSays"></p>
+    <button class="call__go" type="button" id="callGo" hidden data-hi="टूर जारी रखें">Continue the tour</button>
+    <a class="call__more" id="callMore" href="/contact" hidden><span>Contact us</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-right"/></svg></a>
+  </div>
+
+  <div class="call__pill call--ring">
+    <span data-hi="टूर शुरू करें">Take the tour</span>
+    <button type="button" class="call__yes" id="callYes" aria-label="Accept the call and start the tour" data-hi-label="कॉल उठाएँ और टूर शुरू करें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-phone-fill"/></svg></button>
+    <button type="button" class="call__no" data-end aria-label="Decline the call" data-hi-label="कॉल काटें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-phone-x-fill"/></svg></button>
+    <span class="call__count" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="22" pathLength="1" id="callArc"/></svg><b id="callLeft"></b></span>
+  </div>
+
+  <div class="call__foot call--live">
+    <form class="call__form" id="callForm">
+      <label class="sr" for="callIn" data-hi="अपना सवाल लिखें">Type your question</label>
+      <input id="callIn" type="text" placeholder="Type your question…" data-hi-hint="अपना सवाल लिखें…" autocomplete="off" enterkeyhint="send" maxlength="200" />
+      <button type="submit" aria-label="Ask" data-hi-label="पूछें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-up"/></svg></button>
+    </form>
+    <div class="call__keys">
+      <button type="button" class="call__key call__key--no" id="callEnd" data-end><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-phone-x-fill"/></svg><span data-hi="कॉल काटें">End call</span></button>
+    </div>
+  </div>
+</dialog>
