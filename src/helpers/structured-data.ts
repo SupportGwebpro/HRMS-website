@@ -43,7 +43,7 @@ export function softwareApplicationSchema(site: URL) {
     description: SITE.description,
     url: site.href,
     publisher: { '@id': new URL('/#organization', site).href },
-    featureList: ['AI candidate screening', 'Skills assessments', 'Attendance and leave', 'Performance reviews', 'Growth paths'],
+    featureList: ['AI Candidate Screening', 'AI Candidate Assessment', 'Attendance and leave', 'Performance Management System', 'Growth paths'],
   };
 }
 

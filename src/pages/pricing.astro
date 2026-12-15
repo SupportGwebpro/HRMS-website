@@ -12,8 +12,8 @@ const price = (keys: string[], c: Cur) => modules.filter(m => keys.includes(m.k)
 const plans = Object.entries(presets as Record<string, string[]>).map(([name, keys]) => ({ name, keys, prices: { INR: price(keys, 'INR'), USD: price(keys, 'USD'), CAD: price(keys, 'CAD') } }));
 const blurb: Record<string, string> = {
   Essentials: 'Core HR, attendance and leave for teams getting off spreadsheets.',
-  Growth: 'Add hiring and performance reviews as the team grows.',
-  Complete: 'Every module, with the AI assistant across all of it.',
+  Growth: 'Add AI Candidate Screening and the Performance Management System as the team grows.',
+  Complete: 'All four products, with the AI assistant across all of them.',
 };
 const faq: [string, string][] = [
   ['Is there a minimum?', 'Plans start at 20 active employees.'],
@@ -26,7 +26,7 @@ const hero = { title: 'Monthly estimate', tag: 'Per employee', cap: 'Plans', ite
 
 <InnerPage art={false}
   title="Pricing"
-  description="ActyvateHR pricing: pay per active employee per month for the modules you use. Start with core HR and add hiring, assessments, reviews and the AI assistant."
+  description="ActyvateHR pricing per active employee. Start with core HR, then add AI Candidate Screening, AI Candidate Assessment or Performance Management System."
   eyebrow="Pricing"
   heading="Simple per-employee pricing that grows with you."
   lead="Pay only for active employees and the modules you switch on. Start with one module and add the rest when you need them. Prices shown are indicative; you get a written quote after the demo."

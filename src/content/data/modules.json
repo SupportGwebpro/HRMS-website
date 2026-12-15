@@ -13,7 +13,7 @@
  },
  {
   "k": "hiring",
-  "name": "Hiring",
+  "name": "AI Candidate Screening",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-user-plus\"/></svg>",
   "c": "c1",
   "d": "Job posts, hiring board, scorecards, offers",
@@ -24,7 +24,7 @@
  },
  {
   "k": "assessments",
-  "name": "Assessments",
+  "name": "AI Candidate Assessment",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-exam\"/></svg>",
   "c": "c2",
   "d": "Skill checks and structured interviews",
@@ -35,7 +35,7 @@
  },
  {
   "k": "reviews",
-  "name": "Performance reviews",
+  "name": "Performance Management System",
   "ic": "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><use href=\"/icons.svg#pi-chart-line-up\"/></svg>",
   "c": "c4",
   "d": "Goals, check-ins, peer notes, calibration",

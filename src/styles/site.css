@@ -193,7 +193,7 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .plan h3{font-size:26px}
 .plan .price{font-size:clamp(40px,4vw,56px);font-weight:600;letter-spacing:-.05em;line-height:1;padding-block:8px;border-block:1px solid var(--line)}
 .plan--hi .price{border-color:rgba(242,246,251,.14)}
-.plan .price small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
+.plan .price small{display:block;margin-top:8px;line-height:1.2;font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
 .plan--hi .price small{color:var(--on-field-2)}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;flex:1;align-content:start}
 .plan li{display:flex;gap:10px;font-size:15px}
@@ -584,3 +584,12 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .hcard .sl__list small{white-space:normal}
 .hcard .sl__ava{font-size:12px}
 .hcard__quote{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+/* timeline variant: no boxed rows, a line joins the icons */
+.hcard--steps .sl__list{gap:0;padding-top:4px}
+.hcard--steps .sl__list li{position:relative;align-items:start;gap:16px;padding:0 0 22px;border-radius:0;box-shadow:none}
+.hcard--steps .sl__list li:last-child{padding-bottom:2px}
+.hcard--steps .sl__list li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--accent-soft)}
+.hcard--steps .sl__ava{width:40px;height:40px}
+.hcard--steps .sl__list li:last-child .sl__ava{background:var(--ink);color:#fff}
+.hcard--steps .sl__list b{font-size:16px}
+.hcard--steps .sl__list small{font-size:13.5px;line-height:1.45}

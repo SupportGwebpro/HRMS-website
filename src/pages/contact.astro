@@ -5,7 +5,7 @@ import InnerPage from '@/layouts/InnerPage.astro';
 import Icon from '@/components/common/Icon.astro';
 import regions from '@/content/data/regions.json';
 
-const SERVICES = ['Screening', 'Assessments', 'Performance', 'Attendance', 'Support', 'Other'];
+const SERVICES = ['AI Candidate Screening', 'AI Candidate Assessment', 'Performance Management System', 'Attendance and leave', 'Support', 'Other'];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
 ---
 
@@ -72,7 +72,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           <span class="tile-ic"><Icon name="pi-phone" size={20} /></span>
           <h3>Sales</h3>
           <ul class="ct-lines">
-            {Object.values(regions).map(r => <li><b>{r.name}</b><span>{r.phone}</span><small>{r.hours}</small></li>)}
+            {Object.values(regions).flatMap(r => 'phone' in r ? [r] : []).map(r => <li><b>{r.name}</b><span>{r.phone}</span><small>{r.hours}</small></li>)}
           </ul>
         </article>
         <article class="pcard ct-card rv">
@@ -87,7 +87,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           <p>Questionnaires and reviews through the <a href="/trust">trust center</a>.</p>
         </article>
       </div>
-      <p class="card-note" style="margin-top:16px">Phone numbers shown are placeholders. Email: <a href="mailto:hello@actyvatehr.example">hello@actyvatehr.example</a></p>
+      <p class="card-note" style="margin-top:16px">The phone number shown is a placeholder. Email: <a href="mailto:hello@actyvatehr.example">hello@actyvatehr.example</a></p>
     </div>
   </section>
 </InnerPage>
@@ -95,10 +95,10 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 <script>
   import { submitLead } from '@/helpers/lead';
   const NOTES: Record<string, string> = {
-    Screening: 'We will show AI call interviews and shortlists pulled from your job boards.',
-    Assessments: 'We will walk through role-based skill tests that score every candidate the same way.',
-    Performance: 'We will show goals, check-ins and 360° reviews drafted from the quarter’s notes.',
-    Attendance: 'We will show shifts, leave and holidays by region, with mobile check-in.',
+    'AI Candidate Screening': 'We will show AI call interviews and shortlists pulled from your job boards.',
+    'AI Candidate Assessment': 'We will walk through role-based skill tests that score every candidate the same way.',
+    'Performance Management System': 'We will show goals, check-ins and 360° reviews drafted from the quarter’s notes.',
+    'Attendance and leave': 'We will show shifts, leave and holidays by region, with mobile check-in.',
     Support: 'Already a customer? The help center is the fastest route.',
     Other: 'Tell us more in the message and we will route it to the right person.',
   };

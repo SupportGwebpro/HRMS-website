@@ -45,10 +45,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Structured interviews: fairer hiring in four steps | ActyvateHR",
     description: "Why scorecards beat gut feel, and how to introduce them without slowing hiring down.",
   },
-  "/careers": {
-    title: "Careers | ActyvateHR",
-    description: "Join ActyvateHR. A small team across India and North America helping HR teams get their week back.",
-  },
   "/changelog": {
     title: "Product updates | ActyvateHR",
     description: "What is new in ActyvateHR: every improvement to hiring, assessments, attendance, reviews and the AI assistant, as it ships.",
@@ -127,7 +123,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/pricing": {
     title: "Pricing | ActyvateHR",
-    description: "ActyvateHR pricing: pay per active employee per month for the modules you use. Start with core HR and add hiring, assessments, reviews and the AI assistant.",
+    description: "ActyvateHR pricing per active employee. Start with core HR, then add AI Candidate Screening, AI Candidate Assessment or Performance Management System.",
   },
   "/privacy": {
     title: "Privacy notice | ActyvateHR",

@@ -3,7 +3,7 @@ export const SITE = {
   name: 'ActyvateHR',
   tagline: 'The complete AI HRMS',
   description:
-    'ActyvateHR is a complete AI-powered HRMS: hiring, assessments, attendance, leave and performance reviews in one system. Book a demo.',
+    'ActyvateHR is a complete AI-powered HRMS: AI Candidate Screening, AI Candidate Assessment, Attendance and leave, and a Performance Management System.',
   locale: 'en_US',
   defaultOgImage: '/og-default.png',
   twitter: '', // e.g. '@actyvatehr'

@@ -8,7 +8,18 @@ const beliefs: [string, string][] = [
   ['Built for local rules', 'Statutory fields, holidays and leave rules for India, the US and Canada are set up from day one.'],
   ['Plain words everywhere', 'Every screen, report and AI answer should make sense to a busy manager on the first read.'],
 ];
-const hero = { title: 'What we believe', tag: 'ActyvateHR', items: beliefs.map(b => ({ ic: 'pi-check-circle', t: b[0], s: b[1] })) };
+const hero = {
+  title: 'One employee, one record',
+  tag: 'Priya Raman',
+  steps: true,
+  items: [
+    { ic: 'pi-user-plus', t: 'Applies', s: 'AI reads the resume and your team picks the shortlist' },
+    { ic: 'pi-exam', t: 'Takes a skill test', s: 'Scored the same way for every candidate' },
+    { ic: 'pi-calendar-check', t: 'Joins the team', s: 'Attendance and leave go on the same record' },
+    { ic: 'pi-chart-line-up', t: 'Gets a fair review', s: 'AI drafts it from check-ins and the manager decides' },
+    { ic: 'pi-plant', t: 'Grows into the next role', s: 'Skill gaps and a learning plan show the way' },
+  ],
+};
 ---
 
 <InnerPage art={false}
@@ -18,7 +29,7 @@ const hero = { title: 'What we believe', tag: 'ActyvateHR', items: beliefs.map(b
   heading="We build the HR platform we wished we had."
   lead="HR teams lose hours moving data between tools instead of helping people. ActyvateHR puts every employee on one record and lets AI handle the routine work, so HR can focus on people."
   crumbs={[{ label: 'About us' }]}
-  cta={{ heading: 'Come and see what we built.', text: 'Book a demo, or join the team.' }}
+  cta={{ heading: 'Come and see what we built.', text: 'Book a 30-minute demo, shaped around your team.' }}
 >
   <HeroCard slot="aside" {...hero} />
   <section class="sheet sheet--tone">

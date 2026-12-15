@@ -18,11 +18,12 @@ interface Props {
   foot?: string;
   btn?: string;
   quote?: string;
+  steps?: boolean; // draw the items as a connected timeline instead of boxed rows
 }
-const { title, tag, cap, items, foot, btn, quote } = Astro.props;
+const { title, tag, cap, items, foot, btn, quote, steps } = Astro.props;
 ---
 
-<div class="vis hcard" data-ui>
+<div class:list={['vis hcard', steps && 'hcard--steps']} data-ui>
   <div class="sl">
     <div class="row"><b>{title}</b>{tag && <span class="tag">{tag}</span>}</div>
     {quote && <blockquote class="hcard__quote">“{quote}”</blockquote>}

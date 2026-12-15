@@ -14,7 +14,6 @@
   "name": "United States",
   "cur": "USD",
   "loc": "en-US",
-  "phone": "+1 (555) 010-2040",
   "hours": "Mon to Fri, 9:00 to 18:00 ET",
   "tz": "America/New_York",
   "slug": "united-states"
@@ -24,7 +23,6 @@
   "name": "Canada",
   "cur": "CAD",
   "loc": "en-CA",
-  "phone": "+1 (555) 010-3050",
   "hours": "Mon to Fri, 9:00 to 18:00 ET",
   "tz": "America/Toronto",
   "slug": "canada"
