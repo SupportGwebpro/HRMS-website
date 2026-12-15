@@ -73,3 +73,9 @@
   from = "/careers"
   to = "/about"
   status = 301
+
+# The Product updates page was removed (Dec 2026).
+[[redirects]]
+  from = "/changelog"
+  to = "/resources"
+  status = 301

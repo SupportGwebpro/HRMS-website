@@ -45,10 +45,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Structured interviews: fairer hiring in four steps | ActyvateHR",
     description: "Why scorecards beat gut feel, and how to introduce them without slowing hiring down.",
   },
-  "/changelog": {
-    title: "Product updates | ActyvateHR",
-    description: "What is new in ActyvateHR: every improvement to hiring, assessments, attendance, reviews and the AI assistant, as it ships.",
-  },
   "/compare/legacy-hrms": {
     title: "ActyvateHR vs a legacy HRMS | ActyvateHR",
     description: "Older HR suites store everything but are hard to use. ActyvateHR keeps the records and makes the daily work fast for managers and employees.",
@@ -155,7 +151,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/resources": {
     title: "Resources | ActyvateHR",
-    description: "Articles, guides, webinars and templates for HR teams in India, the US and Canada.",
+    description: "Blog articles and free HR templates for teams in India, the US and Canada: leave policies, structured interviews, review forms and onboarding checklists.",
   },
   "/services": {
     title: "Services | ActyvateHR",

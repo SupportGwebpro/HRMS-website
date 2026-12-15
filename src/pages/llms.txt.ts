@@ -14,7 +14,7 @@ const GROUPS: [string, RegExp][] = [
   ['Pricing and comparisons', /^\/(pricing|compare)(\/|$)/],
   ['Customer stories (sample data, not real customers)', /^\/customers(\/|$)/], // rename once real stories replace stories.json
   ['Free HR tools', /^\/tools(\/|$)/],
-  ['Guides and blog', /^\/(blog|resources|help|changelog)(\/|$)/],
+  ['Blog, templates and help', /^\/(blog|resources|help)(\/|$)/],
   ['Trust, security and compliance', /^\/(trust|compliance)(\/|$)/],
   ['Company', /^\/(about|press|partners|contact|book-demo)(\/|$)/],
 ];

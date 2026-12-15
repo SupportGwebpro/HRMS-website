@@ -79,8 +79,6 @@ export const NAV: NavMenu[] = [
         heading: 'Learn',
         items: [
           { label: 'Blog', href: '/resources#blog', icon: 'pi-newspaper' },
-          { label: 'HR guides', href: '/resources#guides', icon: 'pi-books' },
-          { label: 'Webinars', href: '/resources#webinars', icon: 'pi-play-circle' },
           { label: 'Templates', href: '/resources#templates', icon: 'pi-copy' },
         ],
       },
@@ -88,7 +86,6 @@ export const NAV: NavMenu[] = [
         heading: 'Support',
         items: [
           { label: 'Help center', href: '/help', icon: 'pi-lifebuoy' },
-          { label: 'Product updates', href: '/changelog', icon: 'pi-megaphone' },
           { label: 'Trust center', href: '/trust', icon: 'pi-shield-check' },
         ],
       },
@@ -100,7 +97,7 @@ export const NAV: NavMenu[] = [
         ],
       },
     ],
-    feature: { heading: 'The 2026 HR stack report', text: 'What growing companies use to run people ops, and what they dropped (sample survey).', cta: 'Get the guide', href: '/resources#guides' },
+    feature: { heading: 'Write your leave policy', text: 'Answer a few questions and get a first draft for India, the US or Canada.', cta: 'Open the free builder', href: '/tools/leave-policy' },
   },
   { key: 'pricing', label: 'Pricing', href: '/pricing' },
   { key: 'integrations', label: 'Integrations', href: '/integrations' },
