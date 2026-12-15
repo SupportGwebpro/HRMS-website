@@ -153,26 +153,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Resources | ActyvateHR",
     description: "Blog articles and free HR templates for teams in India, the US and Canada: leave policies, structured interviews, review forms and onboarding checklists.",
   },
-  "/services": {
-    title: "Services | ActyvateHR",
-    description: "Implementation, data migration, training and premium support from the ActyvateHR team. Most teams go live in 3 to 4 weeks.",
-  },
-  "/services/data-migration": {
-    title: "Data migration | ActyvateHR",
-    description: "We move employee records, leave balances, documents and history from spreadsheets and older tools, and prove it with a reconciliation report.",
-  },
-  "/services/implementation": {
-    title: "Implementation | ActyvateHR",
-    description: "A named implementation specialist configures ActyvateHR with your policies, workflows and roles, then goes live with you.",
-  },
-  "/services/premium-support": {
-    title: "Premium support | ActyvateHR",
-    description: "Priority support with a response time promise, a dedicated success manager and quarterly health reviews.",
-  },
-  "/services/training": {
-    title: "Training | ActyvateHR",
-    description: "Live sessions and short videos for HR admins, managers and employees, matched to the modules you use.",
-  },
   "/solutions": {
     title: "Solutions | ActyvateHR",
     description: "ActyvateHR for business owners, HR managers and department heads, for teams of every size, in manufacturing, IT services, retail and healthcare.",

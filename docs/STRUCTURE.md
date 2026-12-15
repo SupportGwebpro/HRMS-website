@@ -9,6 +9,7 @@ hrms-website/
 │   └── STRUCTURE.md           This file
 ├── public/                    Copied as-is to the site root (no processing)
 │   ├── images/                Images that need a fixed URL (social share images)
+│   ├── audio/guide/           Recorded lines for the ActyvateHR guide (made by scripts/record-guide-voice.mjs)
 │   ├── favicon.svg
 │   └── favicon.ico
 ├── src/
@@ -38,7 +39,7 @@ hrms-website/
 │       └── global.css         Tailwind and design tokens (colors, fonts, spacing)
 ├── apps-script/              demo-scheduler.gs: Google Apps Script for demo booking (paste into script.google.com)
 ├── netlify/functions/        submission-created.mjs (leads to Google Sheet), demo-slots.mjs and demo-book.mjs (demo scheduler)
-├── scripts/                  check-seo.mjs (runs after build), og-image.mjs
+├── scripts/                  check-seo.mjs (runs after build), og-image.mjs, record-guide-voice.mjs (guide voice clips; run after changing guide text), guide-voice-hi.py (Hindi pronunciation for those clips)
 ├── netlify.toml              Netlify build settings (headers: public/_headers)
 ├── astro.config.mjs           Astro settings: site URL, plugins
 ├── tsconfig.json              TypeScript settings and the @/ shortcut
@@ -78,9 +79,9 @@ hrms-website/
 - `src/layouts/SiteLayout.astro`: fonts, styles, Header, Footer and `nav.js`. Every page uses it, through `PageLayout`.
 - `src/layouts/InnerPage.astro`: breadcrumb, hero (slots `hero-actions` and `aside`), CTA band and BreadcrumbList JSON-LD. Use it for every page except home.
 - `src/settings/nav.ts`: mega menu and footer links. Add a page here so people can reach it.
-- `src/content/data/*.json`: copy for products, solutions, services, stories, posts, pricing modules, compliance, compare, legal and the rest. Edit copy here, not in the page files. Stories, figures and prices are sample data.
+- `src/content/data/*.json`: copy for products, solutions, stories, posts, pricing modules, compliance, compare, legal and the rest. Edit copy here, not in the page files. Stories, figures and prices are sample data.
 - `public/icons.svg`: Phosphor icon sprite. Use `<Icon name="pi-x" />` (`src/components/common/Icon.astro`).
-- Dynamic routes: `solutions/[id]`, `services/[id]`, `compliance/[id]`, `compare/[id]`, `customers/[id]`, `blog/[slug]`, `[legal]`.
+- Dynamic routes: `solutions/[id]`, `compliance/[id]`, `compare/[id]`, `customers/[id]`, `blog/[slug]`, `[legal]`.
 - `src/pages/rss.xml.ts`: blog RSS feed at `/rss.xml`.
 
 ## Integrations

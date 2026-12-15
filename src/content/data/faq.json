@@ -1,0 +1,38 @@
+{
+  "home": [
+    [
+      "How long does it take to go live?",
+      "Most teams under 500 people go live within three to four weeks. We move your existing data for you."
+    ],
+    [
+      "Can we start with one module?",
+      "Yes. Many teams start with attendance and leave, then switch on candidate screening and performance management. The record grows as you add modules."
+    ],
+    [
+      "Does it work for India and North America?",
+      "Holiday calendars, statutory fields and exports are set per region, so one company can run teams in both."
+    ],
+    [
+      "What can ActyvateHR AI see and do?",
+      "Only what the person asking can already see. It drafts actions, and a human approves them before anything is sent."
+    ],
+    [
+      "How is pricing set?",
+      "Per active employee per month, by the modules you choose. You get a written quote after the demo."
+    ]
+  ],
+  "pricing": [
+    [
+      "Is there a minimum?",
+      "Plans start at 20 active employees."
+    ],
+    [
+      "Do you offer volume pricing?",
+      "Teams of 500 or more receive volume pricing. Talk to us for a written quote."
+    ],
+    [
+      "Are inactive employees billed?",
+      "No. You pay only for active employees each month."
+    ]
+  ]
+}

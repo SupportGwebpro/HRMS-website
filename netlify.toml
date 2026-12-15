@@ -62,10 +62,15 @@
   to = "/"
   status = 301
 
-# The Payroll setup service was removed (Dec 2026): ActyvateHR does not offer payroll.
+# The Services pages were removed (Dec 2026).
 [[redirects]]
-  from = "/services/payroll-setup"
-  to = "/services"
+  from = "/services"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/services/*"
+  to = "/"
   status = 301
 
 # The Careers page was removed (Dec 2026).

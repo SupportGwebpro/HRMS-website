@@ -11,6 +11,9 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/audio/*
+  Cache-Control: public, max-age=2592000
+
 /images/*
   Cache-Control: public, max-age=2592000
 

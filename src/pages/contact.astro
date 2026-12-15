@@ -1,11 +1,11 @@
 ---
-// Contact: two-step enquiry form (services first, then details) and the sales, support and security routes.
+// Contact: two-step enquiry form (topics first, then details) and the sales, support and security routes.
 // The form sends through helpers/lead.ts to Netlify Forms (docs/FORMS.md).
 import InnerPage from '@/layouts/InnerPage.astro';
 import Icon from '@/components/common/Icon.astro';
 import regions from '@/content/data/regions.json';
 
-const SERVICES = ['AI Candidate Screening', 'AI Candidate Assessment', 'Performance Management System', 'Attendance and leave', 'Support', 'Other'];
+const TOPICS = ['AI Candidate Screening', 'AI Candidate Assessment', 'Performance Management System', 'Attendance and leave', 'Support', 'Other'];
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
 ---
 
@@ -22,15 +22,15 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
     <div class="bk ct__form" data-ct>
       <form novalidate>
-        <div class="ct-steps" aria-hidden="true"><span class="on" data-pill="1"><i>1</i>Services</span><span data-pill="2"><i>2</i>Your details</span></div>
+        <div class="ct-steps" aria-hidden="true"><span class="on" data-pill="1"><i>1</i>Topic</span><span data-pill="2"><i>2</i>Your details</span></div>
 
         <div class="ct-pane" data-pane="1">
           <fieldset class="ct-svc">
-            <legend>Choose a service <small>Pick one or more</small></legend>
+            <legend>What is it about? <small>Pick one or more</small></legend>
             <div class="ct-chips">
-              {SERVICES.map(v => <label><input type="checkbox" name="svc" value={v} /><span>{v}</span></label>)}
+              {TOPICS.map(v => <label><input type="checkbox" name="svc" value={v} /><span>{v}</span></label>)}
             </div>
-            <p class="ct-err" data-err="svc" hidden>Pick at least one service.</p>
+            <p class="ct-err" data-err="svc" hidden>Pick at least one topic.</p>
           </fieldset>
           <p class="ct-note" data-note aria-live="polite"></p>
           <div class="field">
@@ -42,7 +42,7 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         </div>
 
         <div class="ct-pane" data-pane="2" hidden>
-          <button type="button" class="ct-back" data-back>← Back to services</button>
+          <button type="button" class="ct-back" data-back>← Back to topics</button>
           <div class="two">
             <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" required maxlength="120" /><p class="ct-err" data-err="name" hidden>Please add your name.</p></div>
             <div class="field"><label for="ct-email">Business email</label><input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="ct-err" data-err="email" hidden>Use a valid work email.</p></div>

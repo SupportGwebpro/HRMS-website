@@ -1,15 +1,47 @@
 ---
-// Ported from the design file. Edit copy here.
+import hindi from '@/content/data/guide-hi.json';
+// The guide button and its panel. Behaviour: src/animations/guide.js. Answers: src/pages/guide.json.ts.
+const ideas = (['How much does it cost?', 'How does AI Candidate Screening work?', 'Is our data safe?', 'How long does it take to go live?'] as const).map(q => [q, hindi.answers[q].q]);
 ---
 
-<button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide"><span class="orbit-ico" aria-hidden="true"><i></i></span><b>Talk to ActyvateHR</b><span class="sr">Open the spoken guide</span></button>
-<section class="guide" id="guide" hidden aria-labelledby="guideName" role="dialog">
-  <div class="guide__hd"><div><strong id="guideName">ActyvateHR guide</strong><span>A one-minute spoken tour</span></div><button class="guide__x" type="button" id="guideX" aria-label="Close the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="guide__orb" aria-hidden="true"><i></i></div>
-  <p class="guide__say" id="guideSay" aria-live="polite"></p>
-  <div class="guide__ctl">
-    <button class="btn btn--ink" type="button" id="guidePlay">Play the tour</button>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी">हि</button></div>
+<button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide"><span class="bot" aria-hidden="true"><span class="bot__face"><i></i><i></i></span></span><b>Talk to ActyvateHR</b><span class="sr">Ask a question or hear the tour</span></button>
+<section class="guide" id="guide" data-view="home" hidden aria-labelledby="guideName" role="dialog">
+  <header class="guide__hd">
+    <button class="guide__ib guide__back" type="button" id="guideBack" aria-label="Back to the start" data-hi-label="शुरुआत पर वापस जाएँ"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-left"/></svg></button>
+    <strong id="guideName" tabindex="-1" data-hi="ActyvateHR गाइड">ActyvateHR guide</strong>
+    <button class="guide__ib guide__mute" type="button" id="guideMute" aria-pressed="false" aria-label="Mute the voice" data-hi-label="आवाज़ बंद करें"><svg class="icon i-on" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-speaker-high"/></svg><svg class="icon i-off" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-speaker-slash"/></svg></button>
+    <button class="guide__ib" type="button" id="guideX" aria-label="Close the guide" data-hi-label="गाइड बंद करें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-x"/></svg></button>
+  </header>
+
+  <div class="guide__view" id="guideView">
+    <canvas class="guide__orb" id="guideOrb" aria-hidden="true"></canvas>
+
+    <div class="guide__home">
+      <p class="guide__hi" data-hi="आप क्या जानना चाहेंगे?">What would you like to know?</p>
+      <div class="guide__pills">{ideas.map(([en, hi]) => <button type="button" data-ask data-hi={hi}>{en}</button>)}</div>
+      <div class="guide__tour">
+        <button type="button" id="guidePlay"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-play"/></svg><span data-hi="1 मिनट का टूर सुनें">Play the 1-minute tour</span></button>
+        <div class="lang" role="group" aria-label="Guide language" data-hi-label="गाइड की भाषा"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी">हि</button></div>
+      </div>
+    </div>
+
+    <div class="guide__cap">
+      <p class="guide__say" id="guideSay"></p>
+      <div class="guide__steps" id="guideSteps" aria-hidden="true"></div>
+      <button class="guide__stop" type="button" id="guideStop" data-hi="टूर रोकें">Stop the tour</button>
+    </div>
+
+    <div class="guide__ans">
+      <p class="guide__q" id="guideQ"></p>
+      <p class="guide__a" id="guideA" aria-live="polite"></p>
+      <a class="guide__more" id="guideMore" href="/contact"><span>Contact us</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-right"/></svg></a>
+      <div class="guide__rel" id="guideRel" hidden><p id="guideRelT">Related questions</p><div class="guide__pills"></div></div>
+    </div>
   </div>
-  <nav class="guide__chips" aria-label="Jump to"><a href="#platform" data-c="screen">AI Candidate Screening</a><a href="#platform" data-c="assess">AI Candidate Assessment</a><a href="#platform" data-c="attend">Attendance and leave</a><a href="#platform" data-c="review">Performance Management System</a><a href="#ask" data-c="ai">ActyvateHR AI</a></nav>
+
+  <form class="guide__form" id="guideForm">
+    <label class="sr" for="guideIn" data-hi="ActyvateHR के बारे में पूछें">Ask about ActyvateHR</label>
+    <input id="guideIn" type="text" placeholder="Ask about pricing, features…" data-hi-hint="कीमत, फ़ीचर के बारे में पूछें…" autocomplete="off" enterkeyhint="send" maxlength="200" />
+    <button type="submit" aria-label="Ask" data-hi-label="पूछें"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons.svg#pi-arrow-up"/></svg></button>
+  </form>
 </section>

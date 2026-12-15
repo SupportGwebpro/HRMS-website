@@ -273,7 +273,7 @@ a.pcard:hover .tile-ic{transform:translateY(-2px) rotate(-6deg) scale(1.05)}
 .vis .person i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:600 10px/1 var(--f-mono);font-style:normal}
 .vis .draft{padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--ink);font-size:13.5px;line-height:1.45}
 
-/* mega menu: a group can lay out as a grid (services: 3 x 2) */
+/* mega menu: a group can lay out as a grid (--gc columns) */
 .mega__col[style*="--gc"]{grid-template-columns:repeat(var(--gc),minmax(0,1fr));gap:4px 10px}
 .mega__col[style*="--gc"]>.mono{grid-column:1/-1}
 

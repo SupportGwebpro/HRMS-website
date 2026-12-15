@@ -10,7 +10,7 @@ import presets from '@/content/data/presets.json';
 // Paths have no trailing slash. Products and plans come from their own data files, so names always match the site.
 const GROUPS: [string, RegExp][] = [
   ['Solutions', /^\/solutions(\/|$)/],
-  ['Services', /^\/(services|integrations)(\/|$)/],
+  ['Integrations', /^\/integrations(\/|$)/],
   ['Pricing and comparisons', /^\/(pricing|compare)(\/|$)/],
   ['Customer stories (sample data, not real customers)', /^\/customers(\/|$)/], // rename once real stories replace stories.json
   ['Free HR tools', /^\/tools(\/|$)/],

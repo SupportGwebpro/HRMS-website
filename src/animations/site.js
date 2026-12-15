@@ -1,4 +1,6 @@
 // Page interactions, ported from the design file.
+import { initGuide } from './guide.js';
+
 export function initSite() {
   const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,53 +179,5 @@ export function initSite() {
   const ia = $('#intAll'), ig = $('#intGrid');
   ia.addEventListener('click', () => { const o = ig.hidden; ig.hidden = !o; ia.setAttribute('aria-expanded', o); ia.textContent = o ? 'Hide the full list' : 'See all 16 integrations'; });
 
-  // ---------- Talk to ActyvateHR: a spoken tour (browser voice, EN / Hindi) ----------
-  const SCRIPT = {
-    en: [['Hi, I am the ActyvateHR guide. ActyvateHR keeps every employee on one AI-powered record.'], ['It screens candidates with AI call interviews,', 'screen'], ['scores role-based skill tests fairly,', 'assess'], ['runs attendance and leave by region,', 'attend'], ["drafts 360-degree reviews from the quarter's notes,", 'review'], ['Nothing is sent until a person on your team approves it.', 'ai'], ['Book a 30-minute demo to see your own team inside.']],
-    hi: [['नमस्ते, मैं ActyvateHR गाइड हूँ। ActyvateHR हर कर्मचारी को एक ही AI-संचालित रिकॉर्ड पर रखता है।'], ['यह AI कॉल इंटरव्यू से उम्मीदवारों की स्क्रीनिंग करता है,', 'screen'], ['भूमिका के अनुसार स्किल टेस्ट को निष्पक्ष रूप से स्कोर करता है,', 'assess'], ['क्षेत्र के अनुसार अटेंडेंस और छुट्टियाँ संभालता है,', 'attend'], ['तिमाही के नोट्स से 360-डिग्री रिव्यू का ड्राफ़्ट बनाता है,', 'review'], ['आपकी टीम की मंज़ूरी के बिना कुछ भी नहीं भेजा जाता।', 'ai'], ['अपनी टीम को अंदर देखने के लिए 30 मिनट का डेमो बुक करें।']]
-  };
-  const g = $('#guide'), gBtn = $('#guideBtn'), say = $('#guideSay'), play = $('#guidePlay');
-  const SS = 'speechSynthesis' in window ? speechSynthesis : null;
-  let lang = 'en', run = 0;
-  const intro = { en: 'Want a one-minute spoken tour of what ActyvateHR does for your team?', hi: 'क्या आप एक मिनट में सुनना चाहेंगे कि ActyvateHR आपकी टीम के लिए क्या करता है?' };
-  const caption = t => { say.innerHTML = t.split(' ').map(w => '<span class="w">' + esc(w) + '</span>').join(' '); return $$('.w', say); };
-  const light = (sp, i) => sp.forEach((s, k) => s.classList.toggle('on', k <= i));
-  const setIntro = () => light(caption(intro[lang]), 999);
-  setIntro();
-  const openG = o => { g.hidden = !o; gBtn.setAttribute('aria-expanded', o); if (o) setTimeout(() => play.focus(), 50); else { stop(); gBtn.focus(); } };
-  gBtn.addEventListener('click', () => openG(g.hidden));
-  $$('[data-guide]').forEach(b => b.addEventListener('click', () => openG(true)));
-  $('#guideX').addEventListener('click', () => openG(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!g.hidden) openG(false); } });
-  $$('.lang button', g).forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; $$('.lang button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); stop(); setIntro(); }));
-  function stop() { run++; if (SS) SS.cancel(); g.classList.remove('talking'); play.textContent = 'Play the tour'; $$('.guide__chips a').forEach(a => a.classList.remove('lit')); }
-  const pickVoice = l => { if (!SS) return null; const vs = SS.getVoices(); return vs.find(v => v.lang.toLowerCase().startsWith(l === 'hi' ? 'hi' : 'en-in')) || vs.find(v => v.lang.toLowerCase().startsWith(l)) || null; };
-  function speakLine(text, id) {
-    return new Promise(res => {
-      const sp = caption(text); let i = -1;
-      const tick = () => { if (id !== run) { clearInterval(tm); return res(); } light(sp, ++i); if (i >= sp.length) { clearInterval(tm); } };
-      let tm = 0;
-      if (SS) {
-        const u = new SpeechSynthesisUtterance(text); const v = pickVoice(lang); if (v) u.voice = v; u.lang = v ? v.lang : (lang === 'hi' ? 'hi-IN' : 'en-IN'); u.rate = 1;
-        let got = false;
-        u.onboundary = ev => { if (ev.name && ev.name !== 'word') return; got = true; let p = 0, k = 0; const words = text.split(' '); while (k < words.length && p + words[k].length < ev.charIndex) { p += words[k].length + 1; k++; } light(sp, k); };
-        u.onstart = () => setTimeout(() => { if (!got) tm = setInterval(tick, 330); }, 400);
-        u.onend = u.onerror = () => { clearInterval(tm); light(sp, 999); setTimeout(res, 120); };
-        SS.speak(u);
-        setTimeout(() => { if (!SS.speaking && id === run && i < 0 && !got) { SS.cancel(); tm = setInterval(() => { tick(); if (i >= sp.length) { clearInterval(tm); setTimeout(res, 300); } }, 330); } }, 1600);
-      } else tm = setInterval(() => { tick(); if (i >= sp.length) { clearInterval(tm); setTimeout(res, 300); } }, 330);
-    });
-  }
-  async function tour() {
-    const id = ++run; g.classList.add('talking'); play.textContent = 'Stop';
-    for (const [t, c] of SCRIPT[lang]) {
-      if (id !== run) return;
-      $$('.guide__chips a').forEach(a => a.classList.toggle('lit', a.dataset.c === c));
-      await speakLine(t, id);
-    }
-    if (id === run) { g.classList.remove('talking'); play.textContent = 'Play again'; $$('.guide__chips a').forEach(a => a.classList.remove('lit')); }
-  }
-  play.addEventListener('click', () => { if (g.classList.contains('talking')) stop(); else tour(); });
-  $$('.guide__chips a').forEach(a => a.addEventListener('click', () => openG(false)));
-
+  initGuide(); // the "Talk to ActyvateHR" button and panel
 }

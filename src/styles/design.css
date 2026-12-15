@@ -452,33 +452,80 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
 .foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:18px;color:var(--on-field-2);font-size:13.5px}
 
 /* ---------- Talk to ActyvateHR (voice guide) ---------- */
-.guide-btn{position:fixed;z-index:80;opacity:0;visibility:hidden;pointer-events:none;translate:0 12px;transition:opacity .4s,translate .5s var(--ease),transform .25s var(--ease),visibility 0s .4s;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 10px;border-radius:999px;border:0;background:var(--ink);color:var(--ground);font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 14px 34px rgba(15,36,64,.3)}
+/* bottom left: Netlify puts its own badge in the right corner */
+.guide-btn{position:fixed;z-index:80;opacity:0;visibility:hidden;pointer-events:none;translate:0 12px;transition:opacity .4s,translate .5s var(--ease),transform .25s var(--ease),visibility 0s .4s;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + var(--cc,0px));display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 24px 0 8px;border-radius:999px;border:0;background:var(--panel);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 14px 34px rgba(15,36,64,.2),0 0 0 1px var(--line)}
 .guide-btn.show{opacity:1;visibility:visible;pointer-events:auto;translate:0 0;transition-delay:0s}
-.guide-btn:hover{transform:translateY(-2px)}
-.guide-btn .orbit-ico{position:relative;width:38px;height:38px;border-radius:50%;background:var(--field-2);display:grid;place-items:center}
-.guide-btn .orbit-ico i{width:20px;height:20px;border-radius:50%;border:4px solid var(--rose);animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(.8)}}
-.guide{position:fixed;z-index:90;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 72px);width:min(400px,calc(100vw - 40px));background:var(--panel);border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(15,36,64,.28);transform-origin:100% 100%;transition:opacity .3s,transform .4s var(--ease)}
-.guide[hidden]{display:block;opacity:0;transform:scale(.9) translateY(10px);pointer-events:none;visibility:hidden}
-.guide__hd{display:flex;align-items:center;gap:12px}
-.guide__hd strong{font-size:18px;font-weight:600}
-.guide__hd span{display:block;color:var(--ink-2);font-size:13.5px;font-weight:400}
-.guide__x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--tone);cursor:pointer;display:grid;place-items:center}
-.guide__x svg{width:16px;height:16px}
-.guide__orb{display:grid;place-items:center;height:120px}
-.guide__orb i{width:72px;height:72px;border-radius:50%;border:12px solid var(--rose);transition:transform .15s}
-.guide.talking .guide__orb i{animation:talk .5s ease-in-out infinite alternate}
-@keyframes talk{to{transform:scale(1.12);border-color:var(--ink)}}
-.guide__say{min-height:84px;font-size:18px;line-height:1.4;font-weight:500}
-.guide__say .w{opacity:.3;transition:opacity .2s}
+.guide-btn:hover{transform:translateY(-3px)}
+/* AI companion: a small robot face. It bobs and blinks, smiles on hover, and its eyes follow the cursor (--ex/--ey, set in site.js) */
+.bot{flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#33bbff,#0a6fd0);box-shadow:inset 0 2px 4px rgba(255,255,255,.6),inset 0 -5px 8px rgba(0,40,110,.35);animation:bot-bob 3.6s ease-in-out infinite}
+.bot__face{width:34px;height:24px;border-radius:10px;background:#0b1a30;display:flex;align-items:center;justify-content:center;gap:7px;overflow:hidden}
+.bot__face i{width:5px;height:10px;border-radius:5px;background:#8ff0ff;box-shadow:0 0 7px #00c8ff;translate:var(--ex,0px) var(--ey,0px);animation:bot-blink 4.2s infinite;transition:height .3s var(--ease),border-radius .3s var(--ease),translate .2s ease-out}
+.guide-btn:hover .bot__face i,.guide-btn[aria-expanded="true"] .bot__face i{height:6px;border-radius:6px 6px 2px 2px}
+.guide-btn:not(.show) .bot,.guide-btn:not(.show) .bot__face i{animation-play-state:paused}
+@keyframes bot-bob{50%{transform:translateY(-2px) rotate(-3deg)}}
+@keyframes bot-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+/* guide panel: header, one of three views (home, tour, answer), ask box */
+.guide{--gap:calc(max(20px,env(safe-area-inset-bottom,0px)) + 72px);position:fixed;z-index:91;left:max(20px,env(safe-area-inset-left,0px));bottom:var(--gap);display:flex;flex-direction:column;width:min(392px,calc(100vw - 40px));max-height:calc(100dvh - var(--gap) - 16px);overflow:hidden;border-radius:28px;background:radial-gradient(120% 62% at 50% 0%,#CFEBFD,rgba(230,245,254,.6) 55%,transparent 100%),var(--panel);box-shadow:0 30px 80px rgba(15,36,64,.26),0 0 0 1px var(--line);transform-origin:0 100%;transition:opacity .3s,transform .4s var(--ease)}
+.guide[hidden]{display:flex;opacity:0;transform:scale(.94) translateY(12px);pointer-events:none;visibility:hidden}
+.guide__hd{display:flex;align-items:center;gap:4px;padding:10px 10px 0 20px}
+.guide__hd strong{flex:1;font-size:15.5px;font-weight:600;letter-spacing:-.01em;outline:0}
+.guide__ib{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background-color .25s}
+.guide__ib:hover{background:rgba(255,255,255,.75)}
+.guide__ib .icon{width:19px;height:19px}
+.guide__back{margin-left:-12px}
+.guide[data-view="home"] .guide__back{display:none}
+.guide__mute .i-off,.guide__mute[aria-pressed="true"] .i-on{display:none}
+.guide__mute[aria-pressed="true"] .i-off{display:block}
+.guide__view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 20px 18px;text-align:center}
+.guide__home,.guide__cap,.guide__ans{display:none}
+.guide[data-view="home"] .guide__home,.guide[data-view="tour"] .guide__cap,.guide[data-view="answer"] .guide__ans{display:block;animation:guide-in .5s var(--ease)}
+@keyframes guide-in{from{opacity:0;transform:translateY(10px)}}
+/* the orb is drawn by voice-orb.js; the gradient shows only without WebGL */
+.guide__orb{display:block;width:132px;height:132px;margin:2px auto 8px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#E6FAFF,#35AEF5 34%,#0A6FD0 68%,#083C8C);filter:drop-shadow(0 16px 18px rgba(10,111,208,.32))}
+.guide__orb.live{background:none}
+.guide__hi{font-size:clamp(20px,5.6vw,23px);line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.guide__pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.guide__home .guide__pills{margin-top:16px}
+.guide__pills button{min-height:38px;padding:7px 14px;border:0;border-radius:19px;background:var(--panel);box-shadow:0 0 0 1px rgba(15,36,64,.12);color:var(--ink);font-size:14px;line-height:1.3;font-weight:500;cursor:pointer;transition:background-color .25s,box-shadow .25s}
+.guide__pills button:hover{background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.guide__tour{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}
+.guide__tour>button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:14.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.guide__tour>button .icon{width:32px;height:32px;padding:9px;border-radius:50%;background:var(--ink);color:#fff;transition:background-color .25s}
+.guide__tour>button:hover .icon{background:var(--accent)}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--ground)}
+.lang button{min-width:40px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 4px rgba(15,36,64,.18)}
+/* tour */
+.guide__say{min-height:138px;font-size:20px;line-height:1.38;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+.guide__say .w{opacity:.32;transition:opacity .2s}
 .guide__say .w.on{opacity:1}
-.guide__ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
-.lang{display:inline-flex;margin-left:auto;padding:4px;border-radius:999px;background:var(--tone)}
-.lang button{min-width:44px;min-height:40px;border:0;border-radius:999px;background:transparent;font-weight:600;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-.guide__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.guide__chips a{font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--tone);transition:background-color .25s,color .25s}
-.guide__chips a.lit{background:var(--ink);color:var(--ground)}
+.guide__steps{display:flex;gap:5px;margin-top:14px}
+.guide__steps i{flex:1;height:3px;border-radius:3px;background:rgba(15,36,64,.12);transition:background-color .4s}
+.guide__steps i.on{background:var(--accent)}
+.guide__stop{min-height:44px;margin-top:10px;padding:0 20px;border:0;border-radius:999px;background:var(--ground);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer}
+/* answer: the orb steps back, the text takes over */
+.guide[data-view="answer"] .guide__view{text-align:left}
+.guide[data-view="answer"] .guide__orb{width:60px;height:60px;margin:0 0 -46px -6px;filter:drop-shadow(0 6px 8px rgba(10,111,208,.3))}
+.guide__q{width:fit-content;max-width:calc(100% - 72px);margin-left:auto;padding:10px 15px;border-radius:18px 18px 5px 18px;background:var(--ink);color:#fff;font-size:15px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.guide__a{margin-top:22px;font-size:16.5px;line-height:1.5}
+.guide__more{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;color:#0670B5;font-size:15px;font-weight:600;text-decoration:none}
+.guide__more:hover{text-decoration:underline;text-underline-offset:4px}
+.guide__more .icon{width:15px;height:15px}
+.guide__rel{margin-top:12px}
+.guide__rel p{margin-bottom:8px;font-size:13.5px;color:var(--ink-2)}
+.guide__rel .guide__pills{justify-content:flex-start}
+/* ask box */
+.guide__form{display:flex;align-items:center;gap:6px;margin:0 12px 12px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--panel);box-shadow:0 0 0 1px rgba(15,36,64,.16),0 6px 20px rgba(15,36,64,.08);transition:box-shadow .25s}
+.guide__form:focus-within{box-shadow:0 0 0 2px var(--accent),0 6px 20px rgba(10,143,224,.16)}
+.guide__form input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}
+.guide__form input::placeholder{color:#5F6F86}
+.guide__form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .25s,transform .2s var(--ease)}
+.guide__form button:hover{background:#0877C4}
+.guide__form button:active{transform:scale(.94)}
+.guide__form .icon{width:19px;height:19px}
+/* short screens: a smaller orb, then fewer suggestions, so the home view fits without scrolling */
+@media (max-height:720px){.guide__orb{width:96px;height:96px}.guide__say{min-height:112px;font-size:18px}}
+@media (max-height:690px){.guide__orb{width:72px;height:72px}.guide__home .guide__pills button:nth-child(n+3){display:none}}
 
 /* ---------- Motion: entrance + reveals (content visible if JS fails) ---------- */
 .js .in-hero{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
@@ -493,7 +540,7 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
   html{scroll-behavior:auto}
   .js .in-hero,.js .h1 .l>span,.js .rv{opacity:1!important;transform:none!important;transition:none!important}
   .js .record-stage .lead .w{opacity:1}
-  .marquee__track,.orbit .spin,.orbit .face,.guide-btn .orbit-ico i{animation:none}
+  .marquee__track,.orbit .spin,.orbit .face,.bot,.bot__face i,.guide .guide__view>div{animation:none!important}
   .palette,.palette:hover{transform:none}
   .bar i,.sring .pr,.days i,.paper{transition:none}
 }
@@ -547,7 +594,7 @@ kbd{font:600 12.5px/1 var(--f);padding:4px 7px;border-radius:7px;background:var(
   .story{position:relative;top:auto!important}
   .story-hold{display:none}
   .agenda li{grid-template-columns:80px minmax(0,1fr)}
-  .guide-btn{padding:0 10px}
+  .guide-btn{padding:0 8px}
   .guide-btn b{display:none}
   .hbars div{grid-template-columns:90px minmax(0,1fr) 40px}
 }

@@ -4,6 +4,7 @@ import InnerPage from '@/layouts/InnerPage.astro';
 import HeroCard from '@/components/common/HeroCard.astro';
 import modules from '@/content/data/modules.json';
 import presets from '@/content/data/presets.json';
+import faqData from '@/content/data/faq.json';
 import { faqSchema } from '@/helpers/structured-data';
 
 const CUR = { INR: '₹', USD: '$', CAD: 'CA$' } as const;
@@ -15,12 +16,7 @@ const blurb: Record<string, string> = {
   Growth: 'Add AI Candidate Screening and the Performance Management System as the team grows.',
   Complete: 'All four products, with the AI assistant across all of them.',
 };
-const faq: [string, string][] = [
-  ['Is there a minimum?', 'Plans start at 20 active employees.'],
-  ['Do you offer volume pricing?', 'Teams of 500 or more receive volume pricing. Talk to us for a written quote.'],
-  ['Are inactive employees billed?', 'No. You pay only for active employees each month.'],
-  ['Is implementation included?', 'Implementation is included with annual plans for teams up to 500 employees.'],
-];
+const faq = faqData.pricing as [string, string][];
 const hero = { title: 'Monthly estimate', tag: 'Per employee', cap: 'Plans', items: plans.map(p => ({ ic: 'pi-coins', t: p.name, s: blurb[p.name], tag: `₹${p.prices.INR}` })), foot: 'Inactive employees never billed', btn: 'Get a quote' };
 ---
 
